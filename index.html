@@ -827,6 +827,26 @@ body.crtfull #bfull[aria-pressed="true"] {
 #scr .wx[data-x]::after { transform: rotate(-45deg); }
 #scr .wx:active::before, #scr .wx:active::after { translate: 1px 1px; }
 #scr .wb { padding: 6px; }
+#scr .ntr{flex:none;align-self:stretch;display:flex;align-items:center;padding:0 5px;background:none;border:1px solid;border-color:#808080 #fff #fff #808080}
+#scr .ntr[hidden]{display:none}
+#scr .ntr .i{width:18px;height:18px;image-rendering:pixelated;animation:ntr 1.2s steps(1) infinite}
+@keyframes ntr{50%{filter:brightness(1.35) saturate(1.6)}}
+@media (prefers-reduced-motion:reduce){#scr .ntr .i{animation:none}}
+#scr .sm .its{position:relative}
+#scr .sm .sub{display:flex;justify-content:space-between;gap:18px;padding-right:10px}
+#scr .sm .sub::after{content:"";align-self:center;border:4px solid transparent;border-left-color:currentColor;border-right:0}
+#scr .sm .smf{position:absolute;left:100%;z-index:1;display:flex;flex-direction:column;width:max-content;background:#c0c0c0;border:1px solid;border-color:#dfdfdf #404040 #404040 #dfdfdf;box-shadow:var(--win-raised);padding:2px}
+#scr .nd .i,#scr .nh>.i,#scr .dfh .i{flex:none;width:32px;height:32px;image-rendering:pixelated}
+#scr .nh{display:flex;gap:12px;align-items:flex-start;padding:10px;max-width:330px}
+#scr .nh p{margin:6px 0 0}
+#scr .nt{border-collapse:collapse}
+#scr .nt th{font-weight:400;text-align:left;padding:2px 16px 2px 0;white-space:nowrap}
+#scr .nt td{padding:2px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+#scr .df{display:grid;grid-template-columns:auto minmax(170px,1fr);gap:7px 10px;align-items:center;padding:10px}
+#scr .dfh{grid-column:1/-1;display:flex;gap:10px;align-items:center}
+#scr .df input:not([type=checkbox]){appearance:none;border:1px solid;border-color:#808080 #fff #fff #808080;border-radius:0;background:#fff;color:#000;box-shadow:inset 1px 1px #404040;padding:4px 5px;font:inherit;min-width:0;width:100%;box-sizing:border-box;user-select:text;-webkit-user-select:text}
+#scr .df input:focus{outline:1px dotted #000;outline-offset:-3px}
+#scr .dfc{display:flex;gap:6px;align-items:center}
 #scr .sm {
   padding: 3px;
   border: 1px solid;
@@ -1546,6 +1566,7 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{tran
           <div class="sgrp" id="sg-asm" role="group" aria-labelledby="sh-asm"><p class="smhead" id="sh-asm">組裝</p>
             <button class="b game-button srow" id="bman" type="button">組裝手冊</button>
             <button class="b game-button srow" id="bcab" type="button" aria-pressed="true"><span>顯示線材</span><span class="val" data-noi18n></span><i class="chk" aria-hidden="true"></i></button>
+            <button class="b game-button srow" id="bmdm" type="button"><span>數據機</span><span class="val" data-noi18n></span></button>
             <button class="b game-button srow" id="brst" type="button" data-noi18n>重裝電腦</button>
           </div>
           <div class="sgrp" id="sg-set" role="group" aria-labelledby="sh-set"><p class="smhead" id="sh-set">設定</p>
@@ -1595,7 +1616,7 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{tran
     <li>CPU：<span data-hint="cpu-lever">先扳起 CPU 插座旁的拉桿。</span><span data-hint="cpu-place">對準缺角，將 CPU 放入插座。</span><span data-hint="cpu-lock">壓下拉桿，將 CPU 固定好。</span></li>
     <li>散熱：<span data-hint="thermal-paste">裝風扇前，先在 CPU 中央塗一點散熱膏。</span><span data-hint="fan-place">把散熱風扇裝在 CPU 上。</span><span data-hint="fan-clip">點一下散熱片的扣具，把它扣好。</span><span data-hint="fan-power">將風扇線接到主機板的 CPU FAN。</span></li>
     <li>記憶體：<span data-hint="ram-place">對準缺口，把記憶體垂直放進插槽。</span><span data-hint="ram-seat">記憶體放進插槽後，再按一下，讓兩側卡榫扣上。</span></li>
-    <li>擴充卡：<span data-hint="vga-card">顯示卡插褐色的 AGP 插槽。</span><span data-hint="sound-card">音效卡插下方的 PCI1。</span></li>
+    <li>擴充卡：<span data-hint="vga-card">顯示卡插褐色的 AGP 插槽。</span><span data-hint="sound-card">音效卡插下方的 PCI1。</span><span data-hint="nic-card">網路卡插再下面的 PCI2。</span></li>
     <li>磁碟機：光碟機、軟碟機與硬碟的安裝方式，見「磁碟機」一頁。</li>
     <li>排線：<span data-hint="ide-board">IDE 排線一端接主機板 IDE1。</span><span data-hint="ide-hdd">排線中段或末端的接頭接硬碟。</span><span data-hint="ide-cd">另一個接頭接光碟機。</span><span data-hint="fdd-data">軟碟機用較窄的軟碟排線。</span></li>
     <li>電源線：<span data-hint="atx-power">ATX 20 針接主機板。</span><span data-hint="hdd-power">大 4P 接硬碟。</span><span data-hint="cd-power">另一個大 4P 接光碟機。</span><span data-hint="fdd-power">小 4P 接軟碟機。</span></li>
@@ -1636,6 +1657,8 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{tran
     <tr><td>VGA</td><td>顯示卡擋板上的藍色 15 針</td><td>螢幕訊號線</td></tr>
     <tr data-hint="speaker-audio"><td>LINE OUT</td><td>音效卡擋板上的綠色孔</td><td>喇叭音源線</td></tr>
     <tr><td>LINE IN／MIC</td><td>音效卡擋板上的藍色、粉紅色孔</td><td>錄音用，接喇叭不會有聲音</td></tr>
+    <tr data-hint="modem-lan"><td>RJ-45</td><td>網路卡擋板上的方孔</td><td>ADSL 數據機的網路線</td></tr>
+    <tr data-hint="modem-serial"><td>COM1</td><td>背板左上方兩個青綠色 9 針孔中，上面那個</td><td>56K 數據機的序列線</td></tr>
     <tr><td>AC IN</td><td>電源供應器上的三孔插座</td><td>主機電源線</td></tr></table>
     <p data-hint="ps2-swap">鍵盤接紫色圓孔，滑鼠接綠色圓孔。</p>
     <p data-hint="pc-power">主機電源線有兩端，一端接主機，另一端接電源插座。</p>
@@ -1643,6 +1666,10 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{tran
     <p data-hint="monitor-vga">螢幕的 VGA 訊號線兩頭都要接：一頭插螢幕背面，另一頭插顯示卡。</p>
     <p data-hint="strip-power">延長線也要插到牆上的插座才有電。</p>
     <p data-hint="speaker-power">喇叭要另外插電。</p>
+    <p data-hint="modem-place">把數據機放在桌面左側的空位。ADSL 或 56K 可以在「選單」裡更換。</p>
+    <p data-hint="modem-power">數據機變壓器插進牆上插座下方的空孔。</p>
+    <p data-hint="modem-phone">電話線兩頭都要接：一頭插牆上的電話線孔，另一頭插數據機背面的 LINE 孔。</p>
+    <p>接好後，點桌面上的「撥號網路」就能上網。</p>
     <p>鍵盤、滑鼠請在開機前接好。開機的嗶聲來自主機板，跟喇叭無關。</p></section>
   <section class="pg"><h2>BIOS 設定與重新開機</h2>
     <p data-hint="bios-setup">開機自我測試時按 Del 進入 SETUP。按 Enter 切換，按 F10 儲存並重新開機。</p>
@@ -1667,7 +1694,14 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{tran
     <tr data-hint="post-disk"><td>DISK BOOT FAILURE</td><td>找不到可開機的裝置（檢查排線、跳線與開機順序）<span class="hx" data-hx="post-disk"></span></td></tr>
     <tr data-hint="post-nonsystem"><td>Non-System disk or disk error</td><td>軟碟機裡有不能開機的磁片<span class="hx" data-hx="post-nonsystem"></span></td></tr>
     <tr data-hint="post-mouse"><td>Windoms 說找不到滑鼠</td><td>滑鼠沒接或接錯孔，接好後重新開機<span class="hx" data-hx="post-mouse"></span></td></tr>
-    <tr data-hint="post-speaker"><td>喇叭沒聲音</td><td>喇叭沒插電、音源線沒接 LINE OUT，或音量轉到最小<span class="hx" data-hx="post-speaker"></span></td></tr></table></section>
+    <tr data-hint="post-speaker"><td>喇叭沒聲音</td><td>喇叭沒插電、音源線沒接 LINE OUT，或音量轉到最小<span class="hx" data-hx="post-speaker"></span></td></tr>
+    <tr data-hint="net-769"><td>連線出現「錯誤 769」</td><td>找不到網路卡：網路卡沒裝好<span class="hx" data-hx="net-769"></span></td></tr>
+    <tr data-hint="net-pwr"><td>「錯誤 678」，數據機 PWR 燈沒亮</td><td>數據機沒有電：變壓器要插在有電的插座<span class="hx" data-hx="net-pwr"></span></td></tr>
+    <tr data-hint="net-lan"><td>「錯誤 678」，數據機 LAN 燈沒亮</td><td>網路線沒有接到網路卡<span class="hx" data-hx="net-lan"></span></td></tr>
+    <tr data-hint="net-dsl"><td>「錯誤 678」，數據機 DSL 燈一直閃</td><td>電話線沒接好，要接牆上電話孔與數據機的 LINE 孔<span class="hx" data-hx="net-dsl"></span></td></tr>
+    <tr data-hint="net-630"><td>56K 撥接出現「錯誤 630」</td><td>數據機沒有電：變壓器要插在有電的插座<span class="hx" data-hx="net-630"></span></td></tr>
+    <tr data-hint="net-633"><td>56K 撥接出現「錯誤 633」</td><td>序列線沒有接到主機背板的 COM1<span class="hx" data-hx="net-633"></span></td></tr>
+    <tr data-hint="net-680"><td>56K 撥接出現「錯誤 680」</td><td>電話線沒接好，要接牆上電話孔與數據機的 LINE 孔<span class="hx" data-hx="net-680"></span></td></tr></table></section>
   <div class="curl" id="curl"></div></div>
   <div class="mnav"><button class="b game-button" id="mp" type="button">上一頁</button><span id="mi" role="status" data-noi18n>1 / 8</span><button class="b game-button" id="mn" type="button">下一頁</button><button class="b game-button" id="mc" type="button">闔上</button></div>
 </div></div>
@@ -1690,6 +1724,7 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{tran
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="night-assets.js"></script>
+<script src="net-sfx.js"></script>
 <script>
 /* ---------- 多國語系（繁體中文／English）---------- */
 const LANG=(()=>{try{const v=localStorage.getItem('1999-lang');if(v)return v}catch(_){}return 'zh'})();
@@ -1718,6 +1753,7 @@ Object.assign(EN,{"這個資料夾是空的。": "This folder is empty.","無法
 Object.assign(EN,{"除錯模式：ON":"Debug mode: ON","除錯模式：OFF":"Debug mode: OFF","自動組裝 PC":"Auto-build PC","滿版":"Fill","外框":"Bezel","返回":"Back","最小化":"Minimize","工作列":"Taskbar"});
 Object.assign(EN,{"磁碟機：光碟機、軟碟機與硬碟的安裝方式，見「磁碟機」一頁。": "Drives: see the Drives page to install the CD-ROM drive, floppy drive and hard drive.","磁碟機": "Drives","取下最上面的槽蓋，從正面推入 5.25 吋光碟機。": "Remove the top bay cover and slide the 5.25-inch CD-ROM drive in from the front.","取下 3.5 吋槽蓋，從正面推入軟碟機。": "Remove the 3.5-inch bay cover and slide the floppy drive in from the front.","硬碟標籤朝上，從機殼內側推入下方的 3.5 吋機架。": "With the label facing up, slide the hard drive into the lower 3.5-inch bay from inside the case.","對齊側面的螺絲孔，點兩個孔鎖上螺絲。另一側會自動鎖好。": "Line up the screw holes on the side. Click both holes to fasten the screws. The other side is secured automatically.","機殼正面": "Front","機殼內側": "Inside","固定螺絲": "Mounting screws","十字螺絲起子": "Phillips screwdriver"});
 Object.assign(EN,{"拖動插好的接頭，就能把它拔下來。": "Drag a connected plug to unplug it.","機殼正面的大按鈕是電源，下方的小按鈕是 RESET。按下機殼正面的大按鈕，試著開機。": "On the front of the case, the large button is power and the small one below it is RESET. Press the large button on the front of the case to turn on the PC.","開機時不能拆裝主機內部的零件。先按機殼正面的電源鈕關機。": "You cannot fit or remove internal parts while the PC is on. Press the power button on the front of the case to turn it off first.","把機殼放到桌上，再開始安裝裡面的零件。": "Place the case on the desk before installing the parts inside.","電源供應器裝在機殼內最上方。": "The power supply mounts at the top, inside the case.","主機板對準銅柱鎖上，背板接頭要對齊擋板開口。": "Line the motherboard up with the standoffs; the rear connectors must match the openings in the I/O shield.","CPU：": "CPU: ","散熱：": "Cooling: ","記憶體：": "Memory: ","擴充卡：": "Expansion cards: ","排線：": "Cables: ","電源線：": "Power: ","先扳起 CPU 插座旁的拉桿。": "Lift the lever beside the CPU socket first. ","對準缺角，將 CPU 放入插座。": "Line up the marked corner and place the CPU in the socket. ","壓下拉桿，將 CPU 固定好。": "Lower the lever to secure the CPU.","裝風扇前，先在 CPU 中央塗一點散熱膏。": "Apply a little thermal paste to the center of the CPU before fitting the fan. ","把散熱風扇裝在 CPU 上。": "Fit the heatsink fan on the CPU. ","點一下散熱片的扣具，把它扣好。": "Click the heatsink clip to secure it. ","將風扇線接到主機板的 CPU FAN。": "Connect the fan cable to CPU FAN on the motherboard.","對準缺口，把記憶體垂直放進插槽。": "Line up the notch and set the RAM straight into the slot. ","記憶體放進插槽後，再按一下，讓兩側卡榫扣上。": "After inserting the RAM, press it again until both clips lock into place.","顯示卡插褐色的 AGP 插槽。": "Graphics card into the brown AGP slot. ","音效卡插下方的 PCI1。": "Sound card into PCI1 just below it.","IDE 排線一端接主機板 IDE1。": "One end of the IDE cable goes to IDE1 on the motherboard. ","排線中段或末端的接頭接硬碟。": "The middle or end connector goes to the hard drive. ","另一個接頭接光碟機。": "The other connector goes to the CD-ROM drive. ","軟碟機用較窄的軟碟排線。": "The floppy drive uses the narrower floppy cable.","ATX 20 針接主機板。": "The 20-pin ATX plug goes to the motherboard. ","大 4P 接硬碟。": "A large 4-pin plug goes to the hard drive. ","另一個大 4P 接光碟機。": "Another large 4-pin plug goes to the CD-ROM drive. ","小 4P 接軟碟機。": "The small 4-pin plug goes to the floppy drive.","點跳線帽可以切換 Master（MA）、Slave（SL）、Cable Select（CS）。": "Click the jumper cap to switch between Master (MA), Slave (SL) and Cable Select (CS).","設成 CS 時，接在排線末端的是 Master，接在中段的是 Slave。": "With CS, the device on the end connector is Master and the one on the middle connector is Slave.","同一條 IDE 排線上的兩台裝置，一台設為 Master，另一台設為 Slave。": "Set one device on the IDE cable to Master and the other to Slave.","只接一台硬碟時，請把跳線設為 Master。": "With only one hard drive connected, set its jumper to Master.","把螢幕放到桌上。": "Place the monitor on the desk.","把鍵盤放在螢幕前方。": "Place the keyboard in front of the monitor.","把滑鼠放在鍵盤旁邊。": "Place the mouse beside the keyboard.","把喇叭放在螢幕旁邊。": "Place the speakers beside the monitor.","鍵盤接紫色圓孔，滑鼠接綠色圓孔。": "Plug the keyboard into the purple port and the mouse into the green port.","主機電源線有兩端，一端接主機，另一端接電源插座。": "Connect one end of the power cord to the PC and the other to a power outlet.","螢幕的電源線兩頭都要接：一頭插螢幕背面，另一頭插延長線。": "Connect both ends of the monitor power cable: one into the back of the monitor, the other into the power strip.","螢幕的 VGA 訊號線兩頭都要接：一頭插螢幕背面，另一頭插顯示卡。": "Connect both ends of the VGA cable: one into the back of the monitor, the other into the graphics card.","延長線也要插到牆上的插座才有電。": "Plug the power strip into a wall outlet to supply power.","喇叭要另外插電。": "The speakers need their own power.","開機自我測試時按 Del 進入 SETUP。按 Enter 切換，按 F10 儲存並重新開機。": "Press Del during the power-on self test to enter SETUP. Enter changes a value; F10 saves and restarts.","Boot Sequence 決定開機順序：C 是硬碟、CDROM 是光碟機、A 是軟碟機。": "Boot Sequence sets the boot order: C is the hard drive, CDROM the CD-ROM drive, A the floppy drive.","沒有要使用軟碟機時，可以按 F1 繼續。": "If you are not using a floppy drive, press F1 to continue.","按 RESET 會直接重新開機，不必關掉電源。": "RESET restarts the computer without turning the power off.","滑鼠只在開機時偵測。滑鼠接好後，按 RESET 重新開機。": "The mouse is only detected at startup. After connecting the mouse, press RESET to restart the PC.","軟碟機裡有不能開機的磁片": "A non-bootable floppy disk is in the drive"});
+Object.assign(EN,{"REALFAKE PCI 網路卡":"REALFAKE PCI NIC","USRoboticz ADSL 數據機":"USRoboticz ADSL Modem","USRoboticz 56K 數據機":"USRoboticz 56K Modem","數據機":"Modem","RS-232 序列埠線":"RS-232 Serial Cable","數據機變壓器":"Modem Power Adapter","RJ-45 網路線":"RJ-45 Network Cable","RJ-11 電話線":"RJ-11 Phone Cord","RJ-11 電話線（牆壁端）":"RJ-11 Phone Cord (wall end)","RJ-11 電話線（數據機端）":"RJ-11 Phone Cord (modem end)","撥號網路":"Dial-Up Networking","網上芳鄰":"Network Neighborhood","附屬應用程式":"Accessories","網路卡插再下面的 PCI2。":"The network card goes in PCI2, just below it. ","網路卡擋板上的方孔":"Square jack on the network card bracket","ADSL 數據機的網路線":"ADSL modem network cable","背板左上方兩個青綠色 9 針孔中，上面那個":"The upper of the two teal 9-pin ports at the upper left of the rear panel","56K 數據機的序列線":"56K modem serial cable","把數據機放在桌面左側的空位。ADSL 或 56K 可以在「選單」裡更換。":"Place the modem in the empty space on the left side of the desk. You can switch between ADSL and 56K in the Menu.","數據機變壓器插進牆上插座下方的空孔。":"Plug the modem power adapter into the empty lower socket of the wall outlet.","電話線兩頭都要接：一頭插牆上的電話線孔，另一頭插數據機背面的 LINE 孔。":"Connect both ends of the phone cord: one to the wall phone jack, the other to the LINE jack on the back of the modem.","接好後，點桌面上的「撥號網路」就能上網。":"When everything is connected, open Dial-Up Networking on the desktop to go online.","56K 撥接出現「錯誤 630」":"56K dial-up shows Error 630","56K 撥接出現「錯誤 633」":"56K dial-up shows Error 633","序列線沒有接到主機背板的 COM1":"The serial cable is not connected to COM1 on the back of the PC","56K 撥接出現「錯誤 680」":"56K dial-up shows Error 680","連線出現「錯誤 769」":"Connecting shows Error 769","找不到網路卡：網路卡沒裝好":"No network card found: the card is not installed","「錯誤 678」，數據機 PWR 燈沒亮":"Error 678, modem PWR light is off","數據機沒有電：變壓器要插在有電的插座":"The modem has no power: plug its adapter into a live outlet","「錯誤 678」，數據機 LAN 燈沒亮":"Error 678, modem LAN light is off","網路線沒有接到網路卡":"The network cable is not connected to the network card","「錯誤 678」，數據機 DSL 燈一直閃":"Error 678, modem DSL light keeps blinking","電話線沒接好，要接牆上電話孔與數據機的 LINE 孔":"The phone cord is not connected from the wall jack to the LINE jack on the modem"});
 if(LANG==='en'){document.documentElement.lang='en';trNode(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trNode(m.target);else m.addedNodes.forEach(trNode)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:I18A})}
 function setLang(l){try{localStorage.setItem('1999-lang',l)}catch(_){}location.reload()}
 {
@@ -1734,14 +1770,14 @@ const box3=(x,y,w,h,f=B,l=BL,d=BD)=>R(x,y,w,h,f)+R(x,y,w,2,l)+R(x,y,2,h,l)+R(x+w
 const P=(d,c,w=3)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
 
 /* ---------- 資料 ---------- */
-const IT={case:['主機殼','casez'],psu:['電源供應器 300W','psuz'],mb:['主機板','mbz'],snd:['音效卡','snd'],spk:['喇叭（一對）','spkz'],cpu:['CPU 233MHz','cpu'],paste:['散熱膏','paste'],fan:['CPU 散熱風扇','fan'],ram:['記憶體 32MB','ram'],vga:['AGP 顯示卡','vga'],hdd:['硬碟 4.3GB','hdd'],cdrom:['光碟機 24X','cdrom'],fdd:['軟碟機 1.44MB','fdd'],ide:['IDE 排線','ide'],monitor:['15 吋 CRT 螢幕','monitor'],kb:['鍵盤','kbz'],ms:['滑鼠','msz'],pcord:['主機電源線','strip'],cd:['光碟','tray'],fd:['3.5 吋磁片','fslot']};
-const ORDER=['case','psu','mb','monitor','cpu','paste','fan','ram','vga','snd','hdd','cdrom','fdd','ide','kb','ms','spk','pcord','fd'];
-const SV={casez:'front',psuz:'side',mbz:'side',snd:'side',spkz:'front',cpu:'side',paste:'side',fan:'side',ram:'side',vga:'side',hdd:'side',cdrom:'side',fdd:'side',ide:'side',monitor:'front',kbz:'front',msz:'front',strip:'front',tray:'front',fslot:'front'};
+const IT={case:['主機殼','casez'],psu:['電源供應器 300W','psuz'],mb:['主機板','mbz'],snd:['音效卡','snd'],nic:['REALFAKE PCI 網路卡','nicz'],modem:['USRoboticz ADSL 數據機','modemz'],spk:['喇叭（一對）','spkz'],cpu:['CPU 233MHz','cpu'],paste:['散熱膏','paste'],fan:['CPU 散熱風扇','fan'],ram:['記憶體 32MB','ram'],vga:['AGP 顯示卡','vga'],hdd:['硬碟 4.3GB','hdd'],cdrom:['光碟機 24X','cdrom'],fdd:['軟碟機 1.44MB','fdd'],ide:['IDE 排線','ide'],monitor:['15 吋 CRT 螢幕','monitor'],kb:['鍵盤','kbz'],ms:['滑鼠','msz'],pcord:['主機電源線','strip'],cd:['光碟','tray'],fd:['3.5 吋磁片','fslot']};
+const ORDER=['case','psu','mb','monitor','cpu','paste','fan','ram','vga','snd','nic','hdd','cdrom','fdd','ide','kb','ms','spk','modem','pcord','fd'];
+const SV={casez:'front',psuz:'side',mbz:'side',snd:'side',spkz:'front',cpu:'side',paste:'side',fan:'side',ram:'side',vga:'side',hdd:'side',cdrom:'side',fdd:'side',ide:'side',monitor:'front',kbz:'front',msz:'front',strip:'front',tray:'front',fslot:'front',nicz:'side',modemz:'front'};
 const VN4=['正面','左側（拆開）','背面','右側'],VK=['front','side','back','right'];
 const MSG={case:'米白色的直立式機殼放上桌了。側板已拆下，裡面空空的。',psu:'電源供應器鎖進機殼上方，一束黃黑色的線垂下來。',mb:'主機板鎖在銅柱上，背後的接頭剛好對齊擋板。',snd:'音效卡插進 PCI 插槽，鎖上擋板。',spk:'一對米白色的喇叭，放在螢幕兩邊。',cpu:'CPU 對準缺角放進去，壓下拉桿。',paste:'在 CPU 正中間擠了一小坨散熱膏。',fan:'風扇裝好了。…電線還垂在旁邊。',ram:'記憶體插進去了。…好像有點緊？',vga:'顯示卡插進褐色的 AGP 插槽。',hdd:'硬碟鎖進機架。背後有個小小的跳線帽。',cdrom:'光碟機推進最上面的機架。',fdd:'軟碟機裝好了。',ide:'排線插上主機板的 IDE1 了。線上還有兩個接頭，要接到硬碟和光碟機。',monitor:'沉甸甸的 CRT 螢幕放上桌了。背後垂著兩條線。',kb:'鍵盤放好了。電線末端是紫色接頭。',ms:'滑鼠放好了。電線末端是綠色接頭。',pcord:'電源線插上延長線了。另一頭要接到主機背後。',cd:'光碟放上托盤。'};
 const CMSG={'p-atx':'主機板的 ATX 電源接頭插好了。','p-lineout':'綠色插頭插進音效卡的 LINE OUT。','p-fan':'風扇的線接上 CPU FAN 插座。','p-hdd':'排線接上硬碟。','p-cd':'排線接上光碟機。','p-acin':'主機電源線插好了。','p-strip':'螢幕插頭插上延長線。','p-vga':'鎖上藍色接頭的兩顆螺絲。','p-kb':'插進紫色的孔。','p-ms':'插進綠色的孔。'};
 let lastPT='mouse';addEventListener('pointerdown',e=>{lastPT=e.pointerType},true);
-const S={has:{},ram:0,jumper:'S',cdj:'S',seq:0,lev:false,cpuLk:false,clip:false,tray:false,cdIn:false,fdIn:false,on:false,mode:'off',zoom:false,run:0,bios:[],sel:null,drag:null,pd:null,wait:null,ms:false,seen:[1,0,0,0],hover:null,dealt:new Set(),newCards:[],landing:new Set(),cd:null,pan:null,zk:1,off:0,intro:1,fo:0,fopen:0,slow:0,skip:0};
+const S={has:{},ram:0,jumper:'S',cdj:'S',seq:0,lev:false,cpuLk:false,clip:false,tray:false,cdIn:false,fdIn:false,on:false,mode:'off',zoom:false,run:0,bios:[],sel:null,drag:null,pd:null,wait:null,ms:false,seen:[1,0,0,0],hover:null,mdm:'adsl',dealt:new Set(),newCards:[],landing:new Set(),cd:null,pan:null,zk:1,off:0,intro:1,fo:0,fopen:0,slow:0,skip:0};
 const used=id=>id==='ram'?S.ram>0:id==='cd'?S.disc===id:id==='fd'?S.fdIn:!!S.has[id];
 
 /* ---------- 音效（Web Audio 即時合成）---------- */
@@ -1861,9 +1897,13 @@ const SFXD={
   n(8,'F',181.70,518,.032,[2,30,.84,10],G);n(11,'square',363.40,485,.006,[2,42,.65,11],{gap:1,lp:{f:2300,q:.65}});n(16,'sine',548.80,456,.005,[3,55,.58,15],{gap:1,lp:{f:1800,q:.7}});n(22,'N',2380,464,.008,[3,60,.33,19],{gap:1,q:1.15});
   n(180,'N',2850,19,.020,[1,16,.01,2],{q:1.8});n(420,'N',1950,23,.023,[1,20,.01,2],{q:1.4});n(466,'sawtooth',181.70,51,.008,[2,18,.52,12],{f2:164.20,gl:43,lp:{f:1850,q:.7}});n(495,'N',1560,31,.025,[1,28,.01,2],{q:.85,f2:920})}},
  bsodr:{f:n=>{n(0,'E',587.33,112,.022,[4,32,.30,56],{lp:{f:2900,q:.65}});n(3,'sine',1174.66,51,.003,[3,14,.18,29],{lp:{f:2800,q:.65}})}}};
+const NB={};let nbP=null;
+function netLoad(){if(!ac||!window.NETSFX)return Promise.resolve();return nbP||(nbP=Promise.all(Object.entries(NETSFX).map(([k,b])=>ac.decodeAudioData(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer).then(x=>{NB[k]=x}).catch(()=>{}))))}
+function sxBuf(ev,k){const b=NB[k];if(!b)return;const s=ev.c.createBufferSource();s.buffer=b;s.connect(ev.in);s.start(ev.T);ev.src.push(s);ev.end=ev.T+b.duration}
+const NETT=['offhook','dtmf','ringback','handshake','busy'];NETT.forEach(k=>SFXD[k]={f:(n,a,ev)=>sxBuf(ev,k)});
 SFXD.bsodFull={f:(n,a,ev)=>{SFXD.bsod.f(n,a,ev);ev.bus=null;SFXD.bsodr.f((t,ty,f,d,v,...r)=>n(t+600,ty,f,d,v*(SXK.bsodr||1)/(SXK.bsod||1),...r))}};
 // 事件總增益（依離線渲染響度校準）
-const SXK={startup:1.13,win:1.35,error:1.115,stop:.906,question:1.32,shutdown:.89,count:1.5,go:1.12,last:2.24,pop:1.97,hit:1.03,clear:1.55,dash:1.12,dashEnd:1.66,bsod:.683,bsodFull:.683,bsodr:1.645};
+const SXK={startup:1.13,win:1.35,error:1.115,stop:.906,question:1.32,shutdown:.89,count:1.5,go:1.12,last:2.24,pop:1.97,hit:1.03,clear:1.55,dash:1.12,dashEnd:1.66,bsod:.683,bsodFull:.683,bsodr:1.645,offhook:.06,dtmf:.065,ringback:.055,handshake:.09,busy:.06};
 const PLAYT=['pintro','count','go','last','pop','hit','clear','dash','dashEnd'];
 function sxBuild(c,dest,id,a){const D=SFXD[id],ev=sxEv(c,dest,id,D.sp,SXK[id]||1);D.f((t,ty,f,d,v,ad,o)=>sxV(ev,ty,f,t,d,v,ad,o),a||{},ev);sxFin(ev);return ev}
 function sfx(id,a){if(!ac||SX.quiet||!SFXD[id]||!SO()||gv()<=0||S.spkVol<=0)return null;
@@ -1890,14 +1930,15 @@ const icon=id=>`<svg viewBox="0 0 40 28">${ICN[id]}</svg>`;
 const WI={comp:R(2,1,12,10,'#404040')+R(2,1,11,1,'#fff')+R(2,2,1,8,'#dfdfdf')+R(3,2,10,8,'#c0c0c0')+R(4,3,8,6,'#003f60')+R(5,4,6,4,'#008080')+R(6,11,4,2,'#808080')+R(4,13,8,1,'#dfdfdf')+R(3,14,10,1,'#404040')+R(11,9,1,1,'#80ff80'),docs:R(1,3,6,2,'#404040')+R(2,4,5,2,'#ffffb0')+R(1,5,14,9,'#806020')+R(2,5,12,1,'#ffffb0')+R(2,6,12,7,'#e8c858')+R(2,7,12,1,'#fff090')+R(3,12,10,1,'#d0a838')+R(2,14,12,1,'#404040'),net:R(1,2,6,5,B)+R(2,3,4,3,'#2b7f7c')+R(9,8,6,5,B)+R(10,9,4,3,'#2b7f7c')+R(4,7,1,4,'#333')+R(4,11,6,1,'#333'),bin:R(5,1,6,2,'#808080')+R(6,1,4,1,'#fff')+R(3,3,10,2,'#404040')+R(3,3,9,1,'#fff')+R(4,5,8,10,'#808080')+R(4,5,1,9,'#fff')+R(5,5,6,9,'#dfdfdf')+R(6,6,1,7,'#a0a0a0')+R(9,6,1,7,'#a0a0a0')+R(5,14,6,1,'#404040'),logo:R(1,1,14,14,'#003f60')+R(1,1,13,1,'#1084d0')+R(2,2,12,12,'#008080')+R(3,3,10,7,'#a8d8f0')+R(9,4,3,3,'#ffe078')+R(3,9,4,3,'#70b878')+R(7,10,6,2,'#408858')+R(3,12,10,1,'#004848'),A:R(2,5,12,7,'#c0c0c0')+R(4,7,8,1,'#222')+R(11,10,2,1,'#3c3'),C:R(1,6,14,6,'#bbb')+R(2,7,12,1,'#ddd')+R(12,10,2,1,'#3c3'),D:'<circle cx="8" cy="8" r="6" fill="#d8dde6"/><circle cx="8" cy="8" r="2" fill="#888"/>',txt:R(3,1,10,14,'#fff','stroke="#777" stroke-width=".5"')+R(5,4,6,1,'#777')+R(5,7,6,1,'#777')+R(5,10,4,1,'#777'),bat:R(3,1,10,14,'#ddd')+R(5,4,6,1,'#555')+R(5,7,6,1,'#555')+R(9,11,3,3,'#888'),exe:R(1,1,14,14,'#5b8f3a')+'<polygon points="5,4 11,4 13,8 11,12 5,12 3,8" fill="#9c9a94" stroke="#555" stroke-width=".5"/>'};
 WI.fold=WI.docs;WI.pz0=R(1,1,14,14,'#fff')+R(1,1,14,1,'#333')+R(1,14,14,1,'#333')+R(1,1,1,14,'#333')+R(14,1,1,14,'#333')+R(5,1,1,14,'#999')+R(10,1,1,14,'#999')+R(1,5,14,1,'#999')+R(1,10,14,1,'#999')+R(2,2,2,2,'#2a4ab0')+R(11,7,2,2,'#2a4ab0')+R(6,11,2,2,'#2a4ab0');WI.pz1=R(1,1,14,14,'#fff')+R(1,1,14,1,'#333')+R(1,14,14,1,'#333')+R(1,1,1,14,'#333')+R(14,1,1,14,'#333')+R(2,2,6,6,'#333')+R(8,8,6,6,'#333')+'<path d="M2 2l6 6M8 8l6 6" stroke="#fff" stroke-width=".8"/>'+R(9,3,4,4,'#9ab8e0')+R(3,9,4,4,'#9ab8e0');WI.pz2=R(1,1,14,14,'#fff')+'<path d="M3 3h6v3h4v7H6v-3H3z" fill="none" stroke="#222" stroke-width="1.4"/>';WI.bak=R(3,1,10,14,'#ddd')+R(3,1,10,1,'#888')+R(5,5,6,1,'#999')+R(5,8,6,1,'#999')+R(9,10,4,4,'#c33');WI.lnk=WI.pz0+R(1,10,5,5,'#fff')+R(1,10,5,1,'#000')+'<path d="M2 14l3-3M3 11h2v2" stroke="#000" stroke-width=".8" fill="none"/>';WI.owl=R(1,4,14,10,'#3a2618')+R(1,12,14,3,'#6b4424')+R(4,2,8,9,'#c8ccd4')+R(4,2,8,2,'#eef')+R(6,11,4,2,'#9aa0aa');WI.bmp=R(2,2,12,12,'#fff')+R(2,2,12,1,'#888')+R(4,8,3,4,'#3a7ad8')+R(8,5,5,7,'#e0b030')+R(3,12,10,1,'#4a9a4a');WI.mines=R(1,1,14,14,'#c0c0c0')+R(1,1,14,1,'#fff')+R(1,1,1,14,'#fff')+R(14,1,1,14,'#808080')+R(1,14,14,1,'#808080')+R(6,4,4,8,'#111')+R(4,6,8,4,'#111')+R(7,2,2,12,'#111')+R(2,7,12,2,'#111')+R(6,6,2,2,'#fff');WI.pack=R(4,2,8,3,'#6b4a26')+R(5,3,6,1,'#3a2a14')+R(2,5,12,10,'#a8743a')+R(2,5,12,1,'#c8955a')+R(4,8,8,5,'#8a5a2a')+R(4,8,8,1,'#c8955a')+R(7,9,2,2,'#e8c030')+R(2,14,12,1,'#5a3a18');
 
+WI.dun=R(1,1,8,8,'#1a4a8a')+R(2,0,6,1,'#1a4a8a')+R(2,9,6,1,'#1a4a8a')+R(2,1,3,3,'#4ab86a')+R(5,4,3,3,'#4ab86a')+R(2,6,2,2,'#4ab86a')+R(6,1,1,1,'#9ad8f0')+R(5,10,10,5,'#404040')+R(5,10,9,4,'#e3dcc8')+R(6,12,7,1,'#222428')+R(7,12,1,1,'#ff3322')+R(9,12,1,1,'#33ff55')+R(11,12,1,1,'#33ff55')+R(10,5,4,1,'#222')+R(13,5,1,5,'#222');WI.hii=R(1,3,7,6,B)+R(2,4,5,4,'#2b7f7c')+R(3,9,3,1,'#808080')+R(8,7,7,6,B)+R(9,8,5,4,'#1a4a8a')+R(10,13,3,1,'#808080')+R(9,3,5,1,'#e8c030')+R(11,4,1,2,'#e8c030')+R(3,11,3,1,'#e8c030')+R(4,12,1,1,'#e8c030');
 const ico=k=>`<svg viewBox="0 0 16 16" class="i">${WI[k]}</svg>`;
 
 /* ---------- 紙箱 ---------- */
-const CN={atx:'ATX 電源接頭',fan:'CPU 風扇的線',ideA:'IDE 排線（中段接頭）',ideB:'IDE 排線（末端接頭）',pcord:'主機電源線（另一頭）',hddp:'大 4P 電源線',cdp:'大 4P 電源線',fddp:'軟碟機電源線（小 4P）',fddc:'軟碟排線',fp:'前面板線（電源開關、燈號）',spka:'喇叭音源線（綠色）',spkp:'喇叭電源線',scord:'延長線插頭',mpow:'螢幕電源線',vgac:'螢幕訊號線（VGA）',kbc:'鍵盤線',msc:'滑鼠線'};
+const CN={atx:'ATX 電源接頭',fan:'CPU 風扇的線',ideA:'IDE 排線（中段接頭）',ideB:'IDE 排線（末端接頭）',pcord:'主機電源線（另一頭）',hddp:'大 4P 電源線',cdp:'大 4P 電源線',fddp:'軟碟機電源線（小 4P）',fddc:'軟碟排線',fp:'前面板線（電源開關、燈號）',spka:'喇叭音源線（綠色）',spkp:'喇叭電源線',scord:'延長線插頭',mpow:'螢幕電源線',vgac:'螢幕訊號線（VGA）',kbc:'鍵盤線',msc:'滑鼠線',mdp:'數據機變壓器',lan:'RJ-45 網路線',mds:'RS-232 序列埠線',phone:'RJ-11 電話線'};
 const cicon=c=>{const col=PLUG[c.type][3]||c.pc,w=c.r>.04?5:3.5;return `<svg viewBox="0 0 40 28">${P('M2 25 C 12 25, 10 14, 22 14','#3a2e1f',w+2)}${P('M2 25 C 12 25, 10 14, 22 14',c.col,w)}${R(21,7,13,14,'#3a2e1f')}${R(22,8,11,12,col)}${R(33,11,5,6,'#9a9a9a')}</svg>`};
 const ART={};
 // 每張卡的目的地：零件看放置區，線材看要插的插孔；依聚焦層級（外 → 內）、再依該層預設視角的左 → 右排序
-const CTGT={atx:'p-atx',fan:'p-fan',ideA:'p-hdd',ideB:'p-cd',hddp:'p-hddpw',cdp:'p-cdpw',fddp:'p-fddpw',fddc:'p-fdd',fp:'p-fp',spka:'p-lineout',spkp:'p-strip2',mpow:'p-strip0',vgac:'p-vga',kbc:'p-kb',msc:'p-ms',scord:'p-wall0'};
+const CTGT={atx:'p-atx',fan:'p-fan',ideA:'p-hdd',ideB:'p-cd',hddp:'p-hddpw',cdp:'p-cdpw',fddp:'p-fddpw',fddc:'p-fdd',fp:'p-fp',spka:'p-lineout',spkp:'p-strip2',mpow:'p-strip0',vgac:'p-vga',kbc:'p-kb',msc:'p-ms',scord:'p-wall0',mdp:'p-wall1',lan:'p-nic-rj45',mds:'p-com1',phone:'p-phone-wall'};
 let NORD=null;const nRight=k=>{if(k==='root')return V(1,0,0);const v=NODES[k].v;return V(v[2],0,-v[0]).normalize()};
 function nord(){if(NORD)return NORD;const N={};let i=0;const walk=(k,d)=>{N[k]=[d,i++];const r=nRight(k);Object.keys(NODES).filter(c=>NODES[c].p===k).map(c=>[c,nodeBox(c).getCenter(V(0,0,0)).dot(r)]).sort((a,b)=>a[1]-b[1]).forEach(([c])=>walk(c,d+1))};walk('root',0);return NORD=N}
 function cardKey(id){let node,pos,ti;if(id.startsWith('c:')){const c=id.slice(2),p=c==='pcord'?(S.pcEnd==='case'?'p-strip':'p-acin'):CTGT[c],P=PB[p];node=PO[p];pos=wp(P.o,P.p);ti=100+CAB.findIndex(q=>q.id===c)}
@@ -1907,7 +1948,7 @@ function sortCards(L){try{const K=new Map(L.map(id=>[id,cardKey(id)]));return L.
 function cardIds(){return sortCards(ORDER.filter(id=>!used(id)&&S.dealt.has(id)).concat(typeof CAB==='undefined'?[]:CAB.filter(c=>c.ex()&&!c.port&&!(S.cd&&S.cd.id==='c:'+c.id&&false)&&S.dealt.has('c:'+c.id)).map(c=>'c:'+c.id)))}
 const cname=id=>MTW&&MTW[id.slice(2)]?MTW[id.slice(2)].n[!S.tw[id.slice(2)]?0:S.tw[id.slice(2)].end==='mon'?1:2]:id==='c:pcord'?(S.pcEnd==='case'?'主機電源線（插頭端）':'主機電源線（主機端）'):id.startsWith('c:')?CN[id.slice(2)]:IT[id][0];
 // 卡片上只寫短名稱，讓圖片大一點；完整名稱留在 aria-label
-const CSH={'主機殼':['機殼','Case'],'電源供應器 300W':['電源供應器','PSU'],'主機板':['主機板','Motherboard'],'音效卡':['音效卡','Sound Card'],'喇叭（一對）':['喇叭','Speakers'],'CPU 233MHz':['CPU','CPU'],'散熱膏':['散熱膏','Paste'],'CPU 散熱風扇':['風扇','CPU Fan'],'記憶體 32MB':['記憶體','RAM'],'AGP 顯示卡':['顯示卡','Graphics'],'硬碟 4.3GB':['硬碟','Hard Drive'],'光碟機 24X':['光碟機','CD-ROM'],'軟碟機 1.44MB':['軟碟機','Floppy'],'IDE 排線':['IDE 排線','IDE Cable'],'15 吋 CRT 螢幕':['螢幕','Monitor'],'鍵盤':['鍵盤','Keyboard'],'滑鼠':['滑鼠','Mouse'],'主機電源線':['電源線','Power Cord'],'光碟':['光碟','CD'],'3.5 吋磁片':['磁片','Floppy Disk'],'ATX 電源接頭':['ATX 電源','ATX Power'],'CPU 風扇的線':['風扇線','Fan Cable'],'IDE 排線（中段接頭）':['IDE 中段','IDE Middle'],'IDE 排線（末端接頭）':['IDE 末端','IDE End'],'主機電源線（另一頭）':['電源線','Power Cord'],'主機電源線（插頭端）':['電源線插頭','Power Plug'],'主機電源線（主機端）':['電源線','Power Cord'],'大 4P 電源線':['大 4P','Large 4-pin'],'軟碟機電源線（小 4P）':['小 4P','Small 4-pin'],'軟碟排線':['軟碟排線','Floppy Cable'],'前面板線（電源開關、燈號）':['前面板線','Front Panel'],'喇叭音源線（綠色）':['音源線','Audio Cable'],'喇叭電源線':['喇叭電源','Speaker Power'],'延長線插頭':['延長線','Power Strip'],'螢幕電源線':['螢幕電源','Monitor Power'],'螢幕電源線（插頭端）':['螢幕電源','Monitor Power'],'螢幕電源線（螢幕端）':['螢幕電源','Monitor Power'],'螢幕訊號線（VGA）':['VGA 線','VGA Cable'],'螢幕訊號線（接主機端）':['VGA 線','VGA Cable'],'螢幕訊號線（接螢幕端）':['VGA 線','VGA Cable'],'鍵盤線':['鍵盤線','KB Cable'],'滑鼠線':['滑鼠線','Mouse Cable']},cshort=n=>CSH[n]?LZ(...CSH[n]):n;
+const CSH={'主機殼':['機殼','Case'],'電源供應器 300W':['電源供應器','PSU'],'主機板':['主機板','Motherboard'],'音效卡':['音效卡','Sound Card'],'喇叭（一對）':['喇叭','Speakers'],'CPU 233MHz':['CPU','CPU'],'散熱膏':['散熱膏','Paste'],'CPU 散熱風扇':['風扇','CPU Fan'],'記憶體 32MB':['記憶體','RAM'],'AGP 顯示卡':['顯示卡','Graphics'],'硬碟 4.3GB':['硬碟','Hard Drive'],'光碟機 24X':['光碟機','CD-ROM'],'軟碟機 1.44MB':['軟碟機','Floppy'],'IDE 排線':['IDE 排線','IDE Cable'],'15 吋 CRT 螢幕':['螢幕','Monitor'],'鍵盤':['鍵盤','Keyboard'],'滑鼠':['滑鼠','Mouse'],'主機電源線':['電源線','Power Cord'],'光碟':['光碟','CD'],'3.5 吋磁片':['磁片','Floppy Disk'],'ATX 電源接頭':['ATX 電源','ATX Power'],'CPU 風扇的線':['風扇線','Fan Cable'],'IDE 排線（中段接頭）':['IDE 中段','IDE Middle'],'IDE 排線（末端接頭）':['IDE 末端','IDE End'],'主機電源線（另一頭）':['電源線','Power Cord'],'主機電源線（插頭端）':['電源線插頭','Power Plug'],'主機電源線（主機端）':['電源線','Power Cord'],'大 4P 電源線':['大 4P','Large 4-pin'],'軟碟機電源線（小 4P）':['小 4P','Small 4-pin'],'軟碟排線':['軟碟排線','Floppy Cable'],'前面板線（電源開關、燈號）':['前面板線','Front Panel'],'喇叭音源線（綠色）':['音源線','Audio Cable'],'喇叭電源線':['喇叭電源','Speaker Power'],'延長線插頭':['延長線','Power Strip'],'螢幕電源線':['螢幕電源','Monitor Power'],'螢幕電源線（插頭端）':['螢幕電源','Monitor Power'],'螢幕電源線（螢幕端）':['螢幕電源','Monitor Power'],'螢幕訊號線（VGA）':['VGA 線','VGA Cable'],'螢幕訊號線（接主機端）':['VGA 線','VGA Cable'],'螢幕訊號線（接螢幕端）':['VGA 線','VGA Cable'],'鍵盤線':['鍵盤線','KB Cable'],'滑鼠線':['滑鼠線','Mouse Cable'],'REALFAKE PCI 網路卡':['網路卡','NIC'],'USRoboticz ADSL 數據機':['數據機','Modem'],'USRoboticz 56K 數據機':['數據機','Modem'],'RS-232 序列埠線':['序列線','Serial'],'數據機變壓器':['變壓器','Modem PWR'],'RJ-45 網路線':['網路線','LAN Cable'],'RJ-11 電話線':['電話線','Phone'],'RJ-11 電話線（牆壁端）':['電話線','Phone'],'RJ-11 電話線（數據機端）':['電話線','Phone']},cshort=n=>CSH[n]?LZ(...CSH[n]):n;
 function mkCard(id){const d=document.createElement('div');d.className='card'+(id.startsWith('c:')?' cab':'');d.dataset.id=id;d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label',cname(id));d.innerHTML=`<span class="well"><img alt="" src="${ART[id==='c:pcord'&&S.pcEnd==='case'?'c:pcord#wall':id==='c:mpow'&&S.tw&&S.tw.mpow&&S.tw.mpow.end==='far'?'c:pcord':id]||''}"></span><b>${cshort(cname(id))}</b>`;return d}
 function renderTray(){if(!hand)return;let ids=cardIds();if(typeof CAB!=='undefined')CAB.forEach(c=>{if(c.ex()&&!c.port&&!S.dealt.has('c:'+c.id)&&!S.intro){S.dealt.add('c:'+c.id);ids.push('c:'+c.id);S.newCards.push('c:'+c.id)}});
  ids=sortCards(ids);const have=new Map([...hand.children].map(e=>[e.dataset.id,e]));have.forEach((e,id)=>{if(!ids.includes(id)&&!(S.cd&&S.cd.id===id))e.remove()});
@@ -1916,7 +1957,7 @@ function layoutHand(){const els=[...hand.children];
  els.forEach(e=>{const id=e.dataset.id,on=S.sel===id,out=!!(S.cd&&S.cd.drag&&S.cd.id===id)||S.landing.has(id);e.style.left='';e.style.zIndex='';if(!e.dataset.ret)e.style.transform='';e.classList.toggle('sel',on);e.setAttribute('aria-pressed',String(on));e.classList.toggle('out',out);e.tabIndex=out?-1:0});
  handFit();
  if(!S.cd&&!S.hoverM)S.lift=S.sel;applyLift();
- S.newCards.splice(0).forEach(id=>{const e=hand.querySelector(`[data-id="${id}"]`);if(e){const r=e.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,24,GOLD)}})}
+ if(!S.zoom)S.newCards.splice(0).forEach(id=>{const e=hand.querySelector(`[data-id="${id}"]`);if(e){const r=e.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,24,GOLD)}})}
 // 卡槽：排得下就置中；超過可用寬度改成可捲動，兩端各一顆 44px 翻找鍵（沒有該方向內容時停用）
 const HL=$('#hl'),HR=$('#hr');
 // 量寬度時會暫時拿掉 .scroll（版面改成置中），捲動位置會被重設；先記下再還原，點選卡片時手牌才不會跳回最左邊
@@ -1931,7 +1972,8 @@ hand.addEventListener('scroll',handEnds,{passive:true});addEventListener('resize
 hand.addEventListener('focusin',e=>{const c=e.target.closest('.card');if(c)c.scrollIntoView({block:'nearest',inline:'nearest'})});
 function applyLift(){const els=[...hand.children],i=els.findIndex(e=>e.dataset.id===S.lift);els.forEach((e,j)=>{e.classList.toggle('lift',j===i);e.classList.toggle('near',i>=0&&Math.abs(j-i)===1)})}
 function setLift(id){const ch=S.lift!==id;S.lift=id;applyLift();if(ch&&id)nz(.03,3200,1,.08)}
-function selItem(id){S.sel=S.sel===id?null:id;tick();layoutHand();setLift(S.sel)}
+const modFlip=id=>{if(id==='c:phone'&&curN()==='modem'&&!(S.tw.phone&&S.tw.phone.end==='mon'))pushF('modB')};
+function selItem(id){if(S.sel!==id)modFlip(id);S.sel=S.sel===id?null:id;tick();layoutHand();setLift(S.sel)}
 
 /* ---------- 粒子 ---------- */
 const fxc=$('#fx'),fx=fxc.getContext('2d'),PT2=[],GOLD=['#ffe38a','#ffd24a','#fff6d8','#f2a93b','#ffffff'],DUST=['#c9a86a','#a77b4a','#e8cf96','#8a6a40'];
@@ -2277,7 +2319,7 @@ const ioT=T2(14,36,x=>{F(x,'#b8bcc0',0,0,14,36);bevel(x,14,36,'#d8dcde','#8a8e92
 bxF(.36,.9,.02,'#b8bcc0',{nz:ioT},.6,2.95,-2.17,caseG);cy(.07,.05,'#8a5cc8',.67,3.2,-2.197,caseG,'z',.07,14);cy(.07,.05,'#3fa34d',.51,3.2,-2.197,caseG,'z',.07,14);cy(.035,.01,'#222',.67,3.2,-2.225,caseG,'z',.035,10);cy(.035,.01,'#222',.51,3.2,-2.225,caseG,'z',.035,10);
 {const u=USBA(),d9=DE9M();bxF(.055,.11,.03,'#222',{nz:u},.51,2.98,-2.18,caseG);bxF(.055,.11,.03,'#222',{nz:u},.67,2.98,-2.18,caseG);bxF(.09,.32,.04,'#c0458a',{nz:DB25F()},.51,2.68,-2.18,caseG);bxF(.08,.16,.04,'#2a9d9d',{nz:d9},.67,2.77,-2.18,caseG);bxF(.08,.16,.04,'#2a9d9d',{nz:d9},.67,2.59,-2.18,caseG)}MBK.push([k0,mk()]);
 const slotT=T2(32,6,x=>{F(x,'#bfc3c7',0,0,32,6);bevel(x,32,6,'#dfe3e6','#8a8e92');F(x,'#8a8e92',4,3,24,1);screw(x,29,2)});
-const strip0=bxF(.8,.14,.02,'#bfc3c7',{nz:slotT},.3,1.82,-2.17,caseG);const pciCov=bxF(.8,.14,.02,'#bfc3c7',{nz:slotT},.3,1.52,-2.17,caseG);[1.22,.92].forEach(y=>bxF(.8,.14,.02,'#bfc3c7',{nz:slotT},.3,y,-2.17,caseG));
+const strip0=bxF(.8,.14,.02,'#bfc3c7',{nz:slotT},.3,1.82,-2.17,caseG);const pciCov=bxF(.8,.14,.02,'#bfc3c7',{nz:slotT},.3,1.52,-2.17,caseG);const[nicCov]=[1.22,.92].map(y=>bxF(.8,.14,.02,'#bfc3c7',{nz:slotT},.3,y,-2.17,caseG));
 
 // 可安裝零件（先隱藏）
 const PT={};
@@ -2286,6 +2328,12 @@ PT.snd=grp(0,0,0,caseG);bxF(.62,.04,1.15,'#245a3a',{py:sndT},.42,1.56,-1.45,PT.s
 {const brT=T2(32,6,x=>{F(x,'#c8ccd0',0,0,32,6);bevel(x,32,6,'#e6e9ec','#8a8e92');screw(x,29,2);TX(x,'OUT',11.2,5.6,2.2,'#2a7a3a','center');TX(x,'IN',7.2,5.6,2.2,'#2a4a8a','center');TX(x,'MIC',3.2,5.6,2.2,'#a03060','center')});bxF(.8,.14,.02,'#c8ccd0',{nz:brT},.3,1.52,-2.175,PT.snd);
  [['#3fa34d',.42],['#4a74c8',.52],['#d05a8a',.62]].forEach(([c,x])=>{cy(.03,.03,c,x,1.535,-2.19,PT.snd,'z',.03,12);cy(.014,.01,'#111',x,1.535,-2.206,PT.snd,'z',.014,8)});
  const gpT=T2(15,6,x=>{F(x,'#1a1a1a',0,0,15,6);for(let r=0;r<2;r++)for(let i=0;i<7;i++)F(x,'#9aa0a6',1.5+i*1.8+r,1.5+r*2.4,1,1)});bx(.3,.09,.04,'#d4b24a',.08,1.52,-2.19,PT.snd);bxF(.24,.06,.012,'#1a1a1a',{nz:gpT},.08,1.52,-2.214,PT.snd)}
+
+PT.nic=grp(0,0,0,caseG);{const N=PT.nic,G='#1b5e3a',pcb=T2(62,108,x=>{F(x,G,0,0,62,108);for(let i=0;i<26;i++)F(x,'#2d8a56',(i*13)%54,(i*29)%102,i%2?9:1,i%2?1:10);x.strokeStyle='#e8f0e8';x.lineWidth=.6;x.strokeRect(18,56,24,24);TXM(x,'REALFAKE',31,13,7,'#f0f4f0','center');TXM(x,'RTL-8139D',31,21,5.4,'#f0f4f0','center');TXM(x,'10/100M PCI',31,100,4.6,'#f0f4f0','center')},false),
+ chip=T2(18,18,x=>{F(x,'#1f2226',0,0,18,18);TXM(x,'REALFAKE',9,8,2.9,'#e8ecef','center');TXM(x,'8139D',9,13,3.2,'#e8ecef','center')},false);
+ bxF(.62,.04,1.08,G,{py:pcb},.42,1.26,-1.485,N);bx(.03,.06,.68,'#d4af37',.755,1.25,-1.4,N);bxF(.18,.025,.18,'#1f2226',{py:chip},.4,1.2925,-1.45,N);bx(.09,.025,.04,'#c8ccd0',.25,1.2925,-1.3,N);bx(.14,.04,.16,'#181818',.42,1.3,-1.8,N);
+ const brT=T2(80,14,x=>{F(x,'#c4c7cc',0,0,80,14);bevel(x,80,14,'#e6e9ec','#8a8e92');screw(x,74,6);TX(x,'LINK',44,5.5,3.4,'#2a2e34','center');TX(x,'ACT',44,11.5,3.4,'#2a2e34','center')}),jk=T2(26,22,x=>{F(x,'#b8bcc2',0,0,26,22);F(x,'#141414',4,7,18,12);F(x,'#141414',9,3,8,4);for(let i=0;i<8;i++)F(x,'#c9a640',6+i*2,16,1,3)});
+ bxF(.8,.14,.02,'#c4c7cc',{nz:brT},.3,1.22,-2.175,N);bxF(.13,.11,.12,'#b8bcc2',{nz:jk},.45,1.22,-2.16,N);bx(.025,.025,.015,'#1e3a1e',.33,1.25,-2.19,N);bx(.025,.025,.015,'#3a2e10',.33,1.19,-2.19,N)}
 
 const cpuT=T2(18,18,x=>{F(x,'#d8d0b8',0,0,18,18);dots(x,'#d4b24a',1,1,17,17,16);F(x,'#8a7a50',6,6,6,6);F(x,'#6a5a38',7,7,4,4);F(x,'#4a4a4a',2,14,8,1);F(x,'#4a4a4a',2,16,5,1);F(x,'#d4b24a',1,1,2,1);F(x,'#d4b24a',1,1,1,2)});
 const pinT=T2(24,24,x=>{F(x,'#6a5a38',0,0,24,24);for(let i=1;i<23;i+=2)for(let j=1;j<23;j+=2)if(!(i>6&&i<17&&j>6&&j<17))F(x,'#e0c060',i,j,1,1);F(x,'#6a5a38',0,0,3,3)});
@@ -2420,12 +2468,23 @@ const kbT=T2(248,72,x=>{F(x,'#bfb48c',0,0,248,72);bevel(x,248,72,'#d9cfa8','#9c9
 const kbG=grp(.5,0,1.95,scene);PT.kb=kbG;bx(3.2,.14,1.0,B2,0,.07,0,kbG);bx(3.0,.02,.85,tmat(kbT),0,.15,0,kbG);
 const msT=T2(12,18,x=>{F(x,B2,0,0,12,18);F(x,'#a99d76',0,9,12,1);F(x,'#a99d76',6,10,1,8);F(x,'#ece3c2',1,16,4,1);F(x,'#ece3c2',7,16,4,1);F(x,'#bfb48c',0,0,12,1);F(x,'#4a4232',5,12,3,4);F(x,'#7a7058',5,12,3,1)},false);
 const msG=grp(3.0,0,2.15,scene);PT.ms=msG;bxF(.42,.14,.62,B2,{py:msT},0,.08,0,msG);bx(.36,.04,.56,'#bfb48c',0,.01,0,msG);bx(.36,.05,.3,B2,0,.175,.14,msG);bx(.3,.03,.2,B2,0,.21,.15,msG);bx(.46,.08,.5,B2,0,.07,.02,msG);
+const mdLed=[],MLED=[['#ff3322','#3a1414'],['#33ff55','#143a1a'],['#33ff55','#143a1a'],['#33ff55','#143a1a'],['#ffaa22','#3a2a10']];
+const mdMap=[],mdSwap=(m,a,b)=>[].concat(m.material).forEach(q=>{if(q.map===a)mdMap.push([q,a,b])}),mdAlt=(m,k)=>{m.userData.mdm=k;m.userData.noFix=1;return m};
+const modemG=grp(-4.3,0,-.85,scene);PT.modem=modemG;{const D=modemG,C='#e3dcc8';bx(.95,.14,.68,C,0,.07,0,D);bx(.92,.08,.62,C,0,.17,-.02,D).rotation.x=3*PI/180;
+ {const f=(L,n)=>T2(172,18,x=>{F(x,'#222428',0,0,172,18);L.forEach((t,i)=>TX(x,t,16+i*18,16,5.4,'#d8dce0','center'));TX(x,'USRoboticz',112,8.5,7,'#fff');TX(x,n,112,15.5,5.6,'#d8dce0')}),a=f(['PWR','DSL','LAN','TX','RX'],'Sportz ADSL'),b=f(['PWR','TR','MR','CD','RX'],'Sportz 56K V.90');mdSwap(bxF(.86,.09,.02,'#222428',{pz:a},0,.1,.34,D),a,b)}
+ MLED.forEach((c,i)=>mdLed.push(cy(.018,.02,bmat(c[1]),-.35+i*.09,.115,.352,D,'z',.018,12)));
+ const top=(s,n)=>T2(152,44,x=>{F(x,C,0,0,152,44);F(x,'#1f3a78',0,0,152,3);F(x,'#1f3a78',0,41,152,3);TX(x,'USRoboticz',76,18,14,'#1f3a78','center');TX(x,s,76,28,8,'#333','center');TX(x,n,76,37,6.6,'#333','center')}),ta=top('ADSL MODEM','G.DMT / 512K'),tp=new THREE.Mesh(new THREE.PlaneGeometry(.76,.22),tmat(ta));mdSwap(tp,ta,top('56K FAXMODEM','V.90 / K56flexx'));tp.position.set(0,.2115,-.02);tp.rotation.x=-PI/2+3*PI/180;D.add(tp);
+ bx(.07,.05,.03,'#c0392b',-.4,.08,-.34,D);cy(.03,.02,'#1a1a1a',-.27,.08,-.345,D,'z',.03,12);mdAlt(bxF(.12,.078,.02,'#d8d2c0',{nz:T2(26,20,x=>{F(x,'#d8d2c0',0,0,26,20);F(x,'#141414',3,6,20,12);F(x,'#141414',9,2,8,4);for(let i=0;i<8;i++)F(x,'#c9a640',5.2+i*2,15,1,3)})},-.05,.08,-.345,D),'adsl');mdAlt(bx(.22,.07,.03,'#9aa0a6',-.05,.08,-.34,D),'56k').visible=false;
+ const rj=T2(18,16,x=>{F(x,'#d8d2c0',0,0,18,16);F(x,'#141414',2,5,14,9);F(x,'#141414',6,2,6,3);for(let i=0;i<4;i++)F(x,'#d4a843',5.5+i*2,11,1,3)});[.18,.34].forEach(a=>bxF(.09,.08,.02,'#d8d2c0',{nz:rj},a,.08,-.345,D));
+ const lbT=n=>T2(225,7.5,x=>{F(x,C,0,0,225,8);[['POWER',-.4],['9VAC',-.27],[n,-.05],['LINE',.18],['PHONE',.34]].forEach(([t,a])=>TX(x,t,112.5-a*250,6.6,7,'#2a2e34','center'))}),la=lbT('ETHERNET'),lb=new THREE.Mesh(new THREE.PlaneGeometry(.9,.03),tmat(la));mdSwap(lb,la,lbT('COM'));lb.position.set(0,.131,-.342);lb.rotation.y=PI;D.add(lb)}
 const stT=T2(56,17,x=>{F(x,'#e8e4da',0,0,56,17);bevel(x,56,17,'#f8f4ea','#c8c4ba');[20,34,48].forEach(a=>{F(x,'#c8c4ba',a-4,4,8,9);F(x,'#2a2a2a',a-2,6,1,3);F(x,'#2a2a2a',a+1,6,1,3);F(x,'#2a2a2a',a-1,10,2,1)});TX(x,'4',6,15,3,'#999')},false);
 const stripG=grp(-2.6,0,.8,scene);bxF(1.4,.16,.42,'#e8e4da',{py:stT},0,.08,0,stripG);const stripLamp=bx(.18,.08,.14,linSet(new THREE.MeshStandardMaterial({color:0x5a2a22,roughness:.35})),-.55,.18,0,stripG);bx(.12,.1,.1,'#e8e4da',-.72,.08,0,stripG);
 // 牆上的插座（雙孔，台灣常見的有接地款）
 const wallG=grp(-3.4,.72,-3.2,scene);
 const outT=T2(30,48,x=>{F(x,'#efeadc',0,0,30,48);bevel(x,30,48,'#fbf8f0','#c4bead');[5,27].forEach(y=>{F(x,'#ddd6c4',6,y,18,16);bevel2(x,6,y,18,16);F(x,'#2a2622',10,y+3,2,7);F(x,'#2a2622',18,y+3,2,7);F(x,'#2a2622',14,y+11,2,2);F(x,'#2a2622',13,y+12,4,1)});screw(x,14,23);TX(x,'110V',15,46.4,2.2,'#a49c88','center')});
 bxF(.5,.8,.05,'#efeadc',{pz:outT},0,0,.025,wallG);bx(.56,.86,.02,'#d8d2c2',0,0,.008,wallG);
+const phoneWallG=grp(-4.15,.72,-3.2,scene);{const W=phoneWallG;bx(.36,.58,.05,'#eae5d5',0,0,.025,W);[-.22,.22].forEach(y=>cy(.015,.01,'#b0aba0',0,y,.052,W,'z',.015,10));bx(.16,.18,.02,'#d8d2c0',0,0,.045,W);
+ const j=new THREE.Mesh(new THREE.PlaneGeometry(.12,.14),tmat(T2(48,56,x=>{F(x,'#d8d2c0',0,0,48,56);F(x,'#1a1a1a',9,20,30,22);F(x,'#1a1a1a',17,42,14,6);for(let i=0;i<4;i++)F(x,'#d4a843',15+i*5,20,2,9);TX(x,'TEL',24,14,9,'#6b6458','center')})));j.position.set(0,0,.056);W.add(j)}
 // 紙箱（可開箱）與裡面的零件堆
 const BXW=3.4,BXH=1.7,BXD=2.4,CB='#a77b4a',CBI='#7d5a35';const cbox=grp(-6.5,0,1.3,scene);
 // o.r 亂數來源（新貼圖用獨立種子，不動全域 rnd）、o.dn 纖維密度、o.sk 略過暗框的邊（t/b/l/r）、o.bg 自訂底色函式
@@ -2616,7 +2675,7 @@ pile('fan',cpart(PT.fan,.55,[],[0,0,-PI/2]),V(0,0,-.6),[0,.3,0]);
  g.add(mb(.2,.13,.22,'#262626',-.36,.07,-.12));g.add(mb(.13,.07,.012,'#0e0e0e',-.36,.07,-.235));g.add(mb(.07,.06,.12,'#2a2a2a',-.3,.07,.02));
  pile('pcord',g,V(-1.2,0,.7),[0,0,0])}
 {const g=pgr();cy(.05,.4,'#c9ccd2',0,.05,0,g,'x');cy(.053,.16,'#2f6fb5',.02,.05,0,g,'x');cy(.022,.1,'#9a9ea4',.25,.05,0,g,'x',.008);cy(.03,.12,'#ecece6',-.26,.05,0,g,'x');g.add(mb(.02,.13,.13,'#ecece6',-.2,.05,0));g.add(mb(.02,.1,.1,'#ecece6',-.33,.05,0));pile('paste',g,V(.95,0,.55),[0,.6,0])}
-pile('snd',cpart(PT.snd,.62),V(-.3,0,.1),[0,2.2,0]);pile('spk',cpart(spkG,.22),V(.35,0,-.1),[0,0,0]);
+pile('snd',cpart(PT.snd,.62),V(-.3,0,.1),[0,2.2,0]);pile('nic',cpart(PT.nic,.62),V(0,0,0),[0,2.2,0]);pile('modem',cpart(modemG,.7),V(0,0,0),[0,0,0]);pile('spk',cpart(spkG,.22),V(.35,0,-.1),[0,0,0]);
 pile('ms',cpart(msG,.6),V(1.3,0,.45),[0,PI-.5,0]);
 {const fT=T2(46,48,x=>{F(x,'#1f2738',0,0,46,48);F(x,'#262f44',1,1,44,46);F(x,'#b9bdc3',12,0,22,17);F(x,'#dfe2e6',12,0,22,1);F(x,'#8a8e94',12,16,22,1);F(x,'#2a2e34',25,3,5,11);F(x,'#14161c',41,0,5,1);F(x,'#14161c',44,1,2,1);
   F(x,'#f1eee2',5,21,36,25);F(x,'#cfc9b2',5,45,36,1);for(let i=0;i<4;i++)F(x,'#a6bcdc',7,27+i*5,32,1);x.fillStyle='#1a1a1a';x.font='bold 11px monospace';x.fillText('? ?',12,35);
@@ -2637,7 +2696,7 @@ zone('cpu','CPU 插座',.3,.62,.62,.62,2.7,-1.3,caseG);zone('paste','CPU 表面'
 zone('cdrom','5.25 吋機架',1.5,.46,1.95,0,3.46,1.2,caseG);zone('fdd','3.5 吋機架（外接）',1.05,.3,1.45,0,2.55,1.45,caseG);zone('hdd','3.5 吋機架（內接）',1.05,.3,1.5,0,1.2,1.295,caseG);
 zone('cdromF','5.25 吋機架',1.5,.46,.08,0,3.46,2.2,caseG);Z.cdromF.userData.slot='cdrom';zone('fddF','3.5 吋機架（外接）',1.05,.3,.08,0,2.55,2.2,caseG);Z.fddF.userData.slot='fdd';
 zone('tray','光碟機托盤',1.1,.3,1.0,-.1,3.4,2.55,caseG);zone('fslot','軟碟機插槽',.8,.2,.25,0,2.58,FZ+.12,caseG);
-zone('monitor','螢幕的位置',3.8,3.4,3.0,.6,1.7,-.8,scene);zone('kbz','鍵盤的位置',3.3,.4,1.1,.5,.2,1.95,scene);zone('msz','滑鼠的位置',.6,.4,.8,3.0,.2,2.15,scene);zone('spkz','喇叭的位置',1,1.6,.9,2.95,.77,-.55,scene);zone('spkz2','喇叭的位置',1,1.6,.9,-1.75,.77,-.55,scene);Z.spkz2.userData.slot='spkz';zone('snd','PCI 插槽',.7,.2,1.1,.42,1.56,-1.5,caseG);zone('strip','延長線插座',1.5,.4,.6,-2.6,.2,.8,scene);zone('casez','主機的位置',1.9,4.3,4.4,5.0,2.15,-.3,scene);zone('psuz','電源供應器的位置',1.7,.72,1.32,0,3.78,-1.45,caseG);zone('mbz','主機板的位置',.3,2.9,2.5,.7,1.95,-.9,caseG);
+zone('monitor','螢幕的位置',3.8,3.4,3.0,.6,1.7,-.8,scene);zone('kbz','鍵盤的位置',3.3,.4,1.1,.5,.2,1.95,scene);zone('msz','滑鼠的位置',.6,.4,.8,3.0,.2,2.15,scene);zone('spkz','喇叭的位置',1,1.6,.9,2.95,.77,-.55,scene);zone('spkz2','喇叭的位置',1,1.6,.9,-1.75,.77,-.55,scene);Z.spkz2.userData.slot='spkz';zone('snd','PCI 插槽',.7,.2,1.1,.42,1.56,-1.5,caseG);zone('nicz','PCI 插槽',.7,.2,1.1,.42,1.26,-1.5,caseG);zone('modemz','數據機的位置',1.15,.4,.9,-4.3,.2,-.85,scene);zone('strip','延長線插座',1.5,.4,.6,-2.6,.2,.8,scene);zone('casez','主機的位置',1.9,4.3,4.4,5.0,2.15,-.3,scene);zone('psuz','電源供應器的位置',1.7,.72,1.32,0,3.78,-1.45,caseG);zone('mbz','主機板的位置',.3,2.9,2.5,.7,1.95,-.9,caseG);
 
 // 線材與插孔
 const PORTS=[
@@ -2661,9 +2720,15 @@ const PORTS=[
  {id:'p-mpw',type:'acin',o:monG,p:V(.7,1.42,-2.17),n:V(0,0,-1),en:()=>!!S.has.monitor},
  {id:'p-mvga',type:'vga',o:monG,p:V(-.66,1.42,-2.17),n:V(0,0,-1),en:()=>!!S.has.monitor},
  {id:'p-wall0',type:'wall',o:wallG,p:V(0,.17,.06),n:V(0,0,1),en:()=>true},
- {id:'p-wall1',type:'wall',o:wallG,p:V(0,-.13,.06),n:V(0,0,1),en:()=>true}];
+ {id:'p-wall1',type:'wall',o:wallG,p:V(0,-.13,.06),n:V(0,0,1),en:()=>true},
+ {id:'p-com1',type:'com',o:caseG,p:V(.67,2.77,-2.2),n:V(0,0,-1),en:()=>!!S.has.mb},
+ {id:'p-com2',type:'com',o:caseG,p:V(.67,2.59,-2.2),n:V(0,0,-1),en:()=>!!S.has.mb},
+ {id:'p-nic-rj45',type:'rj45',o:caseG,p:V(.45,1.22,-2.2),n:V(0,0,-1),en:()=>!!S.has.nic},
+ {id:'p-modem-line',type:'rj11',o:modemG,p:V(.18,.08,-.33),n:V(0,0,-1),en:()=>!!S.has.modem},
+ {id:'p-modem-phone',type:'rj11x',o:modemG,p:V(.34,.08,-.33),n:V(0,0,-1),en:()=>!!S.has.modem},
+ {id:'p-phone-wall',type:'rj11',o:phoneWallG,p:V(0,0,.03),n:V(0,0,1),en:()=>true}];
 const PB={};PORTS.forEach(p=>{PB[p.id]=p;{const e0=p.en;p.en=()=>e0()&&!twHere(p.id)}const r=new THREE.Mesh(new THREE.RingGeometry(.09,.15,16),new THREE.MeshBasicMaterial({color:0xffe38a,transparent:true,side:THREE.DoubleSide,depthWrite:false}));r.visible=false;r.userData.noPick=1;r.userData.ring=1;scene.add(r);p.ring=r});
-const PLUG={atx:[.15,.45,.22,'#f4f4f4'],fan:[.15,.07,.1,'#f4f4f4'],ide:[.45,.1,.12,'#3a3a3a'],acin:[.2,.15,.26,'#222'],wall:[.2,.15,.22,'#222'],vga:[.28,.12,.2,'#2547a8'],ps2:[.13,.13,.2,null],molex:[.26,.1,.12,'#f4f4f4'],berg:[.13,.06,.1,'#f4f4f4'],fdd:[.32,.08,.1,'#3a3a3a'],fp:[.24,.09,.12,'#222'],mini:[.07,.07,.24,null]};
+const PLUG={atx:[.15,.45,.22,'#f4f4f4'],fan:[.15,.07,.1,'#f4f4f4'],ide:[.45,.1,.12,'#3a3a3a'],acin:[.2,.15,.26,'#222'],wall:[.2,.15,.22,'#222'],vga:[.28,.12,.2,'#2547a8'],ps2:[.13,.13,.2,null],molex:[.26,.1,.12,'#f4f4f4'],berg:[.13,.06,.1,'#f4f4f4'],fdd:[.32,.08,.1,'#3a3a3a'],fp:[.24,.09,.12,'#222'],mini:[.07,.07,.24,null],adp:[.26,.3,.22,'#1e1e20'],com:[.09,.17,.16,'#d8d2c0'],rj45:[.09,.06,.1,'#dde8ee'],rj11:[.065,.055,.09,'#dde8ee']},pkOf=c=>c.pk||c.type;
 const CAB=[
  {id:'atx',type:'atx',col:'#e8c030',r:.06,a:[caseG,V(.2,3.42,-1.0),V(0,-1,0)],rest:[caseG,V(-.3,.14,-1.3)],inside:1,ex:()=>!!S.has.psu},
  {id:'fan',type:'fan',col:'#222222',r:.02,a:[caseG,V(.42,2.9,-.98),V(0,0,1)],rest:[caseG,V(.1,2.0,-.8)],inside:1,ex:()=>!!S.has.fan},
@@ -2681,7 +2746,11 @@ const CAB=[
  {id:'fp',type:'fp',col:'#b5443a',r:.025,a:[caseG,V(-.3,.82,2.02),V(0,0,-1)],rest:[caseG,V(-.1,.14,1.5)],inside:1,ex:()=>!!S.has.case},
  {id:'spka',type:'mini',col:'#d8ceaa',r:.025,pc:'#3fa34d',a:[spkG,V(3.1,.35,-.92),V(0,0,-1)],rest:[scene,V(3.45,.07,-.15)],ex:()=>!!S.has.spk},
  {id:'spkp',type:'wall',col:'#2a2a2a',r:.035,a:[spkG,V(2.8,.15,-.92),V(0,0,-1)],rest:[scene,V(2.3,.07,-.25)],ex:()=>!!S.has.spk},
- {id:'scord',type:'wall',col:'#e8e4da',r:.045,a:[stripG,V(-.77,.08,0),V(-1,0,0)],rest:[scene,V(-3.7,.07,-.9)],ex:()=>true}];
+ {id:'scord',type:'wall',col:'#e8e4da',r:.045,a:[stripG,V(-.77,.08,0),V(-1,0,0)],rest:[scene,V(-3.7,.07,-.9)],ex:()=>true},
+ {id:'mdp',type:'wall',pk:'adp',col:'#1c1c1e',r:.016,a:[modemG,V(-.27,.08,-.355),V(0,0,-1)],rest:[scene,V(-4.75,.07,-2.1)],ex:()=>!!S.has.modem},
+ {id:'lan',type:'rj45',col:'#4a78a8',r:.018,a:[modemG,V(-.05,.08,-.455),V(0,0,-1)],rest:[scene,V(-4.3,.07,-2.15)],ex:()=>!!S.has.modem&&S.mdm==='adsl'},
+ {id:'phone',type:'rj11',col:'#cfc9b8',r:.014,a:[phoneWallG,V(0,0,.12),V(0,0,1)],rest:[scene,V(-3.95,.07,-1.9)],ex:()=>true},
+ {id:'mds',type:'com',col:'#dcd6c4',r:.02,a:[modemG,V(-.05,.08,-.355),V(0,0,-1)],rest:[scene,V(-4.3,.07,-2.15)],ex:()=>!!S.has.modem&&S.mdm==='56k'}];
 const PRONG=mat('#a9afb6');
 const gridTex=(c,r,bg,ho,pin,cw=5)=>T2(c*cw+2,r*cw+2,x=>{F(x,bg,0,0,c*cw+2,r*cw+2);for(let i=0;i<c;i++)for(let j=0;j<r;j++){F(x,ho,2+i*cw,2+j*cw,cw-2,cw-2);if(pin)F(x,pin,2+i*cw+(cw-2)/2-.5,2+j*cw+(cw-2)/2-.5,1,1)}});
 const FACE={},faceTex=t=>FACE[t]||(FACE[t]=
@@ -2691,8 +2760,14 @@ const FACE={},faceTex=t=>FACE[t]||(FACE[t]=
  t==='acin'?T2(20,15,x=>{F(x,'#222',0,0,20,15);F(x,'#111',2,2,16,11);F(x,'#222',2,2,3,3);F(x,'#222',15,2,3,3);F(x,'#6a6a6a',5,8,3,1);F(x,'#6a6a6a',12,8,3,1);F(x,'#6a6a6a',9,4,2,1)}):
  t==='vga'?T2(17,6,x=>{F(x,'#c8ccd0',0,0,17,6);for(let i=0;i<5;i++){F(x,'#222',2+i*3,1,1,1);F(x,'#222',3+i*2.6,3,1,1)}for(let i=0;i<5;i++)F(x,'#222',2+i*3,5,1,1)}):
  t==='ps2'?T2(16,16,x=>{F(x,'#c8ccd0',0,0,16,16);F(x,'#1a1a1a',3,3,10,10);F(x,'#c8ccd0',7,3,2,3);[[5,6],[10,6],[4,9],[11,9],[6,11],[9,11]].forEach(([a,b])=>F(x,'#d4b24a',a,b,1,1))}):
+ t==='adp'?T2(52,60,x=>{F(x,'#1e1e20',0,0,52,60);F(x,'#c8c8c0',5,10,42,36);TX(x,'AC ADAPTER',26,18,6,'#222','center');TX(x,'INPUT 110V~60Hz',26,27,4.4,'#222','center');TX(x,'OUTPUT 9V~1000mA',26,35,4.2,'#222','center');TX(x,'USRoboticz',26,43,5,'#222','center')}):
+ t==='com'?T2(8,16,x=>{F(x,'#c8ccd0',0,0,8,16);for(let i=0;i<5;i++)F(x,'#222',2,1.5+i*2.8,1.2,1.2);for(let i=0;i<4;i++)F(x,'#222',4.8,2.9+i*2.8,1.2,1.2)}):
  gridTex(1,1,'#222','#111'));
 const PARTS={
+ adp:(w,h,d)=>[['b',w,h,d,0,0,0,0],['b',.016,.07,.1,-.045,0,d/2+.05,1],['b',.016,.07,.1,.045,0,d/2+.05,1],['b',.05,.04,.06,0,-h/2-.02,0,0]],
+ com:(w,h,d)=>[['b',w,h,d*.72,0,0,-d*.14,0],['b',w*.62,h*.74,.04,0,0,d/2-.02,1],['b',w*.6,h*.72,.004,0,0,d/2+.002,3],['c',.012,.1,0,h/2-.012,d*.16,1],['c',.012,.1,0,-h/2+.012,d*.16,1],['c',.022,.05,0,h/2-.012,-d*.4,2],['c',.022,.05,0,-h/2+.012,-d*.4,2]],
+ rj45:(w,h,d)=>[['b',w,h,d,0,0,0,0],['b',.062,.01,.04,0,h/2-.01,d*.24,1],['b',.03,.01,.07,0,-h/2-.006,-.006,0],['b',.04,.038,.05,0,0,-d/2+.005,2]],
+ rj11:(w,h,d)=>[['b',w,h,d,0,0,0,0],['b',.04,.01,.04,0,h/2-.01,d*.24,1],['b',.028,.01,.07,0,-h/2-.006,-.006,0],['b',.036,.034,.05,0,0,-d/2+.005,2]],
  atx:(w,h,d)=>[['b',w,h,d,0,0,0,0],['b',.04,.09,.12,w/2+.02,.1,.02,0],['b',.03,.02,.06,w/2+.03,.15,.06,0],['b',w-.02,h-.02,.006,0,0,d/2+.003,3]],
  fan:(w,h,d)=>[['b',w,h,d,0,0,0,0],['b',w*.8,.016,d*.7,0,h/2+.008,0,0],['b',w-.01,h-.01,.006,0,0,d/2+.003,3],['c',.009,.05,-.045,0,-d/2-.025,5],['c',.009,.05,0,0,-d/2-.025,6],['c',.009,.05,.045,0,-d/2-.025,4]],
  ide:(w,h,d)=>[['b',w,h,d,0,0,0,0],['b',.07,.025,d*.8,0,h/2+.012,0,0],['b',w+.02,h*.7,.03,0,0,-d/2-.015,0],['b',.02,h*.72,.032,-w/2+.02,0,-d/2-.015,6],['b',w-.01,h-.01,.006,0,0,d/2+.003,3]],
@@ -2711,7 +2786,9 @@ function plugGeo(type){const[w,h,d]=PLUG[type],parts=PARTS[type](w,h,d);
  parts.forEach(([k,a,b,c,x,y,z,m])=>{const q=k==='c'?new THREE.CylinderGeometry(a,a,b,14).rotateX(PI/2):new THREE.BoxGeometry(a,b,c);if(k==='c'){m=z;z=y;y=x;x=c}q.translate(x,y,z);const st=idx.length;pos.push(...q.attributes.position.array);nor.push(...q.attributes.normal.array);uv.push(...q.attributes.uv.array);q.index.array.forEach(i=>idx.push(i+o));o+=q.attributes.position.count;g.addGroup(st,q.index.count,m);q.dispose()});
  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);return g}
 const WIRE=['#e8c030','#1a1a1a','#c8302a','#eeeeee','#3a9a4a','#3050b0'].map(c=>mat(c)),DARK=mat('#1a1a1a');
-const plugMat=(type,col)=>[mat(col),PRONG,DARK,tmat(faceTex(type)),...WIRE];
+const RJC=[new THREE.MeshStandardMaterial({color:LIN('#dde8ee'),transparent:true,opacity:.72,roughness:.2}),mat('#d4af37'),mat('#888888')];
+const lanEnd=new THREE.Mesh(plugGeo('rj45'),RJC);lanEnd.position.set(-.05,.08,-.405);modemG.add(lanEnd);
+const plugMat=(type,col)=>/^rj/.test(type)?RJC:[mat(col),PRONG,DARK,tmat(faceTex(type)),...WIRE];
 const RIB=(()=>{const m=tmat(T2(40,2,x=>{F(x,'#c9c9c4',0,0,40,2);for(let i=0;i<40;i+=2)F(x,'#a9a9a4',i,0,1,2);F(x,'#c8302a',0,0,2,2)}));m.side=THREE.DoubleSide;return m})();
 // 硬碟進場時，掃掠範圍內的鬆線暫時讓開
 // 已接上的內部排線：落在硬碟掃掠帶（機殼座標）內的點推到帶外
@@ -2767,12 +2844,13 @@ const cabGeo=(c,runs)=>c.rib?ribbonGeo(c,runs):mergeTubes(runs,c.r);
 const fadeU={mn:{value:V(0,0,0)},mx:{value:V(0,0,0)},on:{value:1}};
 const fadeMat=c=>{const m=mkMat(c),o=m.onBeforeCompile;m.transparent=true;m.customProgramCacheKey=()=>'cabfade';m.onBeforeCompile=s=>{o(s);s.uniforms.fMn=fadeU.mn;s.uniforms.fMx=fadeU.mx;s.uniforms.fOn=fadeU.on;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vFw;').replace('#include <begin_vertex>','#include <begin_vertex>\nvFw=(modelMatrix*vec4(position,1.)).xyz;');
  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 fMn,fMx;uniform float fOn;varying vec3 vFw;').replace('#include <dithering_fragment>','#include <dithering_fragment>\nvec3 fd=min(vFw-fMn,fMx-vFw);float fk=min(fd.x,min(max(fd.y,fMn.y<.1&&vFw.y<.2?1.:fd.y),fd.z));gl_FragColor.a*=smoothstep(0.,.35,fk);')};return m};
-CAB.forEach(c=>{const[w,h,d,col]=PLUG[c.type];c.len=d;c.plug=new THREE.Mesh(plugGeo(c.type),plugMat(c.type,col||c.pc));scene.add(c.plug);c.plug.userData.noPick=1;c.mesh=new THREE.Mesh(new THREE.BufferGeometry(),mat(c.col));c.mesh.userData.noPick=1;c.mesh.userData.cabB=1;c.fm=new THREE.Mesh(new THREE.BufferGeometry(),fadeMat(c.col));c.fm.userData.noPick=1;c.fm.userData.cabF=1;c.plug.userData.plug=1;scene.add(c.mesh);scene.add(c.fm);c.port=null;c.drag=null;c.key=''});
+CAB.forEach(c=>{const[w,h,d,col]=PLUG[pkOf(c)];c.len=d;c.plug=new THREE.Mesh(plugGeo(pkOf(c)),plugMat(pkOf(c),col||c.pc));if(c.pk==='adp'){const f=new THREE.Mesh(new THREE.PlaneGeometry(w-.02,h-.02),tmat(faceTex('adp')));f.position.z=-d/2-.002;f.rotation.y=PI;f.userData={noPick:1,plug:1,of:c.plug};c.plug.add(f)}scene.add(c.plug);c.plug.userData.noPick=1;c.mesh=new THREE.Mesh(new THREE.BufferGeometry(),mat(c.col));c.mesh.userData.noPick=1;c.mesh.userData.cabB=1;c.fm=new THREE.Mesh(new THREE.BufferGeometry(),fadeMat(c.col));c.fm.userData.noPick=1;c.fm.userData.cabF=1;c.plug.userData.plug=1;scene.add(c.mesh);scene.add(c.fm);c.port=null;c.drag=null;c.key=''});
 CAB.forEach(c=>{if(c.type!=='ide'&&c.type!=='fdd')return;c.rib=PLUG[c.type][0]*.92;c.mesh.material=c.fm.material=RIB;
  if(c.mb){const g=plugGeo(c.type).rotateZ(PI/2),m=new THREE.Mesh(g,plugMat(c.type,PLUG[c.type][3]));m.position.copy(c.mb).add(V(-PLUG[c.type][2]/2,0,0));m.rotation.y=PI/2;m.userData.noPick=1;caseG.add(m);c.mbPlug=m}});
 
 var MTW={mpow:{mon:'p-mpw',monT:'acin',farT:'wall',far:/^p-(strip|wall)/,rest:{mon:V(-1.35,.07,.75),far:V(-1.9,.07,1.55)},n:['螢幕電源線','螢幕電源線（插頭端）','螢幕電源線（螢幕端）']},
- vgac:{mon:'p-mvga',monT:'vga',farT:'vga',far:/^p-vga$/,rest:{mon:V(3.2,.07,.75),far:V(3.6,.07,-.3)},n:['螢幕訊號線（VGA）','螢幕訊號線（接主機端）','螢幕訊號線（接螢幕端）']}};
+ vgac:{mon:'p-mvga',monT:'vga',farT:'vga',far:/^p-vga$/,rest:{mon:V(3.2,.07,.75),far:V(3.6,.07,-.3)},n:['螢幕訊號線（VGA）','螢幕訊號線（接主機端）','螢幕訊號線（接螢幕端）']},
+ phone:{mon:'p-modem-line',monT:'rj11',farT:'rj11',far:/^p-phone-wall$/,rest:{mon:V(-3.95,.07,-2.1),far:V(-3.95,.07,-1.9)},n:['RJ-11 電話線','RJ-11 電話線（牆壁端）','RJ-11 電話線（數據機端）']}};
 S.tw={};S.monOff=false;S.bri=.5;S.con=.5;
 for(const id in MTW){const c=CAB.find(q=>q.id===id);c.plug2=new THREE.Mesh(new THREE.BufferGeometry(),plugMat('wall','#222'));c.plug2.userData={noPick:1,p2:c};c.plug2.visible=false;scene.add(c.plug2)}
 function twHere(id){for(const k in S.tw){const t=S.tw[k];if(t&&t.at===id)return true}return false}
@@ -2798,9 +2876,9 @@ const leftOpen=()=>facing(caseG,V(0,2,0),V(-1,0,0));
 const portVis=p=>p.inside?leftOpen():facing(p.o,p.p,p.n);
 const OBX=(o,c,s,en=()=>true)=>({o,mn:V(c[0]-s[0]/2,c[1]-s[1]/2,c[2]-s[2]/2),mx:V(c[0]+s[0]/2,c[1]+s[1]/2,c[2]+s[2]/2),en});
 const OUT=[OBX(caseG,[0,2.1,0],[1.82,4.24,4.32],()=>!!S.has.case),OBX(monG,[0,.06,0],[1.6,.12,1.3],()=>S.has.monitor),OBX(monG,[0,.245,0],[.7,.25,.6],()=>S.has.monitor),OBX(monG,[0,1.87,.35],[3.6,3.0,.72],()=>S.has.monitor),OBX(monG,[0,1.85,-.8],[2.8,2.3,1.6],()=>S.has.monitor),OBX(monG,[0,1.85,-1.85],[1.8,1.5,.6],()=>S.has.monitor),
- OBX(kbG,[0,.08,0],[3.2,.17,1.0],()=>S.has.kb),OBX(msG,[0,.08,0],[.42,.16,.62],()=>S.has.ms),OBX(stripG,[0,.08,0],[1.4,.2,.42]),OBX(spkG,[-1.75,.77,-.55],[.8,1.5,.7],()=>S.has.spk),OBX(spkG,[2.95,.77,-.55],[.8,1.5,.7],()=>S.has.spk)];
+ OBX(kbG,[0,.08,0],[3.2,.17,1.0],()=>S.has.kb),OBX(msG,[0,.08,0],[.42,.16,.62],()=>S.has.ms),OBX(stripG,[0,.08,0],[1.4,.2,.42]),OBX(spkG,[-1.75,.77,-.55],[.8,1.5,.7],()=>S.has.spk),OBX(spkG,[2.95,.77,-.55],[.8,1.5,.7],()=>S.has.spk),OBX(modemG,[0,.1,0],[.95,.22,.68],()=>S.has.modem)];
 const INS=[OBX(caseG,[0,3.78,-1.45],[1.7,.7,1.3],()=>!!S.has.psu),OBX(caseG,[0,3.46,1.2],[1.46,.42,1.9],()=>S.has.cdrom),OBX(caseG,[0,2.55,1.45],[1.0,.25,1.4],()=>S.has.fdd),OBX(caseG,[0,1.2,1.295],[1.0,.25,1.45],()=>S.has.hdd),
- OBX(caseG,[.42,1.88,-1.35],[.7,.1,1.25],()=>S.has.vga),OBX(caseG,[.42,1.58,-1.5],[.62,.08,1.0],()=>S.has.snd),OBX(caseG,[.55,2.7,-1.3],[.36,.62,.62],()=>S.has.fan),OBX(caseG,[.8,1.95,-.9],[.12,2.8,2.4],()=>!!S.has.mb)];
+ OBX(caseG,[.42,1.88,-1.35],[.7,.1,1.25],()=>S.has.vga),OBX(caseG,[.42,1.58,-1.5],[.62,.08,1.0],()=>S.has.snd),OBX(caseG,[.42,1.28,-1.5],[.62,.08,1.0],()=>S.has.nic),OBX(caseG,[.55,2.7,-1.3],[.36,.62,.62],()=>S.has.fan),OBX(caseG,[.8,1.95,-.9],[.12,2.8,2.4],()=>!!S.has.mb)];
 const _l=V(0,0,0),_inv=new THREE.Matrix4();
 function avoid(pts,obs,r){const L=obs.filter(b=>b.en());for(let it=0;it<6;it++){
  for(let i=2;i<pts.length-2;i++){const p=pts[i];p.y=Math.max(p.y,r+.005);
@@ -2813,7 +2891,7 @@ function avoid(pts,obs,r){const L=obs.filter(b=>b.en());for(let it=0;it<6;it++){
 function mergeTubes(runs,r){const gs=runs.map(p=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),Math.max(2,Math.round(p.length*1.3)),r,6,false));if(gs.length===1)return gs[0];const g=new THREE.BufferGeometry();if(!gs.length)return g;
  const pos=[],nor=[],uv=[],idx=[];let o=0;gs.forEach(t=>{pos.push(...t.attributes.position.array);nor.push(...t.attributes.normal.array);uv.push(...t.attributes.uv.array);t.index.array.forEach(i=>idx.push(i+o));o+=t.attributes.position.count;t.dispose()});
  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);return g}
-const OKP={atx:/^p-atx$/,fan:/^p-fan$/,ideA:/^p-(hdd|cd)$/,ideB:/^p-(hdd|cd)$/,mpow:/^p-(strip|wall)/,scord:/^p-wall/,vgac:/^p-vga$/,kbc:/^p-kb$/,msc:/^p-ms$/,hddp:/^p-(hdd|cd)pw$/,cdp:/^p-(hdd|cd)pw$/,fddp:/^p-fddpw$/,fddc:/^p-fdd$/,fp:/^p-fp$/,spka:/^p-lineout$/,spkp:/^p-(strip|wall)/};
+const OKP={atx:/^p-atx$/,fan:/^p-fan$/,ideA:/^p-(hdd|cd)$/,ideB:/^p-(hdd|cd)$/,mpow:/^p-(strip|wall)/,scord:/^p-wall/,vgac:/^p-vga$/,kbc:/^p-kb$/,msc:/^p-ms$/,hddp:/^p-(hdd|cd)pw$/,cdp:/^p-(hdd|cd)pw$/,fddp:/^p-fddpw$/,fddc:/^p-fdd$/,fp:/^p-fp$/,spka:/^p-lineout$/,spkp:/^p-(strip|wall)/,mdp:/^p-(strip|wall)/,lan:/^p-nic-rj45$/,mds:/^p-com[12]$/};
 const okConn=c=>!!c.port&&(MTW[c.id]?twConn(c):c.id==='pcord'?(S.pcEnd==='case'?/^p-(strip|wall)/.test(c.port):c.port==='p-acin'):!!OKP[c.id]&&OKP[c.id].test(c.port));
 const _mb=new THREE.Box3();
 function ribTidy(c,A,T){const Al=caseG.worldToLocal(A.clone()),Tl=caseG.worldToLocal(T.clone()),out=[];let p,d,w;
@@ -2826,25 +2904,32 @@ function ribTidy(c,A,T){const Al=caseG.worldToLocal(A.clone()),Tl=caseG.worldToL
  else{const Rb=.06;p=Al.clone().add(V(0,sy*.02,0));d=V(0,0,-1);w=V(1,0,0);push(p,w);const zv=Math.min(p.z-Rb,Tl.z-R2);str(p.z-Rb-zv);arc(V(0,sy,0),Rb,false);
   const s2=Math.abs(Tl.y-p.y)-R2;if(s2<-.02)return null;const x0=p.x,y0=p.y,n=Math.max(1,Math.ceil(s2/.06));for(let i=1;i<=n;i++)push(V(x0+(Tl.x-x0)*i/n,y0+sy*s2*i/n,p.z),w);p.set(Tl.x,y0+sy*s2,p.z);arc(V(0,0,1),R2,false);str(Tl.z-p.z)}
  const q=caseG.quaternion,r=out.map(v=>{const o=caseG.localToWorld(v.clone());o._w=v._w.clone().applyQuaternion(q);return o});r.rib=1;return r}
+function netRoute(c,A,a1,T,t1){const y=c.r+.006,P=(x,h,z)=>V(x,h,z);
+ if(c.id==='mdp')return[A,a1,P(a1.x,y,a1.z-.2),P(a1.x,y,T.z),P(T.x-.12,y,T.z),P(T.x,y+.06,T.z),P(T.x,T.y-.08,T.z),T];
+ if(c.id==='phone'){const w=A.y>T.y,[W,w1,M,m1]=w?[A,a1,T,t1]:[T,t1,A,a1],L=[W,P(W.x,W.y-.03,W.z+.07),P(W.x,.2,W.z+.1),P(W.x,y,W.z+.22),P(M.x,y,m1.z-.15),m1,M];return w?L:L.reverse()}
+ const hi=.14,ox=T.x+.3,bz=T.z-.06,fz=-2.38;
+ return[A,a1,P(A.x,y,a1.z-.2),P(A.x,y,fz+.12),P(A.x+.06,hi,fz),P(-1.85,hi,fz),P(-1.6,y,fz-.06),P(-1.2,y,bz),P(2.1,y,bz),P(2.35,hi,bz),P(3.55,hi,bz),P(3.8,y,bz),P(ox-.08,y,bz),P(ox,.12,bz),P(ox,T.y-.2,bz),P(ox-.06,T.y-.05,bz),P(T.x+.08,T.y,bz-.02),T]}
 function tidyPts(c,A,ad,T,pn){const i=CAB.indexOf(c),o=(i%6)*.07,a1=A.clone().addScaledVector(ad,.18),t1=T.clone().addScaledVector(pn,.18);let L;
- if(c.id==='atx'){const W=(x,y,z)=>caseG.localToWorld(V(x,y,z)),tl=caseG.worldToLocal(t1.clone());L=[A,a1,W(.36,3.2,-.55),W(.36,tl.y,-.55),W(.36,tl.y,tl.z),t1,T]}else if(c.inside){const lx=a1.x-o*.5;L=[A,a1,V(lx,a1.y,a1.z),V(lx,t1.y,a1.z),V(lx,t1.y,t1.z),t1,T]}
+ if(c.id==='phone'||c.id==='lan'||c.id==='mds'||c.id==='mdp'&&/^p-wall/.test(c.port||''))L=netRoute(c,A,a1,T,t1);
+ else if(c.id==='atx'){const W=(x,y,z)=>caseG.localToWorld(V(x,y,z)),tl=caseG.worldToLocal(t1.clone());L=[A,a1,W(.36,3.2,-.55),W(.36,tl.y,-.55),W(.36,tl.y,tl.z),t1,T]}else if(c.inside){const lx=a1.x-o*.5;L=[A,a1,V(lx,a1.y,a1.z),V(lx,t1.y,a1.z),V(lx,t1.y,t1.z),t1,T]}
  else{const y=c.r+.01,zW=-2.98-o,bk=-.34,s0=ad.y>.5?V(a1.x,a1.y,a1.z+bk):a1,e0=pn.y>.5?V(t1.x,t1.y,t1.z+bk):t1;L=[A,a1];if(s0!==a1)L.push(s0);L.push(V(s0.x,y,s0.z));
   const mb=S.has.monitor?_mb.setFromObject(monG):null;
   if(mb&&s0.x>mb.min.x-.15&&s0.x<mb.max.x+.15&&s0.z>mb.max.z){const lane=(t1.x<(mb.min.x+mb.max.x)/2?mb.min.x-.55:mb.max.x+.3)+(t1.x<(mb.min.x+mb.max.x)/2?-o*.5:o*.5);L.push(V(lane,y,s0.z),V(lane,y,zW))}else L.push(V(s0.x,y,zW));
   L.push(V(e0.x,y,zW),V(e0.x,y,e0.z));if(e0!==t1)L.push(e0);L.push(t1,T)}
  const out=[];for(let k=0;k<L.length-1;k++){const p=L[k],q=L[k+1],n=Math.max(1,Math.ceil(p.distanceTo(q)/.06));for(let j=0;j<n;j++)out.push(p.clone().lerp(q,j/n))}out.push(T.clone());
  const f=out.filter((v,k)=>k===0||v.distanceTo(out[k-1])>.004);for(let it=0;it<3;it++)for(let k=2;k<f.length-2;k++)f[k]=f[k].clone().lerp(f[k-1].clone().add(f[k+1]).multiplyScalar(.5),.5);return f}
-function updCable(c){updCable0(c);if(MTW[c.id]&&!S.tw[c.id]){c.mesh.visible=c.fm.visible=c.plug.visible=c.plug2.visible=false;c.own=false;c.plugF=false;return}if(S.hideCab&&!c.drag)c.mesh.visible=c.fm.visible=c.plug.visible=false;if(c.mbPlug)c.mbPlug.visible=c.ex()&&!(S.hideCab&&!c.drag);
+function updCable(c){updCable0(c);if(c.id==='lan')lanEnd.visible=c.ex()&&!S.hideCab;if(MTW[c.id]&&!S.tw[c.id]){c.mesh.visible=c.fm.visible=c.plug.visible=c.plug2.visible=false;c.own=false;c.plugF=false;return}if(S.hideCab&&!c.drag)c.mesh.visible=c.fm.visible=c.plug.visible=false;if(c.mbPlug)c.mbPlug.visible=c.ex()&&!(S.hideCab&&!c.drag);
  if(c.plug2){const on=!!c.sock&&c.ex()&&!(S.hideCab&&!c.drag);c.plug2.visible=on;if(on){const[g,P,n]=c.sock,sp=wp(g,P);c.plug2.position.copy(wp(g,P.clone().addScaledVector(n,c.len2/2)));c.plug2.lookAt(sp)}}}
-const AO={scord:'strip',atx:'psu',fan:'cpu',ideA:'idec',ideB:'idec',hddp:'psu',cdp:'psu',fddp:'psu',fddc:'idec',fp:'front',spka:'spkN',spkp:'spkN',mpow:'mon',vgac:'mon',kbc:'kb',msc:'ms'};
-const cabAO=c=>MTW[c.id]&&S.tw[c.id]?(S.tw[c.id].end==='mon'?'monb':PO[S.tw[c.id].at]):c.id==='pcord'?(S.pcEnd==='case'?'back':'strip'):AO[c.id];
+const AO={scord:'strip',atx:'psu',fan:'cpu',ideA:'idec',ideB:'idec',hddp:'psu',cdp:'psu',fddp:'psu',fddc:'idec',fp:'front',spka:'spkN',spkp:'spkN',mpow:'mon',vgac:'mon',kbc:'kb',msc:'ms',mdp:'modB',lan:'modB',mds:'modB'};
+const cabAO=c=>MTW[c.id]&&S.tw[c.id]?PO[S.tw[c.id].at]:c.id==='pcord'?(S.pcEnd==='case'?'back':'strip'):AO[c.id];
 function inSub(k){const cur=curN();if((XA[cur]||[]).includes(k))return true;while(k){if(k===cur)return true;k=NODES[k]&&NODES[k].p}return false}
 function updCable0(c){const ex=c.ex();c.mesh.visible=c.plug.visible=ex;c.fm.visible=false;if(!ex){c.port=null;c.own=false;return}
  const P0=c.chain&&CAB.find(q=>q.id===c.chain),A=P0&&P0.tailW?P0.tailW.clone():wp(c.a[0],c.a[1]),ad=P0&&P0.pnW?P0.pnW.clone():wd(c.a[0],c.a[2]);let P,tail,pn;
  c.lr=null;if(c.port){const pt=PB[c.port],pw=wp(pt.o,pt.p),nw=wd(pt.o,pt.n);P=pw.clone().addScaledVector(nw,c.len/2);c.plug.position.copy(P);c.plug.lookAt(pw);tail=pw.clone().addScaledVector(nw,c.len);pn=nw;if(['kbc','msc','vgac','spka'].includes(c.id)&&pt.o===caseG)pn=nw.clone().addScaledVector(wd(caseG,V(1,0,0)),c.id==='spka'?-1.3:c.id==='vgac'?1.3:.9).normalize()}
  else if(c.drag){const up=V(0,1,0).applyQuaternion(cam.quaternion),rt=V(1,0,0).applyQuaternion(cam.quaternion),z=up.clone().negate(),y=z.clone().cross(rt),u=2*Math.tan(cam.fov*PI/360)*cam.position.distanceTo(c.drag)/Math.max(1,cv.clientHeight);P=c.drag.clone().addScaledVector(rt,-(c.len/2+(lastPT==='mouse'?8:20)*u)).addScaledVector(up,(lastPT==='mouse'?0:40)*u);c.plug.position.copy(P);c.plug.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(up,rt.clone().cross(up),rt));tail=P.clone().addScaledVector(rt,-c.len/2);pn=rt.clone().negate()}
  else if(c.rib&&c.inside&&(c.lr=ribLoose(c,A))){const e=c.lr.e;tail=c.lr.tail;P=tail.clone().addScaledVector(e,c.len/2);c.plug.position.copy(P);c.plug.rotation.set(0,Math.atan2(e.x,e.z),0);pn=e.clone().negate()}
- else{c.lr=null;const[w,h,d]=PLUG[c.type],lie=h>w*1.2,lp=(S.tuck&&c.rest[0]===caseG&&TUCK[c.id]||c.rest[1]).clone();lp.y=(c.rest[0]===scene?0:.06)+(lie?w:h)/2+.004;P=wp(c.rest[0],lp);c.plug.position.copy(P);const ry=(c.rest[0]===caseG?caseG.rotation.y:0)+.3;c.plug.rotation.set(0,ry,lie?PI/2:0);const fw=V(Math.sin(ry),0,Math.cos(ry));tail=P.clone().addScaledVector(fw,-d/2);pn=fw.negate()}
+ else{c.lr=null;const[w,h,d]=PLUG[pkOf(c)],lie=h>w*1.2||c.pk==='adp',lp=(S.tuck&&c.rest[0]===caseG&&TUCK[c.id]||c.rest[1]).clone();lp.y=(c.rest[0]===scene?0:.06)+(lie?w:h)/2+.004;P=wp(c.rest[0],lp);c.plug.position.copy(P);const ry=(c.rest[0]===caseG?caseG.rotation.y:0)+.3;c.plug.rotation.set(0,ry,lie?PI/2:0);const fw=V(Math.sin(ry),0,Math.cos(ry));tail=P.clone().addScaledVector(fw,-d/2);pn=fw.negate()}
+ if(c.pk==='adp'){const q=c.plug.quaternion;pn=V(0,-1,0).applyQuaternion(q);tail=P.clone().addScaledVector(pn,PLUG.adp[1]/2+.03)}
  c.tailW=tail.clone();c.pnW=pn.clone();
  c.own=!!c.drag||(!!S.obox&&((FULL.includes(curN())&&(c.inside||(!!c.port&&PB[c.port].o===caseG)))||inSub(cabAO(c))||(!!c.port&&inSub(PO[c.port]))));c.fm.visible=!!S.cbox&&c.own;c.plugF=c.own&&(!!c.drag||S.cbox&&S.cbox.containsPoint(c.plug.position));const key=(c.drag?'d':'')+(okConn(c)?'t':'')+[A,tail].map(v=>v.toArray().map(n=>n.toFixed(3)).join()).join('|')+(c.inside?'':[caseAng.toFixed(3),monAng.toFixed(3),S.has.monitor,S.has.kb,S.has.ms].join())+(S.tuck&&c.inside?'T':'');
  if(key!==c.key){c.key=key;c.fkey='';if(c.fmc){Object.values(c.fmc).forEach(g=>g.dispose());c.fmc={}}
@@ -2878,23 +2963,27 @@ const NODES={root:{n:'桌面'},
  ms:{n:'滑鼠',p:'root',o:msG,c:[0,.1,-.1],s:[.5,.3,.7],v:[0,.9,1],z:1.6,en:()=>S.has.ms},
  strip:{n:'延長線',p:'root',o:stripG,c:[0,.1,0],s:[1.5,.3,.5],v:[0,1.1,1]},
  spkN:{n:'喇叭',p:'root',o:spkG,c:[2.95,.77,-.55],s:[1,1.6,.9],v:[-.15,.25,1],en:()=>S.has.spk},
+ phoneN:{n:'電話線孔',p:'root',o:phoneWallG,c:[.375,0,.05],s:[1.3,1.0,.3],v:[.12,.1,1],z:1.1},
+ modem:{n:'數據機',p:'root',o:modemG,c:[0,.1,0],s:[1,.3,.75],v:[.3,.55,1],z:1.3,en:()=>!!S.has.modem},
+ modB:{n:'數據機背面',p:'modem',o:modemG,c:[0,.1,-.25],s:[1,.3,.4],v:[.2,.6,-1],z:1.45,en:()=>!!S.has.modem},
  outlet:{n:'牆上插座',p:'root',o:wallG,c:[0,0,.05],s:[.7,1.0,.3],v:[.45,.12,1],z:1.15},
 };
-const ZO={casez:'root',psuz:'case',mbz:'case',snd:'agp',spkz:'root',spkz2:'root',cpu:'cpu',paste:'cpu',fan:'cpu',ram:'ramN',vga:'agp',ide:'idec',cdrom:'bays',fdd:'bays',hdd:'bays',cdromF:'front',fddF:'front',tray:'front',fslot:'front',monitor:'root',kbz:'root',msz:'root',strip:'root'};
+const ZO={casez:'root',psuz:'case',mbz:'case',snd:'agp',spkz:'root',spkz2:'root',cpu:'cpu',paste:'cpu',fan:'cpu',ram:'ramN',vga:'agp',ide:'idec',cdrom:'bays',fdd:'bays',hdd:'bays',cdromF:'front',fddF:'front',tray:'front',fslot:'front',monitor:'root',kbz:'root',msz:'root',strip:'root',nicz:'agp',modemz:'root'};
 const pcHere=id=>S.has.pcord&&S.pcEnd!=='case'&&S.pcAt===id;
-const PO={'p-strip0':'strip','p-atx':'idec','p-fan':'cpu','p-hdd':'bays','p-cd':'bays','p-acin':'back','p-kb':'back','p-ms':'back','p-vga':'back','p-strip':'strip','p-strip2':'strip','p-hddpw':'bays','p-cdpw':'bays','p-fdd':'bays','p-fddpw':'bays','p-fp':'mb','p-lineout':'back','p-linein':'back','p-mic':'back','p-mpw':'monb','p-mvga':'monb','p-wall0':'outlet','p-wall1':'outlet'};
+const PO={'p-strip0':'strip','p-atx':'idec','p-fan':'cpu','p-hdd':'bays','p-cd':'bays','p-acin':'back','p-kb':'back','p-ms':'back','p-vga':'back','p-strip':'strip','p-strip2':'strip','p-hddpw':'bays','p-cdpw':'bays','p-fdd':'bays','p-fddpw':'bays','p-fp':'mb','p-lineout':'back','p-linein':'back','p-mic':'back','p-mpw':'monb','p-mvga':'monb','p-wall0':'outlet','p-wall1':'outlet','p-com1':'back','p-com2':'back','p-nic-rj45':'back','p-modem-line':'modB','p-modem-phone':'modB','p-phone-wall':'phoneN'};
 S.fs=['root'];S.fg=new Set();S.cbox=null;S.orb={yaw:0,pitch:Math.atan2(.62,1)};S.hov=null;S.flash=null;
 const curN=()=>S.fs[S.fs.length-1];
 const isDesc=(a,b)=>{while(a){if(a===b)return true;a=NODES[a].p}return false};
 const active=o=>curN()==='root'?o==='root':isDesc(o,curN());
 // 磁碟機架視角也看得到主機板上的 IDE／ATX 插座：視為同時啟用 idec
-const XA={bays:['idec']},activeX=o=>active(o)||(XA[curN()]||[]).includes(o);
+const XA={bays:['idec'],phoneN:['outlet']},activeX=o=>active(o)||(XA[curN()]||[]).includes(o);
 const FULL=['case','front','back'];
 function nodeBox(k){const N=NODES[k];N.o.updateMatrixWorld(true);const c=N.o.localToWorld(V(...N.c)),h=V(...N.s).multiplyScalar(.5);return new THREE.Box3(c.clone().sub(h),c.clone().add(h))}
 function fgCompute(){if(S.introFoc||S.leaving)return;const k=curN(),F=new Set();S.cbox=null;S.obox=null;if(k==='cal'){calG.traverse(m=>{if(m.isMesh)F.add(m)});S.fg=F;S.cbid=(S.cbid||0)+1;return}const sv=anims.map(a=>[a.o,a.o.position.clone()]);anims.forEach(a=>a.o.position.copy(a.to));SEQ.forEach(([o,to])=>{sv.push([o,o.position.clone()]);o.position.copy(to)});scene.updateMatrixWorld(true);
  if(k!=='root'){const N=NODES[k],NB=nodeBox(k).expandByScalar(.08),NC=NB.getCenter(V(0,0,0)),VD=V(...N.v).normalize(),mx=Math.max(...N.s),b=new THREE.Box3(),c=V(0,0,0),z=V(0,0,0);
   N.o.traverse(m=>{if(!m.isMesh||m.userData.slot)return;b.setFromObject(m);if(b.isEmpty())return;b.getCenter(c);b.getSize(z);if(NB.containsPoint(c)||(NB.intersectsBox(b)&&Math.max(z.x,z.y,z.z)>1.4*mx&&c.clone().sub(NC).dot(VD)<0))F.add(m)});
   if((k==='mb'||k==='agp')&&S.has.vga)PT.vga.traverse(m=>{if(m.isMesh)F.add(m)});
+  if(k==='phoneN')wallG.traverse(m=>{if(m.isMesh)F.add(m)});
   if((k==='front'||k==='case'||k==='bays')&&S.has.cdrom)cdTray.traverse(m=>{if(m.isMesh)F.add(m)});
   if(FULL.includes(k))caseG.traverse(m=>{if(m.isMesh&&!m.userData.slot)F.add(m)});
   if(k==='bays'||FULL.includes(k)){[driver,driveCage].forEach(g=>g.traverse(m=>{if(m.isMesh)F.add(m)}));DRIVES.forEach(id=>{if(S.has[id])PT[id].traverse(m=>{if(m.isMesh)F.add(m)})})}
@@ -2934,10 +3023,10 @@ function drawMini(){const x=sx,m=S.mode,F=(c,a,b,w,h)=>box2d(x,c,a,b,w,h);
  scrT.needsUpdate=true}
 
 function render(){const h=S.has;for(const id in PILE)PILE[id].visible=!used(id);settle();
- ['psu','mb','cpu','fan','vga','snd','hdd','cdrom','fdd','ide','monitor','kb','ms','spk'].forEach(k=>PT[k].visible=!!h[k]);if(S.dHide)PT[S.dHide].visible=false;caseG.visible=!!h.case;spkLed.material.color.set(hot(conn('spkp'))?'#7cd36a':'#334433');
+ ['psu','mb','cpu','fan','vga','snd','nic','hdd','cdrom','fdd','ide','monitor','kb','ms','spk','modem'].forEach(k=>PT[k].visible=!!h[k]);if(S.dHide)PT[S.dHide].visible=false;caseG.visible=!!h.case;spkLed.material.color.set(hot(conn('spkp'))?'#7cd36a':'#334433');
  PT.ram.visible=S.ram>0;ramIn.position.x=S.ram===1?-.1:0;ramIn.rotation.y=S.ram===1?.06:0;clips.forEach((c,i)=>{c.rotation.z=S.ram===2?0:(i?.5:-.5)});
- stripLamp.material.color.set(live()?'#ff4a30':'#5a2a22');paste.visible=!!h.cpu&&!!h.paste;cov1.visible=!h.cdrom;cov3.visible=!h.fdd;DRIVES.forEach(id=>{const m=h[id]?S.mount[id]:0;SCR[id].forEach(q=>{if(!q.anim){q.pv.visible=!!(m&q.bit);q.s.position.x=0;q.s.rotation.x=0}});RINGS[id].forEach((r,zi)=>r.visible=!!h[id]&&S.dAnim!==id&&!(m&(1<<zi))&&!(S.fix&&S.fix.id===id&&S.fix.busy))});strip0.visible=!h.vga;pciCov.visible=!h.snd;disc.visible=!!S.disc;disc.material[1]=DTOP;disc.parent.children[3].visible=false;flop.visible=S.fdIn;jcap.position.x=JX[S.jumper];cdjc.position.x=CJX[S.cdj];
- const zv={casez:!h.case,psuz:h.case&&!h.psu,mbz:h.case&&!h.mb,snd:!h.snd,spkz:!h.spk,spkz2:!h.spk,cpu:!h.cpu,paste:!!h.cpu&&!h.fan&&!h.paste,fan:!h.fan,ram:!S.ram,vga:!h.vga,ide:!h.ide,cdrom:!h.cdrom,fdd:!h.fdd,hdd:!h.hdd,cdromF:!h.cdrom,fddF:!h.fdd,fslot:mounted('fdd')&&!S.fdIn,monitor:!h.monitor,kbz:!h.kb,msz:!h.ms,strip:!h.pcord};for(const k in Z){const u=Z[k].userData;u.zv=!!zv[k];u.bv=u.zv&&activeX(ZO[k]);Z[k].visible=u.bv}
+ stripLamp.material.color.set(live()?'#ff4a30':'#5a2a22');paste.visible=!!h.cpu&&!!h.paste;cov1.visible=!h.cdrom;cov3.visible=!h.fdd;DRIVES.forEach(id=>{const m=h[id]?S.mount[id]:0;SCR[id].forEach(q=>{if(!q.anim){q.pv.visible=!!(m&q.bit);q.s.position.x=0;q.s.rotation.x=0}});RINGS[id].forEach((r,zi)=>r.visible=!!h[id]&&S.dAnim!==id&&!(m&(1<<zi))&&!(S.fix&&S.fix.id===id&&S.fix.busy))});strip0.visible=!h.vga;pciCov.visible=!h.snd;nicCov.visible=!h.nic;disc.visible=!!S.disc;disc.material[1]=DTOP;disc.parent.children[3].visible=false;flop.visible=S.fdIn;jcap.position.x=JX[S.jumper];cdjc.position.x=CJX[S.cdj];
+ const zv={casez:!h.case,psuz:h.case&&!h.psu,mbz:h.case&&!h.mb,snd:!h.snd,nicz:!h.nic,modemz:!h.modem,spkz:!h.spk,spkz2:!h.spk,cpu:!h.cpu,paste:!!h.cpu&&!h.fan&&!h.paste,fan:!h.fan,ram:!S.ram,vga:!h.vga,ide:!h.ide,cdrom:!h.cdrom,fdd:!h.fdd,hdd:!h.hdd,cdromF:!h.cdrom,fddF:!h.fdd,fslot:mounted('fdd')&&!S.fdIn,monitor:!h.monitor,kbz:!h.kb,msz:!h.ms,strip:!h.pcord};for(const k in Z){const u=Z[k].userData;u.zv=!!zv[k];u.bv=u.zv&&activeX(ZO[k]);Z[k].visible=u.bv}
  ledP.material.color.set(S.on?'#7cd36a':'#334433');ledCD.material.color.set(S.on&&S.cdIn&&!S.tray?'#7cd36a':'#5a5a46');
  ledM.material.color.set(!mOn()?'#334433':screenOK()?'#7cd36a':'#e9a23b');
  drawMini();fgCompute();renderTray()}
@@ -2954,9 +3043,9 @@ function place(id,slot){const want=IT[id][1],h=S.has;
  if(isDrive(id))return installDrive(id);
  if(id==='ram')S.ram=1;else if(id==='cd')S.disc=id;else if(id==='fd')S.fdIn=true;else h[id]=true;
  S.sel=null;clack();if(id==='pcord')setPcEnd('strip');
- {const cv0={cdrom:[cov1,1],fdd:[cov3,1],vga:[strip0,-1],snd:[pciCov,-1]}[id];if(cv0&&cv0[0].visible)popOff(cv0[0],cv0[1])}
+ {const cv0={cdrom:[cov1,1],fdd:[cov3,1],vga:[strip0,-1],snd:[pciCov,-1],nic:[nicCov,-1]}[id];if(cv0&&cv0[0].visible)popOff(cv0[0],cv0[1])}
  if(id==='cpu')cpuSeq();if(id==='fan')fanSeq();
- const off={case:V(0,1.4,0),psu:V(-1.6,0,0),mb:V(-1.4,0,0),ram:V(-.9,0,0),vga:V(-1,0,0),snd:V(-1,0,0),spk:V(0,.8,0),ide:V(-.8,0,0),hdd:V(-1.6,0,0),cdrom:V(0,0,2),fdd:V(0,0,1.8),monitor:V(0,1.2,0),kb:V(0,.8,0),ms:V(0,.8,0)}[id];if(off)slideIn(id==='case'?caseG:PT[id],off);
+ const off={case:V(0,1.4,0),psu:V(-1.6,0,0),mb:V(-1.4,0,0),ram:V(-.9,0,0),vga:V(-1,0,0),snd:V(-1,0,0),nic:V(-1,0,0),modem:V(0,.8,0),spk:V(0,.8,0),ide:V(-.8,0,0),hdd:V(-1.6,0,0),cdrom:V(0,0,2),fdd:V(0,0,1.8),monitor:V(0,1.2,0),kb:V(0,.8,0),ms:V(0,.8,0)}[id];if(off)slideIn(id==='case'?caseG:PT[id],off);
  if(id==='fd'){if(S.on){seek(10);say('磁片轉了幾圈，喀、喀、喀…讀不出來。')}else say('磁片插進去了。')}else say(MSG[id]);
  renderTray();render()}
 // ── 磁碟機安裝：蓋板 → 推入 → 對孔 → 左側兩顆手動 → 右側自動（dspec §3） ──
@@ -3161,7 +3250,7 @@ if(UI.full===undefined)UI.full=matchMedia('(pointer:coarse) and (max-height:520p
 if(typeof UI.full!=='boolean')UI.full=matchMedia('(pointer:coarse)').matches;if(!FSZ.some(f=>f[0]===UI.fs))UI.fs=1;
 function uiSave(){try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(_){}}
 function uiApply(){document.body.classList.toggle('crtfull',UI.full);document.documentElement.style.setProperty('--fs',UI.fs);const b=$('#bfull');if(b){b.textContent=UI.full?'外框':'滿版';b.setAttribute('aria-pressed',String(UI.full));b.setAttribute('aria-label',UI.full?LZ('螢幕滿版中，切換為外框','CRT fills the view; switch to framed'):LZ('螢幕外框中，切換為滿版','CRT is framed; switch to fill the view'))}const z=$('#bfz');if(z){const l=FSZ.find(f=>f[0]===UI.fs)[1];z.querySelector('.val').textContent=LANG==='en'?{'小':'Small','標準':'Standard','大':'Large','特大':'X-Large'}[l]:l}document.body.classList.toggle('fsxl',UI.fs>=1.4);requestAnimationFrame(()=>{if(typeof handFit==='function')handFit()});if(S.zoom)fit()}
-function zoom(on){const fin=!on&&document.activeElement&&crt.contains(document.activeElement);S.zoom=on;crt.style.display=on?'flex':'none';document.body.classList.toggle('zoomed',!!on);if(fin)$('#bz0').focus({preventScroll:true});if(on){fit();updKeys()}}
+function zoom(on){const fin=!on&&document.activeElement&&crt.contains(document.activeElement);S.zoom=on;crt.style.display=on?'flex':'none';document.body.classList.toggle('zoomed',!!on);if(fin)$('#bz0').focus({preventScroll:true});if(on){fit();updKeys()}else if(S.newCards.length)layoutHand()}
 // Safari 會把螢幕的 CSS zoom 在 iframe 內再套一次：這裡抵銷掉，讓 iframe 以 1:1 顯示
 function fit(){requestAnimationFrame(()=>{if(window.PL&&PL.refit)PL.refit()});const r=$('#stage').getBoundingClientRect(),port=UI.full&&r.height>r.width;document.body.classList.toggle('crtport',port);
  let h;if(port){const cb=$('#crtctl').getBoundingClientRect(),kb=$('#crtbar').getBoundingClientRect(),kv=$('#kk')&&$('#kk').style.display!=='none'&&kb.height>0,top=Math.max(0,cb.bottom-r.top)+6,bot=kv?Math.max(0,r.bottom-kb.top)+6:0,res=Math.max(top,bot);h=Math.min(r.width*.75,r.height-2*res)}else h=UI.full?Math.min(r.height,(r.width-120)*.75):Math.min((r.height-96)*.94,(r.width-60)*.75);h=Math.max(h,140);const lo=S.mode==='desk'&&h<470,SW=lo?640:800,SH=lo?480:600;scr.classList.toggle('lo',lo);scr.style.width=SW+'px';scr.style.height=SH+'px';scr.style.zoom=(h/SH).toFixed(4);scr.style.setProperty('--u','1')}
@@ -3184,7 +3273,7 @@ function frame(now){requestAnimationFrame(frame);const el=now-FC.t;if(el<FC.ms-2
  ledH.material.color.set(S.on&&(S.mode==='bios'||S.mode==='splash')&&now%300<150?'#ffb02e':'#4a3a20');
  {const W=cv.clientWidth,H=cv.clientHeight,tg=handH(),o=S.off<0?tg:S.off+(tg-S.off)*Math.min(1,dt*4);const vx=CAL.on?calVX():0,vy=CAL.on?calVY():0;if(o!==S.off||S.off<0||vx!==S.vx||vy!==S.vy){S.vx=vx;S.vy=vy;S.off=Math.abs(o-tg)<.5?tg:o;cam.setViewOffset(W,H,-vx,S.off/2-vy,W,H);cam.updateProjectionMatrix()}}
  const[t,g]=camGoal(),k=S.dSwing?1:Math.min(1,dt*(S.intro?2.2:S.slow>now?1.5:5));if(S.tr&&(!S.intro||S.title)){const u=Math.min(1,(performance.now()-S.tr.t0)/S.tr.d),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;cam.position.copy(S.tr.p).lerp(g,e);camLook.copy(S.tr.l).lerp(t,e);if(u>=1)S.tr=null}else{cam.position.lerp(g,k);camLook.lerp(t,k)}cam.lookAt(camLook);if(S.leaving&&!S.tr&&cam.position.distanceTo(g)<.015&&camLook.distanceTo(t)<.015){cam.position.copy(g);camLook.copy(t);cam.lookAt(t);S.leaving=false;fgCompute()}
- scene.updateMatrixWorld();cam.getWorldDirection(camDir);
+ scene.updateMatrixWorld();cam.getWorldDirection(camDir);netLeds();
  CAB.forEach(updCable);
  const pul=.5+.5*Math.sin(now/180),H=S.hov,FL=S.flash&&now<S.flash.t?S.flash:null;
  // 亮起目標位置：除錯模式下拖曳或選取都亮；手機（觸控點選卡片）選取時也亮，因為手機不方便拖曳
@@ -3192,7 +3281,7 @@ function frame(now){requestAnimationFrame(frame);const el=now-FC.t;if(el<FC.ms-2
  for(const id in Z){const z=Z[id],u=z.userData,sl=u.slot;const hv=H&&H.z===sl,fl=FL&&FL.z===sl,dg=!!dz&&sl===dz&&!!u.zv&&canPlace(did,sl);if(u.bv!==undefined)z.visible=u.bv||dg;if(z.material.depthTest===dg){z.material.depthTest=!dg;z.renderOrder=dg?999:0;z.material.needsUpdate=true}z.material.opacity=fl?.35+.3*pul:hv?.5:dg?.28+.3*pul:0;z.material.color.set(fl||(hv&&!H.ok)?0xff4a3a:dg&&!hv?0x5cff7a:0xffe38a)}
  PORTS.forEach(p=>{const hv=H&&H.p===p.id,fl=FL&&FL.p===p.id,dg=!!did&&p.en()&&(dc?portOK(dc,p):did==='pcord'&&(p.id==='p-acin'||/^p-strip/.test(p.id))&&!CAB.some(q=>q.port===p.id)),show=hv||fl||dg;p.ring.visible=!!show;if(show){const pw=wp(p.o,p.p),nw=wd(p.o,p.n);p.ring.position.copy(pw.addScaledVector(nw,.03));p.ring.lookAt(p.ring.position.clone().add(nw));p.ring.material.color.set(fl||hv&&!H.ok?0xff4a3a:hv?0xffe38a:0x5cff7a);p.ring.material.opacity=fl?.5+.5*pul:hv?1:.55+.45*pul}});
  if(S.cd&&S.cd.drag)dragUpd();if(S.box)boxAnim(now);
- const foc=S.fs.length>1||!!S.introFoc||!!S.leaving,vin=S.fs.length>1||!!S.introFoc;const cmL=CAL.on||CAL.out;if(foc||!FC.lay0)scene.traverse(o=>{if(!o.isMesh)return;o.layers.set(!foc?0:cmL?(S.fg.has(o)?1:0):o.userData.cabB?(CAB.some(c=>c.mesh===o&&c.drag)?1:0):o.userData.cabF?(CAB.some(c=>c.fm===o&&c.drag)?2:1):o.userData.p2?(o.userData.p2.own&&S.cbox&&S.cbox.containsPoint(o.position)?1:0):o.userData.plug?(CAB.find(c=>c.plug===o).plugF?1:0):(o.userData.drag||(S.introFoc?S.fg.has(o):(o.userData.ring||o.userData.slot||S.fg.has(o))))?1:0)});FC.lay0=!foc;
+ const foc=S.fs.length>1||!!S.introFoc||!!S.leaving,vin=S.fs.length>1||!!S.introFoc;const cmL=CAL.on||CAL.out;if(foc||!FC.lay0)scene.traverse(o=>{if(!o.isMesh)return;o.layers.set(!foc?0:cmL?(S.fg.has(o)?1:0):o.userData.cabB?(CAB.some(c=>c.mesh===o&&c.drag)?1:0):o.userData.cabF?(CAB.some(c=>c.fm===o&&c.drag)?2:1):o.userData.p2?(o.userData.p2.own&&S.cbox&&S.cbox.containsPoint(o.position)?1:0):o.userData.plug?(CAB.find(c=>c.plug===(o.userData.of||o)).plugF?1:0):(o.userData.drag||(S.introFoc?S.fg.has(o):(o.userData.ring||o.userData.slot||S.fg.has(o))))?1:0)});FC.lay0=!foc;
  {const pu=.035+.105*(.5-.5*Math.cos(now*2*PI/1550));tabM.emissiveIntensity=S.intro===1&&!S.title&&!S.tp?pu:0}
  $('#veil').classList.toggle('on',vin);if(!foc){bcam.copy(cam)}bcam.layers.set(0);cam.layers.set(0);{const lit=S.on&&S.has.monitor&&screenOK()&&S.mode!=='black';scrL.intensity+=((lit?.75:0)-scrL.intensity)*Math.min(1,dt*6)}workL.intensity=0;ambL.intensity=.42;dl.intensity=.85;tubeL.intensity=1.6;if(foc!==S.focW){S.focW=foc;S.focT=now}const hid3=S.zoom&&crt.style.display!=='none';let shg=0;if(!hid3){sceneSig();shg=SG[0]}renB.shadowMap.autoUpdate=false;if(!hid3&&shg!==S.shB&&(!foc||now-S.focT<900)){S.shB=shg;renB.shadowMap.needsUpdate=true}scene.environment=ENVB.tex;BACKD.visible=bcam.position.z>WZ+.02;LEFTD.visible=bcam.position.x>WB+.02;RIGHTD.visible=bcam.position.x<WR-.02;if(!hid3&&!(FC.fk=(FC.fk+1)%2)&&SG[2]!==FC.fs&&fanSeen(bcam)){FC.fs=SG[2];FC.fan=SG[2]}if(hid3){S.rsB=S.rsF=null}else{const rs=shg+SG[1]+(FC.fan||0)+camSig(bcam,bgc);if(rs!==S.rsB&&!(foc&&now-S.focT>900&&(S.bgN=((S.bgN||0)+1)%3))){S.rsB=rs;renB.render(scene,bcam)}}
  if(foc&&!hid3){S.fgClr=0;ren.shadowMap.autoUpdate=false;if(shg!==S.shF){S.shF=shg;ren.shadowMap.needsUpdate=true}cam.layers.set(1);workL.intensity=.5;ambL.intensity=.62;dl.intensity=.4;tubeL.intensity=.5;scene.environment=ENVF.tex;const rs=shg+SG[1]+(fanFg()?FC.fan||0:0)+camSig(cam,cv);if(rs!==S.rsF){S.rsF=rs;const bk=scene.background;scene.background=null;ren.render(scene,cam);scene.background=bk}cam.layers.set(0)}else if(!foc){S.rsF=null;if(!S.fgClr){ren.setClearColor(0,0);ren.clear();S.fgClr=1}}
@@ -3215,7 +3304,7 @@ const curIt=()=>S.drag||S.sel;
 
 /* ---------- Windoms ---------- */
 let zt=10,wc=0,dw=null;
-function buildDesk(){if(S.zoom)fit();scr.innerHTML=`<div class="dt" id="dt"><div class="ics">${[['comp','我的電腦','comp'],['docs','我的文件','docs'],['bin','資源回收筒','bin'],['play','PLAY.exe','play']].map(([k,n,o])=>`<button class="ic" data-o="${o}">${ico(k)}<span>${n.replace(/\.(?=[A-Z]{3}$)/i,'<wbr>.')}</span></button>`).join('')}</div><div class="tb"><button class="bv st" data-o="start">${ico('logo')}開始</button><div class="tbw" id="tbw" role="toolbar" aria-label="工作列"></div><span class="clk" id="clk"></span></div></div>`;clk();tbo?.disconnect();tbo=new MutationObserver(tbu);tbo.observe($('#dt'),{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});tbu();
+function buildDesk(){if(S.zoom)fit();scr.innerHTML=`<div class="dt" id="dt"><div class="ics">${[['comp','我的電腦','comp'],['docs','我的文件','docs'],['bin','資源回收筒','bin'],['play','PLAY.exe','play'],['dun','撥號網路','dun'],['net','網上芳鄰','hood']].map(([k,n,o])=>`<button class="ic" data-o="${o}">${ico(k)}<span>${n.replace(/\.(?=[A-Z]{3}$)/i,'<wbr>.')}</span></button>`).join('')}</div><div class="tb"><button class="bv st" data-o="start">${ico('logo')}開始</button><div class="tbw" id="tbw" role="toolbar" aria-label="工作列"></div><button class="ntr" id="ntr" type="button" data-o="netst" hidden>${ico('net')}</button><span class="clk" id="clk"></span></div></div>`;clk();netTray();netLoad();tbo?.disconnect();tbo=new MutationObserver(tbu);tbo.observe($('#dt'),{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});tbu();
  if(!S.ms){msg('Windoms','找不到滑鼠。請關閉電腦，檢查滑鼠連接線後再重新開機。',true);say('滑鼠沒反應。…開機前沒接好，Windoms 就認不出來。')}
  else say('Windoms 開機完成。');render();asmDoneChk();if(!S.ms)asmFault('post-mouse')}
 let tbo=null;
@@ -3239,8 +3328,10 @@ function openT(o){const r=open(o),w=r;if(w&&w.classList&&w.classList.contains('w
 function open(o){const nf=()=>{};// 沒有功能的項目：按了沒反應
  if(o==='nf')return;
  if(o==='play'){if(window.PL)PL.open();return}
- if(o==='start'){const m=$('#sm');if(m)return m.remove();const d=document.createElement('div');d.className='sm';d.id='sm';d.innerHTML=`<div class="side">Windoms 95</div><div class="its">${['程式集','設定','說明','執行…'].map(n=>`<button data-o="nf">${n}</button>`).join('')}<button data-o="shut">關機…</button></div>`;return $('#dt').appendChild(d)}
+ if(o==='start'){const m=$('#sm');if(m)return m.remove();const d=document.createElement('div');d.className='sm';d.id='sm';d.innerHTML=`<div class="side">Windoms 95</div><div class="its"><button data-o="prog" aria-haspopup="true" class="sub">程式集</button>${['設定','說明','執行…'].map(n=>`<button data-o="nf">${n}</button>`).join('')}<button data-o="shut">關機…</button></div>`;return $('#dt').appendChild(d)}
+ if(o==='prog'||o==='acc'){const m=$('#sm');if(!m)return;const b=m.querySelector(`[data-o="${o}"]`),P=b.parentElement,had=P.querySelector(':scope > .smf');if(had)had.remove();const f=document.createElement('div');f.className='smf';f.innerHTML=o==='prog'?'<button data-o="acc" aria-haspopup="true" class="sub">附屬應用程式</button>':'<button data-o="dun">撥號網路</button>';f.style.top=b.offsetTop+'px';P.appendChild(f);return f.firstChild.focus({preventScroll:true})}
  $('#sm')?.remove();
+ if(o==='dun'||o==='dial'||o==='hood'||o==='netst')return netOpen(o);
  if(o==='comp')return win('comp','我的電腦',fg([['A','3.5 磁碟 (A:)','A'],['C','本機磁碟 (C:)','C'],...(S.has.cdrom?[['D','光碟機 (D:)','D']]:[])]));
  if(o==='A')return xOpenA();
  if(o==='C')return openDir('C:');
@@ -3256,7 +3347,7 @@ function open(o){const nf=()=>{};// 沒有功能的項目：按了沒反應
  nf()}
 scr.addEventListener('click',e=>{if(S.hung||e.target.closest('.blk'))return;const mx=e.target.closest('[data-mx]');if(mx){maxTog(mx.closest('.w'));return}const mn=e.target.closest('[data-mn]');if(mn){mn.closest('.w').classList.add('min');save();return}
  const tw=e.target.closest('[data-tw]');if(tw){const w=document.getElementById(tw.dataset.tw);$('#sm')?.remove();if(!w)return;if(w.classList.contains('min')){w.classList.remove('min');w.style.zIndex=++zt}else if(tw.classList.contains('on'))w.classList.add('min');else w.style.zIndex=++zt;save();return}
- const x=e.target.closest('[data-x]');if(x){x.closest('.w').remove();render();return}// 視窗本身也帶 data-o（存檔用），點視窗內空白處不能當成「再開一次程式」
+ const nb=e.target.closest('[data-net]');if(nb){netBtn(nb.dataset.net);return}const x=e.target.closest('[data-x]');if(x){const w=x.closest('.w');w.remove();if(w.id==='w-dialing')netEnd();render();return}// 視窗本身也帶 data-o（存檔用），點視窗內空白處不能當成「再開一次程式」
  const o=e.target.closest('[data-o]:not(.w)');if(!o&&!e.target.closest('#sm'))$('#sm')?.remove();if(o)openT(o.dataset.o)});
 scr.addEventListener('dblclick',e=>{const t=e.target.closest('#dt > .w:not(.dlg):not(.big) > .wt');if(t&&!e.target.closest('button'))maxTog(t.parentElement)});
 scr.addEventListener('pointerdown',e=>{const w0=e.target.closest('#dt > .w');if(w0&&(+w0.style.zIndex||0)<zt)w0.style.zIndex=++zt;const t=e.target.closest('.wt');if(!t||e.target.closest('button')||t.parentElement.classList.contains('max'))return;const z=scrZ(),w=t.parentElement,r=w.getBoundingClientRect(),pr=w.parentElement.getBoundingClientRect();w.style.transform='none';w.style.right='auto';w.style.left=(r.left-pr.left)/z+'px';w.style.top=(r.top-pr.top)/z+'px';dw={w,dx:e.clientX-r.left,dy:e.clientY-r.top,pr,z};w.style.zIndex=++zt;t.setPointerCapture(e.pointerId)});
@@ -3282,6 +3373,65 @@ document.body.insertAdjacentHTML('beforeend','<div id="mono" aria-live="polite">
 let monoT=0;function mono(t,ms=6000){const m=$('#mono');if(!m||!t)return;m.classList.toggle('top',!!S.zoom);m.textContent=t;m.classList.add('on');clearTimeout(monoT);monoT=setTimeout(()=>m.classList.remove('on'),ms)}
 
 function xOpenA(){if(!fsOK('A:'))return msg('A:\\','裝置未就緒。請放入磁碟片。',false,'error');return openDir('A:')}
+
+const NET={st:'idle',t0:0,run:0,num:'',busy:false,tm:[],up:0,tx:0,rx:0,rxT:0};
+const NNUM='555-1999',NBUSY='555-0000',is56=()=>S.mdm==='56k',ISP=()=>is56()?'HiiNet 56K':'HiiNet ADSL',NUSER=()=>is56()?'guest99@ms1.hiinet.99':'guest99@hiinet.99';
+const mdPow=()=>!!S.has.modem&&hot(conn('mdp')),mdLan=()=>!!S.has.nic&&conn('lan')==='p-nic-rj45',mdCom=()=>/^p-com[12]$/.test(conn('mds')||''),mdLine=()=>twConn(CAB.find(c=>c.id==='phone')),netLink=()=>mdPow()&&(is56()?mdCom():mdLan())&&mdLine();
+const netDig=n=>n.replace(/\D/g,'');
+function netTray(){const b=$('#ntr');if(!b)return;b.hidden=NET.st!=='on';const t=LZ('已連線到 ','Connected to ')+ISP();b.title=t;b.setAttribute('aria-label',t)}
+function led56(now,p){const t=now-NET.t0,b=NET.busy&&t>=2200,L=[p,p&&S.on&&mdCom(),false,false,false];
+ if(p&&NET.st==='on'){L[2]=L[3]=true;L[4]=now<NET.rxT}
+ else if(p&&NET.st==='dial'){L[2]=t<600?t%600<300:t<2200||b?false:t<3500?t%600<300:t<6200?t%160<80:true;L[3]=!b&&t>=6200;L[4]=t<600||b?false:t<2200?(t-600)%228<120:t<3500?false:t<6200?t%210<90:(t-6200)%650<160}
+ return L}
+function netLeds(){const now=performance.now(),p=mdPow(),on=p&&NET.st==='on',try1=p&&NET.st==='dial'&&netLink(),L=is56()?led56(now,p):[p,p&&(mdLine()||now%1000<500),p&&S.on&&mdLan(),on&&now<NET.rxT||try1&&now%400<120,on&&now<NET.rxT+120||try1&&(now+200)%400<120];
+ mdLed.forEach((m,i)=>m.material.color.set(MLED[i][L[i]?0:1]))}
+function netClear(){NET.tm.forEach(clearTimeout);NET.tm=[];sfxStop(NETT,15)}
+function netEnd(){netClear();NET.st='idle';netTray();document.getElementById('w-dialing')?.remove();document.getElementById('w-netst')?.remove()}
+const netAt=(ms,f)=>NET.tm.push(setTimeout(()=>{if(NET.st==='dial'&&NET.run===S.run&&S.mode==='desk')f()},ms));
+function netErr(x){netEnd();return msg(LZ('撥號網路','Dial-Up Networking'),x,false,'error')}
+const netTx=t=>{const e=document.getElementById('dl-t');if(e)e.textContent=t};
+function netDial(u,pw,num=''){if(NET.st!=='idle')return;num=num.trim();
+ if(is56()&&!netDig(num))return netErr(LZ('請輸入電話號碼。','Please enter a phone number.'));
+ document.getElementById('w-dial')?.remove();NET.st='dial';NET.run=S.run;NET.t0=performance.now();NET.busy=false;
+ win('dialing',LZ(`正在連線到 ${ISP()}...`,`Connecting to ${ISP()}...`),`<div class="mg nd">${ico('hii')}<p id="dl-t" role="status">${is56()?LZ('正在開啟連接埠...','Opening port...'):LZ('正在連線到寬頻伺服器...','Contacting the broadband server...')}</p></div><div class="ok"><button class="bv" data-net="cancel">${LZ('取消','Cancel')}</button></div>`,'dlg');
+ return is56()?dial56(u,pw,num):dialAdsl(u,pw)}
+const BADPW=()=>LZ('使用者名稱或密碼不正確（錯誤 691）。','The user name or password is incorrect (Error 691).');
+function dialAdsl(u,pw){
+ if(!S.has.nic)return netAt(800,()=>netErr(LZ('找不到網路卡（錯誤 769）。請確認網路卡已經裝好。','No network card was found (Error 769). Make sure the card is installed.')));
+ if(!netLink())return netAt(3000,()=>netErr(LZ('遠端電腦沒有回應（錯誤 678）。請檢查數據機的燈號：PWR、DSL、LAN 都要亮著。','The remote computer did not respond (Error 678). Check the modem lights: PWR, DSL and LAN should all be on.')));
+ netAt(1200,()=>netTx(LZ('正在驗證使用者名稱及密碼...','Verifying user name and password...')));
+ if(!u.trim()||!pw)return netAt(2400,()=>netErr(BADPW()));
+ netAt(2400,()=>netTx(LZ('正在登入網路...','Logging on to network...')));
+ netAt(3400,()=>{netUp();save()})}
+async function dial56(u,pw,num){NET.num=num;const d=netDig(num),busy=d===netDig(NBUSY);
+ if(!mdPow())return netAt(2000,()=>netErr(LZ('無法開啟連接埠（錯誤 630）：數據機沒有回應。請檢查數據機電源與連接線。','Cannot open the port (Error 630): the modem is not responding. Check the modem power and cables.')));
+ if(!mdCom())return netAt(1200,()=>netErr(LZ('找不到數據機（錯誤 633）：請確認 RS-232 序列線已接至 COM1。','Modem not found (Error 633): make sure the RS-232 serial cable is connected to COM1.')));
+ if(!mdLine())return netAt(2000,()=>netErr(LZ('沒有撥號音（錯誤 680）：請檢查電話線是否已連接牆上電話孔與數據機 LINE 孔。','No dial tone (Error 680): make sure the phone cord connects the wall jack to the LINE jack on the modem.')));
+ const me=NET.t0;await netLoad();if(NET.st!=='dial'||NET.t0!==me)return;NET.t0=performance.now();NET.busy=busy;
+ sfx('offhook');netAt(600,()=>{netTx(LZ(`正在撥號 ${num}...`,`Dialing ${num}...`));sfx('dtmf')});
+ if(busy){netAt(2200,()=>sfx('busy'));netAt(5200,()=>netErr(LZ('對方電話忙線中（錯誤 676），請稍後再試。','The line is busy (Error 676). Please try again later.')));return}
+ netAt(2200,()=>sfx('ringback'));
+ if(d!==netDig(NNUM)){netAt(3700,()=>sfx('ringback'));netAt(5400,()=>netErr(LZ(`對方沒有回應（錯誤 678）。請確認電話號碼是 ${NNUM}。`,`There was no answer (Error 678). Check that the phone number is ${NNUM}.`)));return}
+ netAt(3500,()=>{netTx(LZ('正在驗證使用者名稱及密碼...','Verifying user name and password...'));sfx('handshake')});
+ if(!u.trim()||!pw)return netAt(6200,()=>netErr(BADPW()));
+ netAt(6200,()=>netTx(LZ('正在登入網路...','Logging on to network...')));
+ netAt(7500,()=>{netUp();save()})}
+function netUp(){netClear();document.getElementById('w-dialing')?.remove();NET.st='on';NET.run=S.run;NET.up=performance.now();NET.tx=1240;NET.rx=is56()?4820:48200;netTray()}
+function netStat(){const e=document.getElementById('ns-t');if(!e)return;const s=Math.floor((performance.now()-NET.up)/1000),z=n=>String(n).padStart(2,'0');e.textContent=`${z(Math.floor(s/3600))}:${z(Math.floor(s/60)%60)}:${z(s%60)}`;
+ document.getElementById('ns-x').textContent=NET.tx.toLocaleString('en-US');document.getElementById('ns-r').textContent=NET.rx.toLocaleString('en-US')}
+const hoodT=()=>mdLan()&&mdPow()?LZ('狀態：已連接 ADSL 數據機','Status: connected to the ADSL modem'):LZ('狀態：網路線未連接','Status: network cable unplugged');
+function netOpen(o){
+ if(o==='hood')return win('hood','網上芳鄰',`<div class="nh">${ico('net')}<div>${S.has.nic?`<b>${LZ('REALFAKE RTL-8139(D) PCI 乙太網路卡','REALFAKE RTL-8139(D) PCI Ethernet Adapter')}</b><p id="hd-t">${hoodT()}</p>`:`<b>${LZ('未偵測到網路介面卡','No network adapter found')}</b>`}</div></div>`);
+ if(o==='dun')return win('dun','撥號網路',fg([['hii',ISP(),'dial']]));
+ if(o==='netst'||NET.st==='on'){if(NET.st!=='on')return;const w=win('netst',LZ('已連線到 ','Connected to ')+ISP(),`<div class="nh">${ico('hii')}<table class="nt"><tr><th>${LZ('狀態','Status')}</th><td>${LZ('已連線','Connected')}</td></tr><tr><th>${LZ('連線速度','Speed')}</th><td>${is56()?'52,000 bps':'512 Kbps / 64 Kbps'}</td></tr><tr><th>${LZ('連線時間','Duration')}</th><td id="ns-t"></td></tr><tr><th>${LZ('已傳送','Sent')}</th><td><span id="ns-x"></span> ${LZ('位元組','bytes')}</td></tr><tr><th>${LZ('已接收','Received')}</th><td><span id="ns-r"></span> ${LZ('位元組','bytes')}</td></tr></table></div><div class="ok"><button class="bv" data-x>${LZ('確定','OK')}</button><button class="bv" data-net="hang">${LZ('中斷連線(D)','Disconnect')}</button></div>`);netStat();return w}
+ if(NET.st==='dial')return win('dialing');
+ const w=win('dial',LZ('連線到 ','Connect To ')+ISP(),`<form class="df" id="df"><div class="dfh">${ico('hii')}<b>${ISP()}</b></div><label for="df-u">${LZ('使用者名稱(U):','User name:')}</label><input id="df-u" value="${NUSER()}" autocomplete="off" spellcheck="false"><label for="df-p">${LZ('密碼(P):','Password:')}</label><input id="df-p" type="password" value="hiinet99" autocomplete="off"><span></span><label class="dfc"><input type="checkbox" checked>${LZ('儲存密碼(S)','Save password')}</label>${is56()?`<label for="df-n">${LZ('電話號碼(H):','Phone number:')}</label><input id="df-n" value="${NET.num||NNUM}" inputmode="tel" autocomplete="off" maxlength="24">`:''}</form><div class="ok"><button class="bv" data-net="dial">${LZ('連線(C)','Connect')}</button><button class="bv" data-x>${LZ('取消','Cancel')}</button></div>`);
+ const f=w.querySelector('form');if(!f.onsubmit){f.onsubmit=e=>{e.preventDefault();netBtn('dial')};f.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();netBtn('dial')}if(e.key!=='Escape')e.stopPropagation()}}return w}
+function netBtn(a){tick();if(a==='dial')return netDial(document.getElementById('df-u')?.value||'',document.getElementById('df-p')?.value||'',document.getElementById('df-n')?.value||'');netEnd();save()}
+setInterval(()=>{const hd=document.getElementById('hd-t');if(hd&&hd.textContent!==hoodT())hd.textContent=hoodT();if(NET.st==='idle')return;if(!S.on||NET.run!==S.run||!['desk','dos'].includes(S.mode)){netClear();NET.st='idle';return}
+ if(NET.st==='dial')return;
+ if(!netLink()){netEnd();save();return}
+ const now=performance.now();if(now>(NET.nx||0)){NET.nx=now+900+Math.random()*1100;NET.tx+=40+Math.floor(Math.random()*180);NET.rx+=(120+Math.floor(Math.random()*900))*(is56()?1:10);NET.rxT=now+160}netStat()},250);
 
 /* ---------- 輸入事件 ---------- */
 const rc=new THREE.Raycaster(),ndc=new THREE.Vector2();if(rc.layers)rc.layers.enableAll();
@@ -3313,13 +3463,16 @@ cv.addEventListener('wheel',e=>{e.preventDefault();if(S.intro)return;const dy=e.
 let gz=1;addEventListener('gesturestart',e=>{e.preventDefault();gz=1});addEventListener('gesturechange',e=>{e.preventDefault();if(!S.intro){zoomAt(gz/e.scale,e.clientX||innerWidth/2,e.clientY||innerHeight/2);gz=e.scale}});
 const cabLbl=()=>{const b=$('#bcab');if(!b)return;b.querySelector('.val').textContent=S.hideCab?LZ('關','Off'):LZ('開','On');b.setAttribute('aria-pressed',String(!S.hideCab))};cabLbl();
 $('#bcab').onclick=e=>{S.hideCab=!S.hideCab;cabLbl();CAB.forEach(c=>c.key='');nz(.05,1800,.6,.15)};
+function mdmLook(){const k=S.mdm==='56k';IT.modem[0]=k?'USRoboticz 56K 數據機':'USRoboticz ADSL 數據機';mdMap.forEach(([m,a,b])=>m.map=k?b:a);scene.traverse(o=>{if(o.userData.mdm)o.visible=o.userData.mdm===S.mdm});$('#bmdm .val').textContent=k?'56K':'ADSL'}mdmLook();
+function setMdm(k){if(k===S.mdm)return;netEnd();['dun','dial'].forEach(i=>document.getElementById('w-'+i)?.remove());S.mdm=k;S.hov=null;if(S.sel==='c:lan'||S.sel==='c:mds')S.sel=null;CAB.forEach(c=>{if(c.id==='lan'||c.id==='mds')c.port=null;c.key=''});mdmLook();renderTray();render();save()}
+$('#bmdm').onclick=()=>{setMdm(S.mdm==='56k'?'adsl':'56k');nz(.05,1800,.6,.15)};
 const zIn=()=>{const r=cv.getBoundingClientRect();zoomAt(.7,r.left+r.width/2,r.top+(r.height-handH())/2)},zOut=()=>{const r=cv.getBoundingClientRect();zoomAt(1/.7,r.left+r.width/2,r.top+(r.height-handH())/2)};
 $('#bz0').onclick=()=>{if(curN()==='root')S.rootV=null;resetView();tick()};
 function zoneAt(x,y,want){setNdc(x,y);const L=Object.values(Z).filter(z=>z.visible);const hs=rc.intersectObjects(L,false);if(!hs.length)return null;const m=want&&hs.find(h=>h.object.userData.slot===want);return(m||hs[0]).object.userData.slot}
 function portAt(x,y){let best=null,bd=70;PORTS.forEach(p=>{if(!p.en()||!activeX(PO[p.id])||!portVis(p))return;const[a,b]=scrPos(wp(p.o,p.p)),d=Math.hypot(a-x,b-y);if(d<bd){bd=d;best=p}});return best}
 const portOK=(c,p)=>MTW[c.id]?twOK(c,p)&&!(c.inside&&S.on):p.type===c.type&&!(c.id==='scord'&&/^p-strip/.test(p.id))&&!CAB.some(x=>x!==c&&x.port===p.id)&&!(c.inside&&S.on);
 const cabOf=id=>id&&id.startsWith('c:')?CAB.find(c=>c.id===id.slice(2)):null;
-const REQ={psu:()=>!!S.has.case,mb:()=>!!S.has.case,snd:()=>!!S.has.mb,vga:()=>!!S.has.mb,ram:()=>!!S.has.mb,ide:()=>!!S.has.mb,hdd:()=>!!S.has.case&&!S.dAnim,cdrom:()=>!!S.has.case&&!S.dAnim,fdd:()=>!!S.has.case&&!S.dAnim,paste:()=>S.has.cpu&&!S.has.fan,fan:()=>S.has.cpu&&S.cpuLk,cpu:()=>!!S.has.mb&&!S.has.fan&&S.lev,cd:()=>mounted('cdrom')&&S.tray&&!S.disc,fd:()=>mounted('fdd')};
+const REQ={psu:()=>!!S.has.case,mb:()=>!!S.has.case,snd:()=>!!S.has.mb,nic:()=>!!S.has.mb,vga:()=>!!S.has.mb,ram:()=>!!S.has.mb,ide:()=>!!S.has.mb,hdd:()=>!!S.has.case&&!S.dAnim,cdrom:()=>!!S.has.case&&!S.dAnim,fdd:()=>!!S.has.case&&!S.dAnim,paste:()=>S.has.cpu&&!S.has.fan,fan:()=>S.has.cpu&&S.cpuLk,cpu:()=>!!S.has.mb&&!S.has.fan&&S.lev,cd:()=>mounted('cdrom')&&S.tray&&!S.disc,fd:()=>mounted('fdd')};
 function canPlace(id,slot){return IT[id][1]===slot&&!(SV[slot]==='side'&&S.on)&&(!REQ[id]||!!REQ[id]())}
 const PC=CAB.find(q=>q.id==='pcord');PC.plug2=new THREE.Mesh(new THREE.BufferGeometry(),plugMat('wall','#222'));PC.plug2.userData={noPick:1,p2:PC};PC.plug2.visible=false;scene.add(PC.plug2);
 function setPcEnd(e,at){const c=CAB.find(q=>q.id==='pcord');S.pcEnd=e;if(e==='case'){S.pcAt=null;c.sock=[caseG,V(.35,3.8,-2.21),V(0,0,-1)];c.type='wall';c.inside=0;c.rest=[scene,V(3.75,.07,-.6)]}else{at=at||['p-strip0','p-strip','p-strip2'].find(i=>!CAB.some(q=>q.port===i)&&!twHere(i))||'p-strip0';S.pcAt=at;c.sock=[stripG,PB[at].p.clone(),V(0,1,0)];c.type='acin';c.rest=[scene,V(-2.9,.07,1.75)]}{const t2=c.type==='wall'?'acin':'wall',l2=PLUG[t2][2];c.len2=l2;c.a=[c.sock[0],c.sock[1].clone().addScaledVector(c.sock[2],l2),c.sock[2]];c.plug2.geometry.dispose();c.plug2.geometry=plugGeo(t2);c.plug2.material=plugMat(t2,'#222')}const[w,h,d]=PLUG[c.type];c.plug.geometry.dispose();c.plug.geometry=plugGeo(c.type);c.plug.material=plugMat(c.type,'#222');c.len=d;c.key=''}
@@ -3352,7 +3505,7 @@ cv.addEventListener('pointermove',e=>{
  if(S.pdrag){const{c,plane}=S.pdrag;setNdc(e.clientX,e.clientY);const p=V(0,0,0);if(rc.ray.intersectPlane(plane,p)){p.y=Math.max(p.y,.06);c.drag=p}const pt=portAt(e.clientX,e.clientY);S.hov=pt?{p:pt.id,ok:portOK(c,pt)}:null;return}
  const R=S.rot;if(!R){if(S.sel&&e.pointerType==='mouse'&&!S.intro)S.hov=hovFor(S.sel,e.clientX,e.clientY);return}
  const dx=e.clientX-R.x,dy=e.clientY-R.y;if(!R.on&&Math.hypot(dx,dy)>8)R.on=true;
- if(R.on){const root=curN()==='root';let y=R.y0-dx*.008;if(root)y=Math.max(-.9,Math.min(.9,y));else if(['front','back','outlet','frame'].includes(curN()))y=Math.max(-.6,Math.min(.6,y));S.orb.yaw=y;S.orb.pitch=Math.max(root?.12:-.35,Math.min(1.35,R.p0+dy*.006))}});
+ if(R.on){const root=curN()==='root';let y=R.y0-dx*.008;if(root)y=Math.max(-.9,Math.min(.9,y));else if(['front','back','outlet','phoneN','frame'].includes(curN()))y=Math.max(-.6,Math.min(.6,y));S.orb.yaw=y;S.orb.pitch=Math.max(root?.12:-.35,Math.min(1.35,R.p0+dy*.006))}});
 cv.addEventListener('pointerup',e=>{
  if(S.knob){const K=S.knob;S.knob=null;if(!K.mv){let d=S.kdir||1;if(S.spkVol>=.999)d=-1;else if(S.spkVol<=.001)d=1;S.kdir=d;setSpkVol(Math.round(S.spkVol*10+d*2)/10)}return}
  if(S.tear){S.tear=null;return}
@@ -3364,9 +3517,9 @@ function dragPos(x,y){setNdc(x,y);return rc.ray.at(cam.position.distanceTo(camLo
 function overHand(y){const c=hand.querySelector('.card');return y>(c?c.getBoundingClientRect().top:innerHeight-hand.offsetHeight)}
 function dragUpd(){const d=S.cd;if(!d)return;const p=dragPos(d.x,d.y),oh=overHand(d.y),c=cabOf(d.id);
  if(c){setNdc(d.x,d.y);c.drag=oh?null:rc.ray.at(cam.position.distanceTo(camLook)*.8,V(0,0,0))}else if(gObj){gObj.visible=!oh;gObj.position.copy(p);const u=2*Math.tan(cam.fov*PI/360)*cam.position.distanceTo(p)/cv.clientHeight;gObj.scale.setScalar(Math.min(110,cv.clientHeight*.2)*u/gSize);gObj.quaternion.copy(cam.quaternion);gObj.rotateX(.45);gObj.rotateY(-.5)}
- S.hov=oh?null:hovFor(d.id,d.x,d.y)}
+ S.hov=oh?null:hovFor(d.id,d.x,d.y);}
 const DHT=$('#dhint');function dHint(h,x,y){const DH=DHT;if(!h){DH.classList.remove('on');return}DH.textContent=h.ok?LZ('✓ 放開安裝','✓ Release to install'):LZ('× 無法安裝','× Can\'t install here');DH.classList.toggle('bad',!h.ok);DH.classList.add('on');const w=DH.offsetWidth,hh=DH.offsetHeight;DH.style.left=Math.max(8+w/2,Math.min(innerWidth-8-w/2,x))+'px';DH.style.top=Math.max(8+hh,y-20)+'px'}
-function startCardDrag(){const d=S.cd;d.drag=true;S.sel=null;const c=cabOf(d.id);
+function startCardDrag(){const d=S.cd;d.drag=true;S.sel=null;modFlip(d.id);const c=cabOf(d.id);
  if(!c){const src=PILE[d.id];gObj=src.clone();gObj.position.set(0,0,0);gObj.scale.setScalar(1);gObj.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(gObj),z=b.getSize(V(0,0,0));gSize=Math.max(z.x,z.y,z.z)||1;
   const ctr=b.getCenter(V(0,0,0));const wrap=new THREE.Group();gObj.position.sub(ctr);wrap.add(gObj);gObj=wrap;gObj.traverse(o=>{o.visible=true;o.userData={drag:1,noPick:1}});scene.add(gObj)}
  nz(.08,1800,.8,.3);layoutHand();dragUpd()}
@@ -3420,15 +3573,15 @@ async function autoBuild(){if(S.building)return;S.building=1;setOpen(false);cons
   if(!h.cpu){if(!S.lev)await A('lever');await P('cpu',950)}if(S.lev)await A('lever');
   await P('paste');await P('fan',800);if(!S.clip)await A('clip');
   await P('ram');if(S.ram===1)await A('ramseat');
-  for(const id of ['vga','snd','hdd','cdrom','fdd','ide'])await P(id);
+  for(const id of ['vga','snd','nic','hdd','cdrom','fdd','ide'])await P(id);
   for(const id of DRIVES)if(h[id]&&!mounted(id))S.mount[id]=15;S.fix=null;S.dcam=null;driver.visible=false;render();
   for(const[cid,pid]of [['atx','p-atx'],['fan','p-fan'],['ideA','p-hdd'],['ideB','p-cd'],['hddp','p-hddpw'],['cdp','p-cdpw'],['fddp','p-fddpw'],['fddc','p-fdd'],['fp','p-fp']]){const c=CAB.find(x=>x.id===cid);if(c&&c.ex()&&c.port!==pid&&!CAB.some(x=>x!==c&&x.port===pid)){plugIn(c,PB[pid]);await sl(220)}}
   while(S.fs.length>1&&popF()!==false);await sl(900);
-  for(const id of ['monitor','kb','ms','spk'])await P(id);
+  for(const id of ['monitor','kb','ms','spk','modem'])await P(id);
   for(let k=0;k<3&&S.jumper!=='M';k++)await A('jumper',120);for(let k=0;k<3&&S.cdj!=='S';k++)await A('cdjumper',120);
   if(h.pcord&&S.pcEnd!=='case'){h.pcord=false;CAB.find(x=>x.id==='pcord').port=null;S.pcAt=null}if(!h.pcord){apply('pcord',{p:'p-acin',ok:true,item:1});await sl(300)}
   for(const c of CAB)if(MTW[c.id]){if(!S.tw[c.id])setTw(c,'mon',MTW[c.id].mon);if(S.tw[c.id].end==='far'&&c.port!==MTW[c.id].mon){c.port=null;plugIn(c,PB[MTW[c.id].mon])}}
-  const PORTS0={atx:'p-atx',fan:'p-fan',ideA:'p-hdd',ideB:'p-cd',pcord:'p-strip',mpow:'p-strip0',vgac:'p-vga',kbc:'p-kb',msc:'p-ms',hddp:'p-hddpw',cdp:'p-cdpw',fddp:'p-fddpw',fddc:'p-fdd',fp:'p-fp',spka:'p-lineout',spkp:'p-strip2',scord:'p-wall0'};
+  const PORTS0={atx:'p-atx',fan:'p-fan',ideA:'p-hdd',ideB:'p-cd',pcord:'p-strip',mpow:'p-strip0',vgac:'p-vga',kbc:'p-kb',msc:'p-ms',hddp:'p-hddpw',cdp:'p-cdpw',fddp:'p-fddpw',fddc:'p-fdd',fp:'p-fp',spka:'p-lineout',spkp:'p-strip2',scord:'p-wall0',mdp:'p-wall1',lan:'p-nic-rj45',mds:'p-com1',phone:'p-phone-wall'};
   for(const[cid,pid]of Object.entries(PORTS0)){const c=CAB.find(x=>x.id===cid);if(!c||!c.ex()||c.port===pid||MTW[c.id]&&S.tw[c.id].end==='far')continue;const o=CAB.find(x=>x!==c&&x.port===pid);if(o)o.port=null;plugIn(c,PB[pid]);await sl(220)}
   if(hasD('fd')&&!S.fdIn)await P('fd');
   S.newCards=[];renderTray();render();save();await sl(500);
@@ -3585,6 +3738,13 @@ const HX={'post-power':['檢查主機電源線、延長線、ATX 電源接頭與
  'post-disk':['依序檢查硬碟、硬碟電源、IDE 排線與跳線。','Check the hard drive, its power, the IDE cable and the jumpers, in that order.'],
  'post-nonsystem':['退出磁片，再按 Enter 或 F1。','Eject the floppy disk, then press Enter or F1.'],
  'post-mouse':['把滑鼠接在綠色圓孔，再按 RESET 重新開機。','Plug the mouse into the green port, then press RESET to restart.'],
+ 'net-769':['關機後，把網路卡裝進 PCI2。','Turn the PC off and fit the network card in PCI2.'],
+ 'net-pwr':['把數據機變壓器插到牆上插座下孔。','Plug the modem power adapter into the lower wall outlet.'],
+ 'net-lan':['把數據機的網路線接到網路卡的方孔。','Connect the modem network cable to the square jack on the network card.'],
+ 'net-630':['把數據機變壓器插到牆上插座下孔。','Plug the modem power adapter into the lower wall outlet.'],
+ 'net-633':['把 RS-232 序列線接到主機背板的 COM1，也就是兩個青綠色 9 針孔中上面那個。','Connect the RS-232 serial cable to COM1, the upper of the two teal 9-pin ports on the back of the PC.'],
+ 'net-680':['電話線兩端分別接牆上電話孔與數據機 LINE 孔。','Connect the phone cord from the wall jack to the LINE jack on the modem.'],
+ 'net-dsl':['電話線兩端分別接牆上電話孔與數據機 LINE 孔。','Connect the phone cord from the wall jack to the LINE jack on the modem.'],
  'post-speaker':['檢查喇叭電源、LINE OUT 與音量旋鈕。','Check the speaker power, LINE OUT and the volume knob.']};
 // data-hint → 手冊頁碼（玩家看到的 1–7）
 const HPG={};[...document.querySelectorAll('#man .pg')].forEach((p,i)=>p.querySelectorAll('[data-hint]').forEach(e=>HPG[e.dataset.hint]=i+1));
@@ -3613,11 +3773,11 @@ const AssemblyHints=(()=>{const H={focus:true,idle:0,fails:[],fault:null,faultMs
    if(x.func){if(it==='spka')return{key:'speaker-audio'};return{key:'ps2-swap'}}
    if(x.p&&CAB.some(q=>q.port===x.p))return{key:'how-unplug'};
    if(['psu','mb','hdd','cdrom','fdd'].includes(it)&&!h.case)return{key:'case'};
-   if(['cpu','ram','vga','snd','ide'].includes(it)&&!h.mb)return{key:'motherboard'};
+   if(['cpu','ram','vga','snd','nic','ide'].includes(it)&&!h.mb)return{key:'motherboard'};
    if(it==='cpu')return{key:h.fan?'power-off':!S.lev?'cpu-lever':'cpu-place'};
    if(it==='fan')return{key:!h.cpu?(S.lev?'cpu-place':'cpu-lever'):!S.cpuLk?'cpu-lock':'fan-place'};
    if(it==='paste')return{key:!h.cpu?'cpu-place':'thermal-paste'};
-   const own={case:'case',psu:'psu',mb:'motherboard',ram:'ram-place',vga:'vga-card',snd:'sound-card',hdd:'hdd-place',cdrom:'cdrom-place',fdd:'fdd-place',ide:'ide-board',monitor:'monitor-place',kb:'keyboard-place',ms:'mouse-place',spk:'speaker-place',pcord:'pc-power',
+   const own={case:'case',psu:'psu',mb:'motherboard',ram:'ram-place',vga:'vga-card',snd:'sound-card',nic:'nic-card',modem:'modem-place',mdp:'modem-power',lan:'modem-lan',mds:'modem-serial',phone:'modem-phone',hdd:'hdd-place',cdrom:'cdrom-place',fdd:'fdd-place',ide:'ide-board',monitor:'monitor-place',kb:'keyboard-place',ms:'mouse-place',spk:'speaker-place',pcord:'pc-power',
     fan:'fan-power',atx:'atx-power',ideA:'ide-hdd',ideB:'ide-hdd',hddp:'hdd-power',cdp:'cd-power',fddp:'fdd-power',fddc:'fdd-data',fp:'front-panel',kbc:'keyboard-ps2',msc:'mouse-ps2',vgac:'monitor-vga',mpow:'monitor-power',spka:'speaker-audio',spkp:'speaker-power',scord:'strip-power'}[it];
    if(own)return{key:own};return{key:'how-place'}}
   // 做到一半的動作
@@ -3706,7 +3866,7 @@ $('#intro-lang').textContent=LANG==='en'?'繁體中文':'English';$('#intro-lang
 // 重新組裝：重新載入後直接回到未撕開的紙箱
 const asmFail=(id,h)=>{if(window.AssemblyHints)AssemblyHints.fail(id,h)},asmFault=k=>{if(window.AssemblyHints)AssemblyHints.fault(k)};
 // 停止自動存檔並刪除組裝存檔（否則重新載入後會還原組到一半的電腦）；「顯示線材」偏好透過旗標帶到下一次載入
-function restartAssembly(){noSave=true;try{const o=loadSave();localStorage.removeItem(SK);sessionStorage.setItem('1999-reassemble',JSON.stringify({hideCab:!!(o&&o.hideCab)}))}catch(_){}location.reload()}
+function restartAssembly(){noSave=true;try{const o=loadSave();localStorage.removeItem(SK);sessionStorage.setItem('1999-reassemble',JSON.stringify({hideCab:!!(o&&o.hideCab),mdm:S.mdm}))}catch(_){}location.reload()}
 // 組裝完成：進入 Windoms 桌面、偵測到滑鼠、螢幕確實有畫面時，通知組裝提示（只一次，不顯示訊息）
 let assemblyCompleted=false;
 function asmDoneChk(){if(assemblyCompleted||!S.on||S.mode!=='desk'||!S.ms||!screenOK()||S.hung)return;assemblyCompleted=true;if(window.AssemblyHints)AssemblyHints.done()}
@@ -3714,7 +3874,7 @@ setInterval(asmDoneChk,500);
 function titleGo(){if(S.title!==1)return;S.title=2;au();if(ac&&ac.state==='suspended')ac.resume();if(mg&&SV0&&SV0.muted)mg.gain.value=0;
  INTRO.classList.add('out');const d=matchMedia('(prefers-reduced-motion:reduce)').matches?1:1500;S.tr={t0:performance.now(),d,p:cam.position.clone(),l:camLook.clone()};
  setTimeout(()=>{S.tr=null;INTRO.remove();S.title=0;document.body.classList.remove('titling');if(SV0){document.body.classList.remove('intro');restore(SV0)}else intro()},d+80)}
-INTRO.onclick=e=>{if(e&&e.target&&!e.target.closest('button,a,[role=button]')&&calTitleTry(e))return;titleGo()};{const ar=()=>{if(ac&&ac.state==='suspended')ac.resume()};addEventListener('pointerdown',ar,true);addEventListener('keydown',ar,true);let q=0;try{q=sessionStorage.getItem('1999-reassemble');sessionStorage.removeItem('1999-reassemble')}catch(_){}if(q){let o=null;try{o=JSON.parse(q)}catch(_){}if(o&&o.hideCab&&!S.hideCab)$('#bcab').click();setTimeout(titleGo,60)}}addEventListener('keydown',e=>{if(S.title===1&&(e.key==='Enter'||e.key===' ')&&(e.target===document.body||e.target===INTRO)){e.preventDefault();titleGo()}});
+INTRO.onclick=e=>{if(e&&e.target&&!e.target.closest('button,a,[role=button]')&&calTitleTry(e))return;titleGo()};{const ar=()=>{if(ac&&ac.state==='suspended')ac.resume()};addEventListener('pointerdown',ar,true);addEventListener('keydown',ar,true);let q=0;try{q=sessionStorage.getItem('1999-reassemble');sessionStorage.removeItem('1999-reassemble')}catch(_){}if(q){let o=null;try{o=JSON.parse(q)}catch(_){}if(o&&o.mdm==='56k')setMdm('56k');if(o&&o.hideCab&&!S.hideCab)$('#bcab').click();setTimeout(titleGo,60)}}addEventListener('keydown',e=>{if(S.title===1&&(e.key==='Enter'||e.key===' ')&&(e.target===document.body||e.target===INTRO)){e.preventDefault();titleGo()}});
 // 轉正後只點沒拖：提示要沿著膠帶拖
 {let d0=null,ht=0;const dg=$('#intro-drag'),hide=()=>dg.classList.remove('on');
  cv.addEventListener('pointerdown',e=>{d0=S.intro===1&&!S.title&&!S.torn?{x:e.clientX,y:e.clientY,tp:S.tp||0}:null;hide()});
@@ -3722,7 +3882,7 @@ INTRO.onclick=e=>{if(e&&e.target&&!e.target.closest('button,a,[role=button]')&&c
 function makeArt(){const R2=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R2.outputEncoding=THREE.sRGBEncoding;R2.setPixelRatio(1);R2.setSize(192,144,false);scene.environment=null;const sc=new THREE.Scene();sc.add(new THREE.AmbientLight(0xc4ccdc,.85));const L=new THREE.DirectionalLight(0xfff0d8,1.1);L.position.set(2,4,3);sc.add(L);const ac2=new THREE.PerspectiveCamera(30,96/72,.05,50);
  const shot=(o,id)=>{o.position.set(0,0,0);sc.add(o);o.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(o),c=b.getCenter(V(0,0,0)),r=b.getSize(V(0,0,0)).length()/2||1;o.position.sub(c);ac2.position.set(r*1.6,r*1.55,r*2.6);ac2.lookAt(0,0,0);R2.setClearColor(0,0);R2.render(sc,ac2);ART[id]=R2.domElement.toDataURL();sc.remove(o)};
  ORDER.forEach(id=>{if(!PILE[id]){const g=pgr(mkDisc(.32,.012));g.children[0].material=[mat('#c6ceda'),DXP,DBOT];g.rotation.set(.03,0,0);return shot(g,id)}const o=PILE[id].clone();o.traverse(m=>m.visible=true);o.rotation.copy(PILE[id].rotation);shot(o,id)});
- [...CAB,{id:'pcord#wall',type:'wall',col:'#2a2a2a',r:.045}].forEach(c=>{const g=new THREE.Group(),[w,h,d,col]=PLUG[c.type];const pl=new THREE.Mesh(plugGeo(c.type),plugMat(c.type,col||c.pc));g.add(pl);const L0=Math.max(.3,Math.max(w,h)*.9),cur=new THREE.CatmullRomCurve3([V(-.08,-L0*.5,-d/2-L0),V(-.02,-L0*.15,-d/2-L0*.5),V(0,0,-d/2-.04)]);g.add(new THREE.Mesh(new THREE.TubeGeometry(cur,12,Math.max(c.r,.03),6,false),mat(c.col)));g.rotation.set(.15,.15,0);shot(g,'c:'+c.id)});
+ [...CAB,{id:'pcord#wall',type:'wall',col:'#2a2a2a',r:.045}].forEach(c=>{const g=new THREE.Group(),k=pkOf(c),[w,h,d,col]=PLUG[k],rj=/^rj/.test(k);const pl=new THREE.Mesh(plugGeo(k),plugMat(k,col||c.pc));g.add(pl);const L0=rj?.16:Math.max(.3,Math.max(w,h)*.9),cur=new THREE.CatmullRomCurve3([V(-.08,-L0*.5,-d/2-L0),V(-.02,-L0*.15,-d/2-L0*.5),V(0,0,-d/2-.04)]);g.add(new THREE.Mesh(new THREE.TubeGeometry(cur,12,rj?.014:Math.max(c.r,.03),6,false),mat(c.col)));g.rotation.set(.15,.15,0);shot(g,'c:'+c.id)});
  R2.dispose()}
 function fixZ(){scene.updateMatrixWorld(true);const L=[],ax=['x','y','z'];
  scene.traverse(o=>{if(!o.isMesh||o.userData.noFix||o.userData.slot||o.userData.plug||o.userData.cabB||o.userData.cabF||o.userData.ring||!o.geometry||o.geometry.type!=='BoxGeometry')return;const e=o.matrixWorld.elements,al=[0,1,2].every(c=>[0,1,2].filter(r=>Math.abs(e[c*4+r])>1e-4).length===1);if(!al)return;L.push(o)});
@@ -3902,7 +4062,7 @@ if(location.hash==='#dev')Object.assign(window,{__calE:calEnter,__calX:calExit,_
 /* ---------- 自動存檔 ---------- */
 function snap(){if(S.intro||S.title)return null;const wins=S.on&&['desk','dos'].includes(S.mode)?[...document.querySelectorAll('#dt .w[data-o]')].map(w=>[w.dataset.o,w.style.left,w.style.top,w.classList.contains('min')?1:0]):[];
  return JSON.stringify({v:1,asm:1,has:S.has,ram:S.ram,jumper:S.jumper,cdj:S.cdj,seq:S.seq,lev:S.lev,cpuLk:S.cpuLk,clip:S.clip,tray:S.tray,disc:S.disc,fdIn:S.fdIn,pcEnd:S.pcEnd||null,pcAt:S.pcAt||null,dealt:[...S.dealt],ports:Object.fromEntries(CAB.map(c=>[c.id,c.port||null])),tw:S.tw,mount:{...S.mount},
-  on:S.on,mode:S.mode==='bsod'?'desk':S.mode,zoom:S.zoom,ms:!!S.ms,cdOK:!!S.cdOK,wins,muted,hideCab:!!S.hideCab})}
+  on:S.on,mode:S.mode==='bsod'?'desk':S.mode,zoom:S.zoom,ms:!!S.ms,cdOK:!!S.cdOK,wins,muted,hideCab:!!S.hideCab,mdm:S.mdm,net:{on:NET.st==='on'}})}
 function save(){if(noSave)return;const j=snap();if(j&&j!==lastSave){try{localStorage.setItem(SK,j);lastSave=j}catch(_){}}}
 setInterval(save,700);// 另一個分頁拆了電腦／清除存檔（存檔被刪除）：這個分頁也停止存檔並重新載入，免得把舊進度寫回去
 addEventListener('storage',e=>{if(e.key!==SK)return;if(e.newValue===null){noSave=true;location.reload()}else lastSave=e.newValue});addEventListener('pagehide',save);addEventListener('visibilitychange',()=>{if(document.hidden)save()});
@@ -3912,7 +4072,8 @@ function restore(d){
  Object.assign(S.has,d.has||{});const old=!d.asm&&Object.values(d.has||{}).some(Boolean);if(old){S.has.case=S.has.psu=S.has.mb=true}if(d.has&&!('paste' in d.has)){if(d.has.fan)S.has.paste=true}['ram','jumper','cdj','seq','lev','cpuLk','clip','tray','disc','fdIn'].forEach(k=>{if(d[k]!==undefined&&d[k]!==null)S[k]=d[k]});if(S.disc==='xp')S.disc=null;
  for(const id of DRIVES){if(!S.has[id]){S.mount[id]=0;continue}const sv=d.mount&&d.mount[id];S.mount[id]=Number.isInteger(sv)?(sv&15):15;if((S.mount[id]&3)===3)S.mount[id]=15}
  {const pd=pendingDrive();S.fix=pd?{id:pd,busy:false,view:false}:null}
- S.dealt=new Set((d.dealt||[]).filter(i=>i!=='xp'));if(!d.asm&&S.dealt.size)['case','psu','mb'].forEach(i=>S.dealt.add(i));if(S.dealt.has('vga')){S.dealt.add('snd');S.dealt.add('spk')}if(S.dealt.has('fan'))S.dealt.add('paste');if(S.has.pcord)setPcEnd(d.pcEnd||'strip',d.pcAt||undefined);
+ S.mdm=d.mdm==='56k'?'56k':'adsl';mdmLook();
+ S.dealt=new Set((d.dealt||[]).filter(i=>i!=='xp'));if(!d.asm&&S.dealt.size)['case','psu','mb'].forEach(i=>S.dealt.add(i));if(S.dealt.has('vga')){S.dealt.add('snd');S.dealt.add('spk')}if(S.dealt.has('fan'))S.dealt.add('paste');const gift=!d.net&&S.dealt.size?['nic','modem','c:phone'].filter(i=>!S.dealt.has(i)):[];gift.forEach(i=>S.dealt.add(i));if(gift.length&&!S.title)setTimeout(()=>{S.newCards.push(...gift);layoutHand()},700);if(S.has.pcord)setPcEnd(d.pcEnd||'strip',d.pcAt||undefined);
  // 螢幕電源線／VGA 為兩端線：先還原已接的那一端（舊存檔沒有 tw，就從存下的接口推回來）
  for(const id in MTW){const c=CAB.find(q=>q.id===id),T=MTW[id];if(!c.ex())continue;let t=d.tw&&d.tw[id];const pt=d.ports&&d.ports[id];
   if(!(t&&PB[t.at]&&(t.end==='mon'?t.at===T.mon:T.far.test(t.at)&&PB[t.at].type===T.farT))){t=null;
@@ -3927,11 +4088,11 @@ function restore(d){
  if(!d.on)return;
  if(!(pcPow()&&conn('atx')==='p-atx'))return;
  if(d.mode==='desk'||d.mode==='dos'){S.on=true;S.run++;fanOn(true);S.ms=d.ms;S.cdOK=d.cdOK;
-  S.mode='desk';SX.quiet=1;try{buildDesk()}finally{SX.quiet=0}fanQuiet();
+  S.mode='desk';if(d.net&&d.net.on&&netLink())netUp();SX.quiet=1;try{buildDesk()}finally{SX.quiet=0}fanQuiet();
   (d.wins||[]).filter(([o])=>!(typeof o==='string'&&o.startsWith('f:')&&!FS[o.slice(2)])).forEach(([o,l,t,m])=>{const w=openT(o);if(w&&w.style){if(l||t){w.style.transform='none';w.dataset.mv='1'}if(l){w.style.right='auto';w.style.left=l}if(t)w.style.top=t;if(m)w.classList.add('min')}});
   updKeys();render();if(screenOK()){crtOn();if(d.zoom)zoom(true)}return}
  power()}
-if(location.hash==='#dev')window.__t={fanG:()=>fan?[+fan.g.gain.value.toFixed(4),+fan.og.gain.value.toFixed(4),fan.base]:null,sfx,sfxStop,sfxRender,sfxRenderMix,SFXD,SX,SXK,dlgSfx,cam,tcam,camLook,canPlace,ideState,ledPC:()=>ledP.material.color.getHexString(),gv,mgG:()=>mg?mg.gain.value:null,showPg,pgsF:()=>pgs,titleGo,installDrive,screwIn,driveClick,holeAt,SCR,RINGS,driveCage,DRIVE_MOUNT,driver,fixCam,pushCam,sideP,sideIn,cov1,cov3,PT,mounted,popOff,save,snap,finishTear,renderTray,setTear,cbox,tapeG,S,PILE,Z,IT,place,apply,act,power,zoom,render,pushF,popF,autoBuild,mono,cam,scene,scrPos,MTW,setTw,mOn,vgaOK,CAB,PB,plugIn,unplug,press,cardIds,NODES,heatReset,hang,setSpkVol,knob,resetView,curN,conn,setPcEnd,SO,camGoal};
+if(location.hash==='#dev')window.__t={NET,netDial,setMdm,NB,netLoad,netEnd,mdPow,mdLan,mdLine,mdLed,openT,fanG:()=>fan?[+fan.g.gain.value.toFixed(4),+fan.og.gain.value.toFixed(4),fan.base]:null,sfx,sfxStop,sfxRender,sfxRenderMix,SFXD,SX,SXK,dlgSfx,cam,tcam,camLook,canPlace,ideState,ledPC:()=>ledP.material.color.getHexString(),gv,mgG:()=>mg?mg.gain.value:null,showPg,pgsF:()=>pgs,titleGo,installDrive,screwIn,driveClick,holeAt,SCR,RINGS,driveCage,DRIVE_MOUNT,driver,fixCam,pushCam,sideP,sideIn,cov1,cov3,PT,mounted,popOff,save,snap,finishTear,renderTray,setTear,cbox,tapeG,S,PILE,Z,IT,place,apply,act,power,zoom,render,pushF,popF,autoBuild,mono,cam,scene,scrPos,MTW,setTw,mOn,vgaOK,CAB,PB,plugIn,unplug,press,cardIds,NODES,heatReset,hang,setSpkVol,knob,resetView,curN,conn,setPcEnd,SO,camGoal};
 // PLAY.exe 與牆上錦旗（play.js）使用的內部介面
 window.__G={ren,renB,sfx,sfxStop,playCrash,restartAfterPlayCrash,WI,R,ico,S,esc,tick,clack,tone,nz,viaSpk,calInfo,zoom,get tbo(){return tbo},tbu,clk,scrZ,$,T2,sm,prop,grp,BACKD,scene,cam,rc,setNdc,scrPos,V,PI,cv,CAL,MODALS,setM,curN};
 }
