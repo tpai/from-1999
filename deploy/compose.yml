@@ -1,0 +1,11 @@
+# From 1999 靜態檔：只綁本機 127.0.0.1:8790，由同一台主機上的 cloudflared 轉進來
+services:
+  web:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8790:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      # 掛整個資料夾（不掛單一檔案）：rsync 換檔後容器才看得到新設定
+      - ./conf.d:/etc/nginx/conf.d:ro
