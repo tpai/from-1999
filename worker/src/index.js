@@ -1,7 +1,13 @@
+import { pickName } from './names.js';
+
 const SESSION_COOKIE = 's1999';
 const STATE_COOKIE = 'o1999';
 const SESSION_DAYS = 90;
 const MAX_SAVE_BYTES = 256 * 1024;
+const PRESENCE_TTL = 150 * 1000;
+const PRESENCE_GRACE = 10 * 1000, PRESENCE_REFRESH = 30 * 1000;
+const PRESENCE_MAX = 500;
+const PRESENCE_SHOW = 60;
 const SAVE_KEYS = ['1999-save-v1', '1999-awards-v1', '1999-awards-v2'];
 
 export default {
@@ -25,6 +31,7 @@ async function route(req, env, url) {
   if (p === '/api/auth/logout' && m === 'POST') return sameOrigin(req, env) || logout(req, env);
   if (p === '/api/save' && m === 'GET') return getSave(req, env);
   if (p === '/api/save' && m === 'PUT') return sameOrigin(req, env) || putSave(req, env);
+  if (p === '/api/presence' && m === 'POST') return sameOrigin(req, env) || presence(req, env);
   return json({ error: 'not_found' }, 404);
 }
 
@@ -199,4 +206,37 @@ async function putSave(req, env) {
     'ON CONFLICT(user_id) DO UPDATE SET data = excluded.data, ts = excluded.ts, updated = excluded.updated'
   ).bind(u.id, JSON.stringify(data), ts, Date.now()).run();
   return json({ ok: true, ts });
+}
+
+async function presence(req, env) {
+  const body = await req.text();
+  if (body.length > 512) return json({ error: 'too_large' }, 413);
+  let b;
+  try { b = JSON.parse(body) } catch (_) { return json({ error: 'bad_json' }, 400) }
+  const valid = v => typeof v === 'string' && /^[0-9a-f-]{32,36}$/.test(v);
+  if (!b || !valid(b.id) || !valid(b.sid)) return json({ error: 'bad_request' }, 400);
+  const id = await sha256(b.id), now = Date.now();
+  if (b.leave) {
+    await env.DB.prepare('UPDATE presence SET seen = ? WHERE id = ? AND sid = ?').bind(now - PRESENCE_TTL + PRESENCE_GRACE, id, b.sid).run();
+    return json({ ok: true });
+  }
+  const { results } = await env.DB.prepare('SELECT id, sid, name, joined, seen FROM presence ORDER BY joined, id').all();
+  const live = results.filter(r => r.seen > now - PRESENCE_TTL);
+  if (live.length < results.length)
+    await env.DB.prepare('DELETE FROM presence WHERE seen <= ?').bind(now - PRESENCE_TTL).run();
+  let self = live.find(r => r.id === id);
+  if (self) {
+    if (self.sid !== b.sid || self.seen < now - PRESENCE_REFRESH)
+      await env.DB.prepare('UPDATE presence SET sid = ?, seen = ? WHERE id = ?').bind(b.sid, now, id).run();
+  } else {
+    if (live.length >= PRESENCE_MAX) return json({ error: 'full' }, 503);
+    self = { id, name: pickName(new Set(live.map(r => r.name))) };
+    await env.DB.prepare(
+      'INSERT INTO presence (id, sid, name, joined, seen) VALUES (?, ?, ?, ?, ?) ' +
+      'ON CONFLICT(id) DO UPDATE SET sid = excluded.sid, seen = excluded.seen'
+    ).bind(id, b.sid, self.name, now, now).run();
+    live.push(self);
+  }
+  const others = live.filter(r => r.id !== id).slice(0, PRESENCE_SHOW - 1);
+  return json({ count: live.length, self: self.name, others: others.map(r => r.name) });
 }
