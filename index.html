@@ -920,7 +920,7 @@ body.crtfull #bfull[aria-pressed="true"] {
 #scr .dwo.off label+label{color:#808080}
 #scr .dwk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:9px;border-top:1px solid #808080;box-shadow:inset 0 1px #fff}
 #scr .dwk .bv{min-width:0;padding-inline:2px;white-space:nowrap}
-#scr .df input::placeholder{color:#000;font-style:italic;opacity:1}
+#scr .df input[readonly]:not([type=checkbox]){background:#c0c0c0;pointer-events:none}
 #scr .wbs .wx[data-net]{font:700 12px/1 Tahoma,Arial,sans-serif;color:#000}
 #scr .df input:not([type=checkbox]){appearance:none;border:1px solid;border-color:#808080 #fff #fff #808080;border-radius:0;background:#fff;color:#000;box-shadow:inset 1px 1px #404040;padding:4px 5px;font:inherit;min-width:0;width:100%;box-sizing:border-box;user-select:text;-webkit-user-select:text}
 #scr .df input:focus{outline:1px dotted #000;outline-offset:-3px}
@@ -1977,10 +1977,10 @@ const SFXD={
 const NB={};let nbP=null;
 function netLoad(){if(!ac||!window.NETSFX)return Promise.resolve();return nbP||(nbP=Promise.all(Object.entries(NETSFX).map(([k,b])=>ac.decodeAudioData(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer).then(x=>{NB[k]=x}).catch(()=>{}))))}
 function sxBuf(ev,k){const b=NB[k];if(!b)return;const s=ev.c.createBufferSource();s.buffer=b;s.connect(ev.in);s.start(ev.T);ev.src.push(s);ev.end=ev.T+b.duration}
-const NETT=['offhook','dtmf','ringback','handshake','busy'];NETT.forEach(k=>SFXD[k]={f:(n,a,ev)=>sxBuf(ev,k)});
+const NETT=['dialup'];NETT.forEach(k=>SFXD[k]={f:(n,a,ev)=>sxBuf(ev,k)});
 SFXD.bsodFull={f:(n,a,ev)=>{SFXD.bsod.f(n,a,ev);ev.bus=null;SFXD.bsodr.f((t,ty,f,d,v,...r)=>n(t+600,ty,f,d,v*(SXK.bsodr||1)/(SXK.bsod||1),...r))}};
 // 事件總增益（依離線渲染響度校準）
-const SXK={startup:1.13,win:1.35,error:1.115,stop:.906,question:1.32,shutdown:.89,count:1.5,go:1.12,last:2.24,pop:1.97,hit:1.03,clear:1.55,dash:1.12,dashEnd:1.66,bsod:.683,bsodFull:.683,bsodr:1.645,offhook:.06,dtmf:.065,ringback:.055,handshake:.09,busy:.06};
+const SXK={startup:1.13,win:1.35,error:1.115,stop:.906,question:1.32,shutdown:.89,count:1.5,go:1.12,last:2.24,pop:1.97,hit:1.03,clear:1.55,dash:1.12,dashEnd:1.66,bsod:.683,bsodFull:.683,bsodr:1.645,dialup:.115};
 const PLAYT=['pintro','count','go','last','pop','hit','clear','dash','dashEnd'];
 function sxBuild(c,dest,id,a){const D=SFXD[id],ev=sxEv(c,dest,id,D.sp,SXK[id]||1);D.f((t,ty,f,d,v,ad,o)=>sxV(ev,ty,f,t,d,v,ad,o),a||{},ev);sxFin(ev);return ev}
 function sfx(id,a){if(!ac||SX.quiet||!SFXD[id]||!SO()||gv()<=0||S.spkVol<=0)return null;
@@ -3452,14 +3452,13 @@ let monoT=0;function mono(t,ms=6000){const m=$('#mono');if(!m||!t)return;m.class
 
 function xOpenA(){if(!fsOK('A:'))return msg('A:\\','裝置未就緒。請放入磁碟片。',false,'error');return openDir('A:')}
 
-const NET={st:'idle',t0:0,run:0,num:'',busy:false,tm:[],up:0,tx:0,rx:0,rxT:0};
-const NNUM='555-1999',NBUSY='555-0000',is56=()=>S.mdm==='56k',ISP=()=>'HiiNet',NUSER=()=>is56()?'guest99@ms1.hiinet.99':'guest99@hiinet.99';
+const NET={st:'idle',t0:0,run:0,tm:[],up:0,tx:0,rx:0,rxT:0};
+const NNUM='20806449',D56={dial:1050,wait:2650,talk:5150,login:22600,up:25400},is56=()=>S.mdm==='56k',ISP=()=>'HiiNet',NUSER=()=>is56()?'guest99@ms1.hiinet.99':'guest99@hiinet.99';
 const mdPow=()=>!!S.has.modem&&hot(conn('mdp')),mdLan=()=>!!S.has.nic&&conn('lan')==='p-nic-rj45',mdCom=()=>/^p-com[12]$/.test(conn('mds')||''),mdLine=()=>twConn(CAB.find(c=>c.id==='phone')),netLink=()=>mdPow()&&(is56()?mdCom():mdLan())&&mdLine();
-const netDig=n=>n.replace(/\D/g,'');
 function netTray(){const b=$('#ntr');if(!b)return;b.hidden=NET.st!=='on';const t=LZ('已連線到 ','Connected to ')+ISP();b.title=t;b.setAttribute('aria-label',t)}
-function led56(now,p){const t=now-NET.t0,b=NET.busy&&t>=2200,L=[p,p&&S.on&&mdCom(),false,false,false];
+function led56(now,p){const t=now-NET.t0,{dial,wait,talk,login}=D56,L=[p,p&&S.on&&mdCom(),false,false,false];
  if(p&&NET.st==='on'){L[2]=L[3]=true;L[4]=now<NET.rxT}
- else if(p&&NET.st==='dial'){L[2]=t<600?t%600<300:t<2200||b?false:t<3500?t%600<300:t<6200?t%160<80:true;L[3]=!b&&t>=6200;L[4]=t<600||b?false:t<2200?(t-600)%228<120:t<3500?false:t<6200?t%210<90:(t-6200)%650<160}
+ else if(p&&NET.st==='dial'){L[2]=t<dial?t%600<300:t<wait?false:t<talk?t%600<300:t<login?t%160<80:true;L[3]=t>=login;L[4]=t<dial?false:t<wait?(t-dial)%200<110:t<talk?false:t<login?t%210<90:(t-login)%650<160}
  return L}
 function netLeds(){const now=performance.now(),p=mdPow(),on=p&&NET.st==='on',try1=p&&NET.st==='dial'&&netLink(),L=is56()?led56(now,p):[p,p&&(mdLine()||now%1000<500),p&&S.on&&mdLan(),on&&now<NET.rxT||try1&&now%400<120,on&&now<NET.rxT+120||try1&&(now+200)%400<120];
  mdLed.forEach((m,i)=>m.material.color.set(MLED[i][L[i]?0:1]))}
@@ -3468,32 +3467,25 @@ function netEnd(){netClear();NET.st='idle';netTray();document.getElementById('w-
 const netAt=(ms,f)=>NET.tm.push(setTimeout(()=>{if(NET.st==='dial'&&NET.run===S.run&&S.mode==='desk')f()},ms));
 function netErr(x){netEnd();return msg(LZ('連線到 ','Connect To ')+ISP(),x,false,'error')}
 const netTx=t=>{const e=document.getElementById('dl-t');if(e)e.textContent=t};
-function netDial(u,pw,num=''){if(NET.st!=='idle')return;num=num.trim();
- if(is56()&&!netDig(num))return netErr(LZ('請輸入電話號碼。','Please enter a phone number.'));
- document.getElementById('w-dial')?.remove();NET.st='dial';NET.run=S.run;NET.t0=performance.now();NET.busy=false;
+function netDial(){if(NET.st!=='idle')return;
+ document.getElementById('w-dial')?.remove();NET.st='dial';NET.run=S.run;NET.t0=performance.now();
  win('dialing',LZ(`正在連線到 ${ISP()}...`,`Connecting to ${ISP()}...`),`<div class="mg nd">${ico('hii')}<p id="dl-t" role="status">${is56()?LZ('正在開啟連接埠...','Opening port...'):LZ('正在連線到寬頻伺服器...','Contacting the broadband server...')}</p></div><div class="ok"><button class="bv" data-net="cancel">${LZ('取消','Cancel')}</button></div>`,'dlg');
- return is56()?dial56(u,pw,num):dialAdsl(u,pw)}
-const BADPW=()=>LZ('使用者名稱或密碼不正確（錯誤 691）。','The user name or password is incorrect (Error 691).');
-function dialAdsl(u,pw){
+ return is56()?dial56():dialAdsl()}
+function dialAdsl(){
  if(!S.has.nic)return netAt(800,()=>netErr(LZ('找不到網路卡（錯誤 769）。請確認網路卡已經裝好。','No network card was found (Error 769). Make sure the card is installed.')));
  if(!netLink())return netAt(3000,()=>netErr(LZ('遠端電腦沒有回應（錯誤 678）。請檢查數據機的燈號：PWR、DSL、LAN 都要亮著。','The remote computer did not respond (Error 678). Check the modem lights: PWR, DSL and LAN should all be on.')));
  netAt(1200,()=>netTx(LZ('正在驗證使用者名稱及密碼...','Verifying user name and password...')));
- if(!u.trim()||!pw)return netAt(2400,()=>netErr(BADPW()));
  netAt(2400,()=>netTx(LZ('正在登入網路...','Logging on to network...')));
  netAt(3400,()=>{netUp();save()})}
-async function dial56(u,pw,num){NET.num=num;const d=netDig(num),busy=d===netDig(NBUSY);
+async function dial56(){
  if(!mdPow())return netAt(2000,()=>netErr(LZ('無法開啟連接埠（錯誤 630）：數據機沒有回應。請檢查數據機電源與連接線。','Cannot open the port (Error 630): the modem is not responding. Check the modem power and cables.')));
  if(!mdCom())return netAt(1200,()=>netErr(LZ('找不到數據機（錯誤 633）：請確認 RS-232 序列線已接至 COM1。','Modem not found (Error 633): make sure the RS-232 serial cable is connected to COM1.')));
  if(!mdLine())return netAt(2000,()=>netErr(LZ('沒有撥號音（錯誤 680）：請檢查電話線是否已連接牆上電話孔與數據機 LINE 孔。','No dial tone (Error 680): make sure the phone cord connects the wall jack to the LINE jack on the modem.')));
- const me=NET.t0;await netLoad();if(NET.st!=='dial'||NET.t0!==me)return;NET.t0=performance.now();NET.busy=busy;
- sfx('offhook');netAt(600,()=>{netTx(LZ(`正在撥號 ${num}...`,`Dialing ${num}...`));sfx('dtmf')});
- if(busy){netAt(2200,()=>sfx('busy'));netAt(5200,()=>netErr(LZ('對方電話忙線中（錯誤 676），請稍後再試。','The line is busy (Error 676). Please try again later.')));return}
- netAt(2200,()=>sfx('ringback'));
- if(d!==netDig(NNUM)){netAt(3700,()=>sfx('ringback'));netAt(5400,()=>netErr(LZ(`對方沒有回應（錯誤 678）。請確認電話號碼是 ${NNUM}。`,`There was no answer (Error 678). Check that the phone number is ${NNUM}.`)));return}
- netAt(3500,()=>{netTx(LZ('正在驗證使用者名稱及密碼...','Verifying user name and password...'));sfx('handshake')});
- if(!u.trim()||!pw)return netAt(6200,()=>netErr(BADPW()));
- netAt(6200,()=>netTx(LZ('正在登入網路...','Logging on to network...')));
- netAt(7500,()=>{netUp();save()})}
+ const me=NET.t0;await netLoad();if(NET.st!=='dial'||NET.t0!==me)return;NET.t0=performance.now();
+ sfx('dialup');netAt(D56.dial,()=>netTx(LZ(`正在撥號 ${NNUM}...`,`Dialing ${NNUM}...`)));
+ netAt(D56.talk,()=>netTx(LZ('正在驗證使用者名稱及密碼...','Verifying user name and password...')));
+ netAt(D56.login,()=>netTx(LZ('正在登入網路...','Logging on to network...')));
+ netAt(D56.up,()=>{netUp();save()})}
 function netUp(){netClear();document.getElementById('w-dialing')?.remove();NET.st='on';NET.run=S.run;NET.up=performance.now();NET.tx=1240;NET.rx=is56()?4820:48200;netTray();if(document.querySelector('#w-ie .ieo'))ieLoad()}
 function netStat(){const e=document.getElementById('ns-t');if(!e)return;const s=Math.floor((performance.now()-NET.up)/1000),z=n=>String(n).padStart(2,'0');e.textContent=`${z(Math.floor(s/3600))}:${z(Math.floor(s/60)%60)}:${z(s%60)}`;
  document.getElementById('ns-x').textContent=NET.tx.toLocaleString('en-US');document.getElementById('ns-r').textContent=NET.rx.toLocaleString('en-US')}
@@ -3515,12 +3507,12 @@ function netOpen(o){
  if(o==='hood'){const had=!!document.getElementById('w-hood'),w=win('hood','網路上的芳鄰','<div class="fg nhg" id="nh-g" data-noi18n></div><div class="nhs" data-noi18n><span id="nh-c"></span><span id="nh-m"></span></div>');peerDraw();if(!had&&performance.now()-PEER.t>2000)peerBeat();return w}
  if(o==='netst'||NET.st==='on'){if(NET.st!=='on')return;const w=win('netst',LZ('已連線到 ','Connected to ')+ISP(),`<div class="nh">${ico('hii')}<table class="nt"><tr><th>${LZ('狀態','Status')}</th><td>${LZ('已連線','Connected')}</td></tr><tr><th>${LZ('連線速度','Speed')}</th><td>${is56()?'52,000 bps':'512 Kbps / 64 Kbps'}</td></tr><tr><th>${LZ('連線時間','Duration')}</th><td id="ns-t"></td></tr><tr><th>${LZ('已傳送','Sent')}</th><td><span id="ns-x"></span> ${LZ('位元組','bytes')}</td></tr><tr><th>${LZ('已接收','Received')}</th><td><span id="ns-r"></span> ${LZ('位元組','bytes')}</td></tr></table></div><div class="ok"><button class="bv" data-x>${LZ('確定','OK')}</button><button class="bv" data-net="hang">${LZ('中斷連線(D)','Disconnect')}</button></div>`);netStat();return w}
  if(NET.st==='dial')return win('dialing');
- const had=document.getElementById('w-dial'),w=win('dial',LZ('連線到 ','Connect To ')+ISP(),`<img class="dwb" src="${(window.NIGHT||{}).dialup||''}" alt=""><form class="df" id="df"><label for="df-u">${LZ('使用者名稱(U):','User name:')}</label><input id="df-u" value="${NUSER()}" autocomplete="off" spellcheck="false"><label for="df-p">${LZ('密碼(P):','Password:')}</label><input id="df-p" type="password" placeholder="${LZ('[請按這裡來變更已儲存的密碼]','[To change the saved password, click here]')}" autocomplete="off">${is56()?`<label for="df-n">${LZ('撥號(D):','Dial:')}</label><input id="df-n" value="${NET.num||NNUM}" inputmode="tel" autocomplete="off" maxlength="24">`:''}</form><div class="dwo"><label><input type="checkbox" id="df-s" checked>${LZ('儲存這個使用者名稱及密碼供下列使用者使用(S):','Save this user name and password for the following users:')}</label><label><input type="radio" name="df-w">${LZ('只有我自己(N)','Me only')}</label><label><input type="radio" name="df-w" checked>${LZ('所有使用這台電腦的使用者(A)','Anyone who uses this computer')}</label></div><div class="dwk"><button class="bv" data-net="dial">${LZ('連線(C)','Connect')}</button><button class="bv" data-x>${LZ('取消','Cancel')}</button><button class="bv" data-net="prop">${LZ('內容(O)','Properties')}</button><button class="bv" data-net="help">${LZ('說明(H)','Help')}</button></div>`,'dlg dialw');
+ const had=document.getElementById('w-dial'),w=win('dial',LZ('連線到 ','Connect To ')+ISP(),`<img class="dwb" src="${(window.NIGHT||{}).dialup||''}" alt=""><form class="df" id="df"><label for="df-u">${LZ('使用者名稱(U):','User name:')}</label><input id="df-u" value="${NUSER()}" readonly tabindex="-1"><label for="df-p">${LZ('密碼(P):','Password:')}</label><input id="df-p" type="password" value="********" readonly tabindex="-1" autocomplete="off">${is56()?`<label for="df-n">${LZ('電話號碼:','Phone number:')}</label><input id="df-n" value="${NNUM}" readonly tabindex="-1">`:''}</form><div class="dwo"><label><input type="checkbox" id="df-s" checked>${LZ('儲存這個使用者名稱及密碼供下列使用者使用(S):','Save this user name and password for the following users:')}</label><label><input type="radio" name="df-w">${LZ('只有我自己(N)','Me only')}</label><label><input type="radio" name="df-w" checked>${LZ('所有使用這台電腦的使用者(A)','Anyone who uses this computer')}</label></div><div class="dwk"><button class="bv" data-net="dial">${LZ('連線(C)','Connect')}</button><button class="bv" data-x>${LZ('取消','Cancel')}</button><button class="bv" data-net="prop">${LZ('內容(O)','Properties')}</button><button class="bv" data-net="help">${LZ('說明(H)','Help')}</button></div>`,'dlg dialw');
  if(had)return w;
  w.querySelector('.wbs').insertAdjacentHTML('afterbegin',`<button class="bv wx" data-net="help" aria-label="${LZ('說明','Help')}">?</button>`);
  w.querySelector('#df-s').onchange=e=>{const o=w.querySelector('.dwo');o.classList.toggle('off',!e.target.checked);o.querySelectorAll('[type=radio]').forEach(q=>q.disabled=!e.target.checked)};
- if(matchMedia('(pointer:fine)').matches)w.querySelector('#df-u').select();
- const f=w.querySelector('form');if(!f.onsubmit){f.onsubmit=e=>{e.preventDefault();netBtn('dial')};f.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();netBtn('dial')}if(e.key!=='Escape')e.stopPropagation()}}return w}
+ if(matchMedia('(pointer:fine)').matches)w.querySelector('.dwk [data-net=dial]').focus({preventScroll:true});
+ return w}
 const IEU='http://www.kimoji.com.99/index.shtml';let ieN=0;
 function ieOpen(){const had=document.getElementById('w-ie'),w=win('ie','Internet Exploder',`<div class="iet"><button class="bv" disabled>${LZ('上一頁','Back')}</button><button class="bv" disabled>${LZ('下一頁','Forward')}</button><button class="bv" data-net="ie">${LZ('重新整理','Refresh')}</button><button class="bv" data-net="ie">${LZ('首頁','Home')}</button></div><div class="iea">${LZ('網址','Address')}<span data-noi18n>${IEU}</span></div><div class="iep" data-noi18n tabindex="0"></div><div class="ies" role="status"></div>`,'big iew');if(!had)setTimeout(ieLoad);return w}
 function ieLoad(){const w=document.getElementById('w-ie');if(!w)return;const P=w.querySelector('.iep'),s=w.querySelector('.ies'),t=w.querySelector('.wt b'),n=++ieN;P.innerHTML='';P.scrollTop=0;t.textContent='Internet Exploder';
@@ -3541,7 +3533,7 @@ function kimoji(){const A=window.NIGHT||{},D=new Date(),u=(t,c='')=>`<u${c?` cla
 <div class="kmv"><i>名人談網</i>${face()}<div><b>${u('「藍白畫面」靈感來自於當機')}</b><p>端子電腦股份有限公司 總經理　阿端</p><p>唯有充分結合對排線的了解，對跳線帽的認知，與對冒煙時機的預視，才會組出真正開得了機的電腦，這樣才有可能支撐起整間網咖的運作...</p></div></div></div>
 <div class="kmr"><div class="kmp"><span>你的電腦<br>一開就當?</span><img src="${A.k_cup}" alt=""></div>${box('午時奇檬報',[`民國88年${D.getMonth()+1}月${D.getDate()}日`,u('滑鼠指標期貨早盤開高走低')+'(09:05)',u('媽媽要講電話 撥接族各說各話')+'(08:00)'])}${more}${box('今日奇檬',[u('LOSTMOUSE','v'),u('週休2日何處灌'),u('吃泡麵，鍵盤油噹噹'),u('網路穩定者勿進!')])}${more}${box('活動特區',[u('什麼時候要關機啊?'),u('多喝水不能治當機'),u('誰是妳的連線密友'),u('讓主機發光改裝活動')])}${more}${box('網路好康',[u('懸賞十萬找滑鼠球!!'),u('縮尺主機殼模型'),u('收藏神鬼磁片'),u('北高客運$199')])}</div></div>
 <div class="kmf">${['服務總覽','登錄網站','會員註冊','不負責規範','隱私權保護','徵人啟事','關於奇檬站','廣告刊登'].map(t=>u(t)).join(' | ')}<br><span class="kmy">YAHOOOO!</span> ${u('呀呼台灣/奇檬站合併說')}<br>版權所有台灣奇檬站無限公司<br>本網頁各鍊結標題及鍊結內容純屬虛構<br><div class="kmx"><span>本站代管於</span><em>HiiNet</em></div></div></div>`}
-function netBtn(a){tick();if(a==='prop')return netProp();if(a==='ie')return ieLoad();if(a==='help'){$('#bman').click();return showPg(5)}if(a==='dial')return netDial(document.getElementById('df-u')?.value||'',document.getElementById('df-p')?.value||(document.getElementById('df-s')?.checked?'*':''),document.getElementById('df-n')?.value||'');netEnd();save()}
+function netBtn(a){tick();if(a==='prop')return netProp();if(a==='ie')return ieLoad();if(a==='help'){$('#bman').click();return showPg(5)}if(a==='dial')return netDial();netEnd();save()}
 setInterval(()=>{if(NET.st==='idle')return;if(!S.on||NET.run!==S.run||!['desk','dos'].includes(S.mode)){netClear();NET.st='idle';return}
  if(NET.st==='dial')return;
  if(!netLink()){netEnd();save();return}

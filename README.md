@@ -12,7 +12,7 @@
 - `server.py`：本機開發用的靜態檔案伺服器。
 - `play.js`：PLAY.exe 與牆上錦旗；`pen-glyphs.js`：錦旗書法字形。
 - `night-assets.js`：材質貼圖（塑膠、金屬、紙箱、環境反射）與「連線到 HiiNet」、瀏覽器首頁的圖片。
-- `net-sfx.js`：56K 撥接音效（ElevenLabs 生成後剪接，5 個 mp3 以 base64 內嵌）。在 index.html 搜尋 `NET=`。
+- `net-sfx.js`：56K 撥接音效（ElevenLabs 生成後剪接成一段 mp3，以 base64 內嵌，按鍵音為 20806449）。在 index.html 搜尋 `NET=`、`D56=`。
 - `worker/`：API（Workers ＋ D1）。網路上的芳鄰的在線名單使用中；Google 登入與雲端存檔**暫停中**，遊戲端已移除。
 - 部署到 https://from-1999.tonypa.in：`deploy/deploy.sh`，說明見 `deploy/README.md`。
 - 效能：主迴圈與 PLAY.exe 上限 60fps；畫面靜止時降到 15fps 只做變化偵測，有輸入立刻回到 60fps；風扇轉動只以 30fps 觸發重畫。在 index.html 搜尋 `FC=`。
