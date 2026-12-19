@@ -1,0 +1,5 @@
+.env
+.dev.vars
+server.log
+worker/.wrangler/
+worker/wrangler.toml
