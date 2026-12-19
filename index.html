@@ -1116,7 +1116,25 @@ body.crtfull #bfull[aria-pressed="true"] {
   max-height:calc(100dvh - var(--setm-top,60px) - max(8px,env(safe-area-inset-bottom)));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
   padding:6px;gap:4px;background:var(--ui-shell);border:1px solid var(--ui-edge);border-radius:0;box-shadow:inset 1px 1px var(--ui-light),inset -1px -1px var(--ui-shade),3px 3px 0 #201C18CC;animation:ui90In .08s linear}
 @keyframes ui90In{from{opacity:0}to{opacity:1}}
-#setm a.srow{text-decoration:none;color:inherit;box-sizing:border-box}
+#setm .sgrp{display:flex;flex-direction:column;gap:2px;flex:none;min-inline-size:0}
+#setm .smhead{margin:0;padding:4px 12px;background:var(--ui-sign);color:var(--ui-light);font-family:var(--ui-title);font-size:max(14px,calc(14px*var(--fs,1)));line-height:1.4}
+#sg-etc{border-top:1px solid var(--ui-shade);box-shadow:inset 0 1px var(--ui-light);padding-top:5px}
+@media (orientation:landscape) and (max-height:480px){
+  #setm:not(#_):not([hidden]){display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:4px 8px;inline-size:min(calc(480px*var(--fs,1)),calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)))}
+  #sg-set{grid-column:2;grid-row:1/3}#sg-asm,#sg-etc{grid-column:1}#sg-etc{align-self:start}
+}
+#about{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;background:rgb(22 20 17 / .73);padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#about.open{display:flex}
+#about .abw{display:flex;flex-direction:column;box-sizing:border-box;inline-size:min(calc(400px*var(--fs,1)),100%);max-block-size:100%;padding:3px;background:var(--ui-shell);color:var(--ui-ink);border:1px solid var(--ui-edge);box-shadow:inset 1px 1px var(--ui-light),inset -1px -1px var(--ui-shade),3px 3px 0 #201C18CC;font-family:var(--ui-font)}
+#about .abh{flex:none;padding:8px 12px;background:var(--ui-sign)}
+#about h2{margin:0;color:var(--ui-light);font:normal max(16px,calc(17px*var(--fs,1)))/1.4 var(--ui-title)}
+#about .abb{flex:1 1 auto;min-block-size:0;overflow-y:auto;overscroll-behavior:contain;padding:12px}
+#about h3{margin:0 0 6px;color:var(--ui-muted);font:600 max(14px,calc(14px*var(--fs,1)))/1.4 var(--ui-font)}
+#about a.game-button:not(#_):not(#__){display:flex;box-sizing:border-box;text-decoration:none;overflow-wrap:anywhere}
+#about a.abrepo.game-button:not(#_):not(#__){--face:var(--ui-paper);--face-hover:var(--ui-light);margin-block-end:16px;color:var(--ui-teal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#ab-authors{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0;padding:0;list-style:none}
+#ab-authors .empty{box-sizing:border-box;min-block-size:44px;border:1px dashed var(--ui-shade)}
+#about .abf{flex:none;display:flex;justify-content:flex-end;padding:0 12px 12px}
 #setm .srow.game-button:not(#_):not(#__){--bevel:none;justify-content:flex-start;inline-size:100%;flex-wrap:wrap;text-align:left;background:transparent;border-color:transparent;white-space:normal}
 @media (hover:hover) and (pointer:fine){#setm .srow.game-button:not(#_):not(#__):not(:disabled):hover{--bevel:inset 1px 1px var(--ui-light),inset -1px -1px var(--ui-shade);background:var(--ui-hover);border-color:var(--ui-edge)}}
 #setm .srow.game-button:not(#_):not(#__):not(:disabled):active{--bevel:inset 1px 1px var(--ui-shade),inset -1px -1px var(--ui-light);background:var(--ui-down);border-color:var(--ui-edge)}
@@ -1125,8 +1143,8 @@ body.crtfull #bfull[aria-pressed="true"] {
 #setm #brst.arm.game-button:not(#_):not(#__){--bevel:inset 1px 1px #8E4B40,inset -1px -1px #4A1C17;background:var(--ui-danger-face);color:var(--ui-light);border-color:var(--ui-edge)}
 @media (hover:hover) and (pointer:fine){#setm #brst.arm.game-button:not(#_):not(#__):hover{background:#7C3B31}}
 #setm #brst.arm.game-button:not(#_):not(#__):active{background:#59251F}
-#setm .val{margin-inline-start:auto;min-inline-size:3em;padding:2px 8px;background:var(--ui-paper);border:1px solid var(--ui-edge);box-shadow:inset 1px 1px var(--ui-shade);text-align:center}
-#setm #bcab .val{min-inline-size:0;padding:0;background:none;border:0;box-shadow:none}
+#setm .srow>.val{margin-inline-start:auto;min-inline-size:3em;padding:2px 8px;background:var(--ui-paper);border:1px solid var(--ui-edge);box-shadow:inset 1px 1px var(--ui-shade);text-align:center}
+#setm #bcab>.val{min-inline-size:0;padding:0;background:none;border:0;box-shadow:none}
 #setm .chk{flex:none;inline-size:16px;block-size:16px;box-sizing:border-box;background:var(--ui-paper);border:1px solid var(--ui-edge);box-shadow:inset 1px 1px var(--ui-shade);position:relative}
 #bcab[aria-pressed="true"] .chk::after{content:'';position:absolute;left:4px;top:0;inline-size:4px;block-size:9px;border:solid var(--ui-teal);border-width:0 2px 2px 0;transform:rotate(45deg)}
 #setm .snote{margin:0;padding:0 12px 4px;color:var(--ui-muted);font-size:max(14px,calc(14px*var(--fs,1)));line-height:1.4}
@@ -1469,13 +1487,11 @@ body.titling .hscr,body.intro:not(.dealing) .hscr{visibility:hidden}
 #pen-tip.on{opacity:1}
 #pen-tip b{font-weight:700;color:#604014}
 @media (prefers-reduced-motion:reduce){#pen-tip{transition-duration:.08s}}
-/* ---- 組裝手冊提示 ---- */
-#bman.hint-active:not(#_):not(#__),#bman-crt.hint-active:not(#_):not(#__){--face:#E6BB63;--face-hover:#F1CF85;--face-down:#CDA052}
-#bman.hint-active::after,#bman-crt.hint-active::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;box-sizing:border-box;background:#FFF3D4;border:1px solid #605746;pointer-events:none}
-#bman.hint-anim,#bman-crt.hint-anim{animation:hintBtn 2.4s ease-in-out 3}
-#bman.hint-anim:hover,#bman.hint-anim:active,#bman-crt.hint-anim:hover,#bman-crt.hint-anim:active{animation-play-state:paused;background:var(--face-hover)!important}
-#bman.hint-anim:active,#bman-crt.hint-anim:active{background:var(--face-down)!important}
-body.zoomed #bman{visibility:hidden}
+#bset.hint-active:not(#_):not(#__),#setm #bman.hint-active.srow:not(#_):not(#__),#bman-crt.hint-active:not(#_):not(#__){background:var(--face);--face:#E6BB63;--face-hover:#F1CF85;--face-down:#CDA052}
+#bset.hint-active::after,#bman.hint-active::after,#bman-crt.hint-active::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;box-sizing:border-box;background:#FFF3D4;border:1px solid #605746;pointer-events:none}
+#bset.hint-anim,#bman.hint-anim,#bman-crt.hint-anim{animation:hintBtn 2.4s ease-in-out 3}
+#bset.hint-anim:hover,#bset.hint-anim:active,#bman.hint-anim:hover,#bman.hint-anim:active,#bman-crt.hint-anim:hover,#bman-crt.hint-anim:active{animation-play-state:paused;background:var(--face-hover)!important}
+#bset.hint-anim:active,#bman.hint-anim:active,#bman-crt.hint-anim:active{background:var(--face-down)!important}
 @keyframes hintBtn{0%,100%{background:#E6BB63}50%{background:#F1CF85}}
 #bman-crt[hidden]{display:none!important}
 #man [data-hint].hint-target{display:block;background:#F8E5A0;box-shadow:inset 4px 0 #A16A20;padding:6px 8px 6px 12px;color:#251F19}
@@ -1489,7 +1505,7 @@ body.zoomed #bman{visibility:hidden}
 #man .hx b{display:block;color:#60512E;font-size:max(14px,calc(14px*var(--fs,1)))}
 #man .hint-target.hint-anim,#man tr.hint-target.hint-anim>td{animation:hintMark 1.8s ease-in-out 2}
 @keyframes hintMark{0%,100%{background:#F8E5A0}50%{background:#FFF0B8}}
-@media (prefers-reduced-motion:reduce){#bman.hint-anim,#bman-crt.hint-anim,#man .hint-target.hint-anim,#man tr.hint-target.hint-anim>td{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#bset.hint-anim,#bman.hint-anim,#bman-crt.hint-anim,#man .hint-target.hint-anim,#man tr.hint-target.hint-anim>td{animation:none!important}}
 /* ---- 日曆專注模式 ---- */
 #cal-ui{position:fixed;inset:0;z-index:58;opacity:0;transition:opacity .1s linear;touch-action:none;-webkit-user-select:none;user-select:none}
 #cal-ui.on{opacity:1;transition:opacity .15s linear}
@@ -1525,14 +1541,40 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{tran
     <canvas id="cv" aria-label="書桌上的舊電腦（3D）"></canvas>
     <div id="hand" role="group" aria-label="手牌"></div><button class="game-button hscr" id="hl" type="button" hidden><i aria-hidden="true"></i></button><button class="game-button hscr" id="hr" type="button" hidden><i aria-hidden="true"></i></button><div id="dhint" aria-hidden="true"></div>
     <div id="bar"><div id="crumb"></div><button class="b game-button" id="bz0" type="button">重設視角</button>
-      <button class="b game-button" id="bman" type="button">組裝手冊</button>
-      <div id="setw"><button class="b game-button" id="bset" type="button" aria-expanded="false" aria-controls="setm"><span>設定</span><i class="tri" aria-hidden="true"></i></button>
-        <div id="setm" hidden><button class="b game-button srow" id="brst" type="button" data-noi18n>把電腦拆了重裝</button><div class="vol"><label for="vol">音量</label><input type="range" id="vol" min="0" max="100" step="1"><output id="volv" for="vol" data-noi18n>0%</output></div><button class="b game-button srow" id="bcab" type="button" aria-pressed="true"><i class="chk" aria-hidden="true"></i><span>顯示線材</span><span class="val" data-noi18n></span></button><button class="b game-button srow" id="bfz" type="button"><span>字體大小</span><span class="val" data-noi18n></span></button><button class="b game-button srow" id="bfs" type="button">全螢幕</button><p id="bfsn" class="snote" role="status" hidden></p><button class="b game-button srow" id="blang" type="button" data-noi18n></button><a class="b game-button srow" id="bdev" href="https://github.com/tpai" target="_blank" rel="noopener noreferrer">聯絡開發者</a><button class="b game-button srow" id="bdbg" type="button" aria-pressed="false">除錯模式：OFF</button><button class="b game-button srow dbgb" id="bskip" type="button" hidden>自動組裝 PC</button><button class="b game-button srow red" id="bclr" type="button">清除存檔</button></div></div>
+      <div id="setw"><button class="b game-button" id="bset" type="button" aria-expanded="false" aria-controls="setm"><span>選單</span><i class="tri" aria-hidden="true"></i></button>
+        <div id="setm" hidden>
+          <div class="sgrp" id="sg-asm" role="group" aria-labelledby="sh-asm"><p class="smhead" id="sh-asm">組裝</p>
+            <button class="b game-button srow" id="bman" type="button">組裝手冊</button>
+            <button class="b game-button srow" id="bcab" type="button" aria-pressed="true"><span>顯示線材</span><span class="val" data-noi18n></span><i class="chk" aria-hidden="true"></i></button>
+            <button class="b game-button srow" id="brst" type="button" data-noi18n>重裝電腦</button>
+          </div>
+          <div class="sgrp" id="sg-set" role="group" aria-labelledby="sh-set"><p class="smhead" id="sh-set">設定</p>
+            <div class="vol"><label for="vol">音量</label><input type="range" id="vol" min="0" max="100" step="1"><output id="volv" for="vol" data-noi18n>0%</output></div>
+            <button class="b game-button srow" id="bfz" type="button"><span>字體大小</span><span class="val" data-noi18n></span></button>
+            <button class="b game-button srow" id="bfs" type="button">全螢幕</button><p id="bfsn" class="snote" role="status" hidden></p>
+            <button class="b game-button srow" id="blang" type="button" data-noi18n></button>
+          </div>
+          <div class="sgrp" id="sg-etc">
+            <button class="b game-button srow" id="babout" type="button" aria-haspopup="dialog">有關本作</button>
+            <button class="b game-button srow" id="bdbg" type="button" aria-pressed="false">除錯模式：OFF</button><button class="b game-button srow dbgb" id="bskip" type="button" hidden>自動組裝 PC</button><button class="b game-button srow red" id="bclr" type="button">清除存檔</button>
+          </div>
+        </div></div>
     </div>
     <div id="crt"><div id="crtctl"><button class="k game-button" id="bfull" type="button" aria-pressed="false">滿版</button><button class="k game-button" id="bcx" type="button">返回</button></div><div id="bez"><div id="scr"></div></div><div id="crtbar"><span id="kk"><button class="k" data-key="F1">F1</button> <button class="k" data-key="Enter">Enter</button> <button class="k" data-key="Del">Del</button> <button class="k" data-key="F10">F10</button></span></div></div>
   </main>
 </div>
 <div id="ghost"></div><canvas id="fx"></canvas>
+
+<div id="about" role="dialog" aria-modal="true" aria-labelledby="ab-t"><div class="abw">
+  <div class="abh"><h2 id="ab-t">有關本作</h2></div>
+  <div class="abb">
+    <h3>原始碼</h3>
+    <a class="game-button abrepo" id="ab-repo" href="https://github.com/tpai/from-1999" target="_blank" rel="noopener noreferrer" data-noi18n>tpai/from-1999</a>
+    <h3>作者群</h3>
+    <ul id="ab-authors" data-noi18n></ul>
+  </div>
+  <div class="abf"><button class="game-button" id="ab-x" type="button">關閉</button></div>
+</div></div>
 
 <div id="man" role="dialog" aria-modal="true" aria-label="電腦組裝手冊"><div class="book"><div class="leaves" id="leaves"><div id="edge"></div>
   <section class="pg on cover" aria-label="電腦組裝 DIY 完全手冊"></section>
@@ -1653,7 +1695,7 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{tran
 const LANG=(()=>{try{const v=localStorage.getItem('1999-lang');if(v)return v}catch(_){}return 'zh'})();
 const LZ=(z,e)=>LANG==='en'?e:z;let DBG=false;
 const EN={
-'顯示線材':'Show Cables','日曆':'Calendar','查看日曆':'View calendar','重設視角':'Reset View','組裝手冊':'Manual','音量':'Volume','全螢幕':'Full Screen','離開全螢幕':'Exit Full Screen','清除存檔':'Clear Save','聯絡開發者':'Contact Developer','字體大小':'Font Size',
+'顯示線材':'Show Cables','日曆':'Calendar','查看日曆':'View calendar','重設視角':'Reset View','組裝手冊':'Manual','音量':'Volume','全螢幕':'Full Screen','離開全螢幕':'Exit Full Screen','清除存檔':'Clear Save','選單':'Menu','組裝':'Assembly','有關本作':'About','原始碼':'Source Code','作者群':'Authors','字體大小':'Font Size',
 '電腦組裝 DIY 完全手冊':'The Complete DIY PC Building Manual',
 'IDE 跳線設定':'IDE Jumper Settings','硬碟／光碟機背面':'Back of the hard drive / CD-ROM drive','電源':'Power','是軟碟機。':'is the floppy drive.','接頭':'Port','接什麼':'Connects to','鍵盤':'Keyboard','滑鼠':'Mouse','螢幕訊號線':'Monitor signal cable','電源供應器上的三孔插座':'Three-pin socket on the power supply','主機電源線':'PC Power Cord','可能原因':'Possible cause',
 '短嗶 1 聲':'1 short beep','正常開機':'Normal startup','持續發出長嗶聲':'Continuous long beeps','記憶體未插好或故障':'Memory not seated, or faulty','1 長 2 短':'1 long, 2 short',
@@ -3351,11 +3393,16 @@ addEventListener('pointermove',e=>{if(S.cd&&!hand.contains(e.target))hMove(e)});
 hand.addEventListener('touchmove',e=>{const d=S.cd,t=e.touches[0];if(!d||!t)return;if(d.drag||d.y0-t.clientY>Math.abs(t.clientX-d.x0))e.preventDefault()},{passive:false});
 hand.addEventListener('pointercancel',e=>{if(S.cd){if(S.cd.drag)endCardDrag(-999,innerHeight);else S.cd=null}setLift(S.sel)});
 hand.addEventListener('keydown',e=>{const el=e.target.closest('.card');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selItem(el.dataset.id)}});
-const setM=$('#setm'),setB=$('#bset');// 設定選單打開時整條按鈕列疊到零件卡上面；高度用實際可見的視窗高度算（手機的 100dvh 不一定準），放不下就在選單裡捲動
+const setM=$('#setm'),setB=$('#bset');
 const setFit=()=>{if(setM.hidden)return;const t=setM.getBoundingClientRect().top,vv=window.visualViewport,vh=vv?vv.height+vv.offsetTop:innerHeight;setM.style.setProperty('--setm-top',t+'px');setM.style.maxHeight=Math.max(96,Math.floor(vh-t-8))+'px'};
 addEventListener('resize',setFit);if(window.visualViewport)visualViewport.addEventListener('resize',setFit);new ResizeObserver(()=>setFit()).observe($('#bar'));
-const setOpen=o=>{setM.hidden=!o;document.body.classList.toggle('setopen',o);setB.setAttribute('aria-expanded',String(o));if(o){setM.scrollTop=0;setFit()}if(!o){rstArm=0;$('#brst').classList.remove('arm');$('#brst').textContent=LZ('把電腦拆了重裝','Start Over');clrArm=0;$('#bclr').classList.remove('arm');$('#bclr').textContent='清除存檔'}};let clrArm=0,rstArm=0;$('#brst').textContent=LZ('把電腦拆了重裝','Start Over');$('#brst').onclick=e=>{const b=e.currentTarget;if(!S.title&&!rstArm){rstArm=1;b.classList.add('arm');b.textContent=LZ('再按一次，把電腦拆了重裝','Press again to start over');tick();setTimeout(()=>{if(rstArm){rstArm=0;b.classList.remove('arm');b.textContent=LZ('把電腦拆了重裝','Start Over')}},3000);return}restartAssembly()};$('#blang').textContent=LANG==='en'?'繁體中文':'English';$('#blang').onclick=()=>setLang(LANG==='en'?'zh':'en');
+const setOpen=o=>{setM.hidden=!o;document.body.classList.toggle('setopen',o);setB.setAttribute('aria-expanded',String(o));if(o){setM.scrollTop=0;setFit()}if(!o){rstArm=0;$('#brst').classList.remove('arm');$('#brst').textContent=LZ('重裝電腦','Start Over');clrArm=0;$('#bclr').classList.remove('arm');$('#bclr').textContent='清除存檔'}};let clrArm=0,rstArm=0;$('#brst').textContent=LZ('重裝電腦','Start Over');$('#brst').onclick=e=>{const b=e.currentTarget;if(!S.title&&!rstArm){rstArm=1;b.classList.add('arm');b.textContent=LZ('再按一次，重裝電腦','Press again to start over');tick();setTimeout(()=>{if(rstArm){rstArm=0;b.classList.remove('arm');b.textContent=LZ('重裝電腦','Start Over')}},3000);return}restartAssembly()};$('#blang').textContent=LANG==='en'?'繁體中文':'English';$('#blang').onclick=()=>setLang(LANG==='en'?'zh':'en');
 setB.onclick=e=>{e.stopPropagation();if(S.mode==='bsod')return;setOpen(setM.hidden);tick()};addEventListener('pointerdown',e=>{if(!setM.hidden&&!e.target.closest('#setw'))setOpen(false)},true);addEventListener('keydown',e=>{if(e.key==='Escape'&&!setM.hidden){e.preventDefault();e.stopImmediatePropagation();setOpen(false);setB.focus()}},true);
+const AUTHORS=[['tpai','https://github.com/tpai']],AUTHOR_SLOTS=4;
+$('#ab-authors').innerHTML=Array.from({length:Math.max(AUTHOR_SLOTS,AUTHORS.length)},(_,i)=>AUTHORS[i]?`<li><a class="game-button" href="${AUTHORS[i][1]}" target="_blank" rel="noopener noreferrer">${AUTHORS[i][0]}</a></li>`:'<li class="empty" aria-hidden="true"></li>').join('');
+let aboutM=null;const aboutEl=$('#about'),aboutClose=()=>{aboutEl.classList.remove('open');if(aboutM){const m=aboutM;aboutM=null;m.close()}};
+$('#babout').onclick=()=>{setOpen(false);tick();aboutEl.classList.add('open');if(!aboutM)aboutM=uiModal(aboutEl,{ret:setB,first:$('#ab-x'),onEsc:aboutClose})};
+$('#ab-x').onclick=()=>{tick();aboutClose()};aboutEl.addEventListener('pointerdown',e=>{if(e.target===aboutEl)aboutClose()});aboutEl.addEventListener('keydown',e=>e.stopPropagation());
 const sndLbl=()=>{};
 {const r=$('#vol'),rv=()=>{$('#volv').textContent=r.value+'%';r.style.setProperty('--p',r.value+'%')};r.value=Math.round(vol*100);rv();r.oninput=()=>{rv();vol=r.value/100;if(mg)mg.gain.setTargetAtTime(gv(),ac.currentTime,.02);try{localStorage.setItem('1999-vol',String(vol))}catch(_){}};r.onchange=()=>{if(!muted)tick()}}
 function dbgApply(full=1){const b=$('#bdbg');if(b){b.textContent=tr(DBG?'除錯模式：ON':'除錯模式：OFF');b.setAttribute('aria-pressed',String(DBG));b.classList.toggle('on',DBG)}$$('.dbgb').forEach(k=>k.hidden=!DBG);document.body.classList.toggle('dbg',DBG);if(full)render()}
@@ -3518,7 +3565,6 @@ leaves.addEventListener('pointerup',mEnd);leaves.addEventListener('pointercancel
 addEventListener('blur',()=>manAbort(false));document.addEventListener('visibilitychange',()=>{if(document.hidden)manAbort(false)});addEventListener('resize',()=>{if(turning||mGes)manAbort(true)});
 if(location.hash==='#dev')window.__man={T:()=>turning,pg:()=>pg,slow:v=>manSlow=v,show:i=>showPg(i)};
 let manM=null;const manClose=()=>{manAbort(true);$('#man').classList.remove('open');if(manM){const m=manM;manM=null;m.close()}if(window.AssemblyHints)AssemblyHints.closed()};
-$('#bman').onclick=()=>{setOpen(false);$('#man').classList.add('open');showPg(pg);paper(.3);if(!manM)manM=uiModal($('#man'),{ret:$('#bman'),first:$('#mc'),onEsc:manClose})};
 $('#man').addEventListener('pointerdown',e=>{if(e.target.id==='man')manClose()});
 /* ---------- 組裝手冊卡關提示 ---------- */
 function ideState(){const h=S.has,hp=mounted('hdd')&&molexAt('p-hddpw'),hc=hp&&ideTo('p-hdd'),cd0=mounted('cdrom')&&ideTo('p-cd')&&molexAt('p-cdpw'),rl=(j,port)=>j==='CS'?(conn('ideB')===port?'M':'S'):j,
@@ -3532,7 +3578,7 @@ const HX={'post-power':['檢查主機電源線、延長線、ATX 電源接頭與
  'post-display':['檢查螢幕電源鈕、螢幕電源線與 VGA 訊號線。','Check the monitor power button, its power cable and the VGA cable.'],
  'post-overheat':['先關機，裝上散熱風扇並扣好扣具。','Turn the PC off, then fit the heatsink fan and latch its clip.'],
  'post-heat':['先關機，把風扇線接到主機板的 CPU FAN。','Turn the PC off, then connect the fan cable to CPU FAN on the motherboard.'],
- 'post-heat-paste':['可能漏塗了散熱膏。請從設定選擇「把電腦拆了重裝」，裝風扇前記得先塗散熱膏。','The thermal paste may be missing. Choose Start Over in Settings and apply the paste before fitting the fan.'],
+ 'post-heat-paste':['可能漏塗了散熱膏。請從選單選擇「重裝電腦」，裝風扇前記得先塗散熱膏。','The thermal paste may be missing. Choose Start Over in the Menu and apply the paste before fitting the fan.'],
  'post-fan':['先關機，把風扇線接到主機板的 CPU FAN。','Turn the PC off, then connect the fan cable to CPU FAN on the motherboard.'],
  'post-keyboard':['檢查鍵盤是否接在紫色圓孔，再依畫面按 F1。','Check that the keyboard is in the purple port, then press F1 as the screen says.'],
  'post-floppy':['檢查軟碟排線與電源，或按 F1 略過。','Check the floppy cable and power, or press F1 to skip.'],
@@ -3544,7 +3590,7 @@ const HX={'post-power':['檢查主機電源線、延長線、ATX 電源接頭與
 const HPG={};[...document.querySelectorAll('#man .pg')].forEach((p,i)=>p.querySelectorAll('[data-hint]').forEach(e=>HPG[e.dataset.hint]=i+1));
 const AssemblyHints=(()=>{const H={focus:true,idle:0,fails:[],fault:null,faultMs:0,waitKey:null,waitMs:0,active:null,read:0,readOK:false,cool:null,lastFail:null,ever:new Set(),wrong:0,last:performance.now(),done:false,opened:false};
  const liveEl=document.createElement('div');liveEl.className='visually-hidden';liveEl.setAttribute('aria-live','polite');document.body.appendChild(liveEl);
- $('#crtctl').insertAdjacentHTML('afterbegin','<button class="k game-button" id="bman-crt" type="button" hidden>組裝手冊</button>');const bC=$('#bman-crt'),bM=$('#bman');
+ $('#crtctl').insertAdjacentHTML('afterbegin','<button class="k game-button" id="bman-crt" type="button" hidden>組裝手冊</button>');const bC=$('#bman-crt'),bM=$('#bman'),hintB=[bM,bC,setB];
  const rm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
  function facts(){const F=new Set(),h=S.has;for(const k in h)if(h[k])F.add('h:'+k);if(S.lev&&!h.cpu)F.add('lev');if(h.cpu&&S.cpuLk)F.add('lk');if(h.fan&&S.clip)F.add('clip');if(S.ram>=1)F.add('r1');if(S.ram>=2)F.add('r2');
   CAB.forEach(c=>{if(c.port&&!wrongPort(c))F.add('c:'+c.id+':'+c.port)});for(const k in S.tw){const t=S.tw[k];if(t)F.add('t:'+k+':'+t.end)}if(S.pcEnd)F.add('pe');for(const id of DRIVES)if(S.has[id])F.add('mount:'+id+':'+S.mount[id]);
@@ -3587,7 +3633,7 @@ const AssemblyHints=(()=>{const H={focus:true,idle:0,fails:[],fault:null,faultMs
    [!h.kb&&avail('kb'),'keyboard-place'],[h.kb&&h.mb&&!kbOK(),conn('kbc')==='p-ms'?'ps2-swap':'keyboard-ps2'],[!h.ms&&avail('ms'),'mouse-place'],[h.ms&&h.mb&&conn('msc')!=='p-ms',conn('msc')==='p-kb'?'ps2-swap':'mouse-ps2'],
    [!pcPow()&&avail('pcord'),S.pcEnd==='strip'&&!live()?'strip-power':'pc-power'],[!S.on,'power-on']];
   for(const[c,k]of Q)if(c&&HPG[k])return{key:k};return{key:'how-place'}}
- function setBtn(on,anim){[bM,bC].forEach(b=>{b.classList.toggle('hint-active',on);b.classList.toggle('hint-anim',on&&anim&&!rm());b.setAttribute('aria-label',on?LZ('組裝手冊，有提示','Manual, hint available'):LZ('組裝手冊','Manual'))});bC.hidden=!(on&&S.zoom&&!(window.PL&&PL.active()))}
+ function setBtn(on,anim){hintB.forEach(b=>{b.classList.toggle('hint-active',on);b.classList.toggle('hint-anim',on&&anim&&!rm());if(b!==setB)b.setAttribute('aria-label',on?LZ('組裝手冊，有提示','Manual, hint available'):LZ('組裝手冊','Manual'));else if(on)b.setAttribute('aria-label',LZ('選單，組裝手冊有提示','Menu, manual hint available'));else b.removeAttribute('aria-label')});bC.hidden=!(on&&S.zoom&&!(window.PL&&PL.active()))}
  function trigger(reason){const p=pick(reason);if(!p||!HPG[p.key])return;if(H.cool&&H.cool.key===p.key&&H.cool.ms>0)return;if(H.active&&H.active.key===p.key)return;
   H.active={...p,page:HPG[p.key],reason};H.read=0;H.readOK=false;H.opened=false;setBtn(true,true);liveEl.textContent='';setTimeout(()=>liveEl.textContent=LZ('組裝手冊有新的提示。','A new hint is available in the manual.'),50)}
  function clear(){H.active=null;H.read=0;H.readOK=false;setBtn(false);document.querySelectorAll('#man .hint-target').forEach(e=>e.classList.remove('hint-target','hint-anim'))}
@@ -3617,10 +3663,10 @@ const AssemblyHints=(()=>{const H={focus:true,idle:0,fails:[],fault:null,faultMs
  function open(from){setOpen(false);const A=H.active;if(A){showPg(A.page-1);document.querySelectorAll('#man .hint-target').forEach(e=>e.classList.remove('hint-target','hint-anim'));const el=document.querySelector(`#man [data-hint="${A.key}"]`);
    if(el){el.dataset.hl=LZ('提示','Hint');el.classList.add('hint-target');if(!rm())el.classList.add('hint-anim');document.querySelectorAll('#man .hx').forEach(x=>x.textContent='');const hx=el.querySelector('.hx');if(hx&&HX[A.hx||A.key])hx.innerHTML=`<b>${LZ('提示','Hint')}</b>${esc(LZ(...HX[A.hx||A.key]))}`;
     requestAnimationFrame(()=>{const pc=el.closest('.pgc');const r=el.getBoundingClientRect().top-pc.getBoundingClientRect().top+pc.scrollTop;pc.scrollTop=Math.max(0,r-Math.max(16,pc.clientHeight*.25))})}
-   [bM,bC].forEach(b=>b.classList.remove('hint-anim'));H.opened=true}
-  $('#man').classList.add('open');if(!A)showPg(pg);paper(.3);if(!manM)manM=uiModal($('#man'),{ret:from||bM,first:$('#mc'),onEsc:manClose})}
+   hintB.forEach(b=>b.classList.remove('hint-anim'));H.opened=true}
+  $('#man').classList.add('open');if(!A)showPg(pg);paper(.3);if(!manM)manM=uiModal($('#man'),{ret:from||setB,first:$('#mc'),onEsc:manClose})}
  function closed(){if(!H.active)return;if(H.readOK){const crtF=document.activeElement===bC;H.cool={key:H.active.key,ms:60000,fk:H.active.reason==='fault'&&H.fault?H.fault.key+'@'+H.fault.run:null};clear();if(crtF||document.activeElement===document.body&&S.zoom){const x=$('#bcx');if(x&&S.zoom)x.focus({preventScroll:true})}}else{H.read=0;document.querySelectorAll('#man .hint-target').forEach(e=>e.classList.remove('hint-anim'))}}
- bM.onclick=()=>open(bM);bC.onclick=()=>open(bC);[bM,bC].forEach(b=>b.addEventListener('animationend',e=>{if(e.animationName==='hintBtn')b.classList.remove('hint-anim')}));
+ bM.onclick=()=>open(setB);bC.onclick=()=>open(bC);hintB.forEach(b=>b.addEventListener('animationend',e=>{if(e.animationName==='hintBtn')b.classList.remove('hint-anim')}));
  return{pageChanged(){if(H.active&&!H.readOK&&pg!==H.active.page-1)H.read=0},fail,fault,progress,closed,done(){H.done=true;H.fault=null;clear()},state:()=>H,trigger}})();
 window.AssemblyHints=AssemblyHints;
 
@@ -3841,7 +3887,6 @@ addEventListener('keydown',e=>{if(!CAL.on)return;const k=e.key;
  if(k==='Home'){e.preventDefault();e.stopImmediatePropagation();calToday();return}
  if(k==='Tab'||k==='Escape')return;if((k==='Enter'||k===' ')&&e.target.closest&&e.target.closest('#cal-ui button'))return;
  if(k==='+'||k==='='||k==='-'||k==='Enter'||k===' ')e.preventDefault();e.stopImmediatePropagation()},true);
-// 設定選單入口
 // 標題的備用入口：日曆可見面積不足 60% 或小於 44×44 時出現
 if(INTRO){const ib=document.createElement('button');ib.id='intro-cal';ib.className='game-button';ib.type='button';ib.hidden=true;ib.textContent=LZ('日曆','Calendar');ib.addEventListener('click',e=>{e.stopPropagation();calEnter('titlebtn')});INTRO.appendChild(ib);
  const chk=()=>{if(S.title!==1||!INTRO.isConnected){ib.hidden=true;document.body.classList.remove('icv');return}if(S.tr||CAL.on||CAL.out)return;const R=calRect(2,2.5,.097),w=R.r-R.l,h=R.b-R.t,iw=Math.max(0,Math.min(R.r,innerWidth)-Math.max(R.l,0)),ih=Math.max(0,Math.min(R.b,innerHeight)-Math.max(R.t,0)),f=w>0&&h>0?iw*ih/(w*h):0;
