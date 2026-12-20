@@ -13,10 +13,11 @@
 - `play.js`：開始大逃亡.exe 與牆上錦旗（開始大逃亡、小算盤、接龍各一面，設定在 `FLAGS`）；`pen-glyphs.js`：錦旗書法字形。
 - `night-assets.js`：材質貼圖（塑膠、金屬、紙箱、環境反射）與「連線到 HiiNet」、瀏覽器首頁的圖片。
 - `net-sfx.js`：56K 撥接音效（ElevenLabs 生成後剪接成一段 mp3，以 base64 內嵌，按鍵音為 20806449）。在 index.html 搜尋 `NET=`、`D56=`。
+- `w31.js`：「Windoms 3.1 中文版」14 片磁片安裝支線（磁片盒、M-DOS、安裝程式、程式管理員），進度存在存檔的 `w31` 欄位；`w31-games.js`：3.1 的小算盤（一四珠算盤 30 秒測驗）與接龍（貪食蛇）；`w31-assets.js`：支線的字型子集、圖片與音效。w31.js、w31-games.js 加了新的中文字時，要重新產生字型子集。
 - `worker/`：API（Workers ＋ D1）。網路上的芳鄰的在線名單使用中；Google 登入與雲端存檔**暫停中**，遊戲端已移除。
 - 部署到 https://from-1999.tonypa.in：`deploy/deploy.sh`，說明見 `deploy/README.md`。
-- 效能：主迴圈與 開始大逃亡.exe 上限 60fps；畫面靜止時降到 15fps 只做變化偵測，有輸入立刻回到 60fps；風扇轉動只以 30fps 觸發重畫。在 index.html 搜尋 `FC=`。
+- 效能：主迴圈與開始大逃亡.exe 上限 60fps；畫面靜止時降到 15fps 只做變化偵測，有輸入立刻回到 60fps；風扇轉動只以 30fps 觸發重畫。在 index.html 搜尋 `FC=`。
 
 ## 授權
 
-MIT，見 `LICENSE`。例外：`pen-glyphs.js` 的字形取自 LXGW WenKai TC（霞鶩文楷 TC），依 SIL Open Font License 1.1 授權。
+MIT，見 `LICENSE`。例外：`pen-glyphs.js` 的字形取自 LXGW WenKai TC（霞鶩文楷 TC），依 SIL Open Font License 1.1 授權；`w31-assets.js` 的字型是 GNU Unifont 的子集，依 SIL Open Font License 1.1 授權，全文見 `OFL.txt`。

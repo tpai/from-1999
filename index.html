@@ -835,6 +835,15 @@ body.crtfull #bfull[aria-pressed="true"] {
 #scr .sm .its{position:relative}
 #scr .sm .sub{display:flex;justify-content:space-between;gap:18px;padding-right:10px}
 #scr .sm .sub::after{content:"";align-self:center;border:4px solid transparent;border-left-color:currentColor;border-right:0}
+#scr .runl{display:flex;align-items:center;gap:8px;padding:0 4px 10px}
+#scr .runl span{flex:none}
+#scr .runl input{flex:1;min-width:0;height:24px;padding:2px 5px;border:2px inset #dfdfdf;background:#fff;color:#000;font:inherit;border-radius:0;outline:0}
+#scr #w-mdos .wb{padding:2px}
+#scr .dosw{width:480px;max-width:100%;height:250px;overflow:auto;box-sizing:border-box;background:#000;color:#c0c0c0;padding:4px 6px;font:18px/18px VT323,monospace;cursor:text;user-select:text}
+#scr .max .dosw{width:100%;height:100%}
+#scr .dosw pre{margin:0;font:inherit;white-space:pre-wrap}
+#scr .dosw label{display:flex}
+#scr .dosw input{flex:1;min-width:0;height:18px;padding:0;border:0;background:none;color:inherit;font:inherit;outline:0;caret-color:#c0c0c0}
 #scr .sm .smf{position:absolute;left:100%;z-index:1;display:flex;flex-direction:column;width:max-content;background:#c0c0c0;border:1px solid;border-color:#dfdfdf #404040 #404040 #dfdfdf;box-shadow:var(--win-raised);padding:2px}
 #scr .nd .i,#scr .nh>.i{flex:none;width:32px;height:32px;image-rendering:pixelated}
 #scr .nhg{width:min(430px,100%);max-height:250px;overflow:auto}
@@ -933,31 +942,37 @@ body.crtfull #bfull[aria-pressed="true"] {
   gap: 3px;
 }
 #scr .sm .side {
-  background: linear-gradient(0deg, #000080, #084a9c);
-  color: #dfdfdf;
-  padding: 10px 5px;
-  font: 700 20px/1.1 Tahoma, Arial, "PingFang TC", "Noto Sans TC", sans-serif;
-  letter-spacing: 1px;
+  background: #808080;
+  color: #fff;
+  padding: 8px 3px;
+  font: 400 22px/1.1 Arial, Tahoma, sans-serif;
+  letter-spacing: 0;
 }
-#scr .sm .its { min-width: 156px; padding: 1px; }
+#scr .sm .side b { color: #c0c0c0; font-weight: 700; }
+#scr .sm .its { min-width: 176px; padding: 0; }
+#scr .sm hr { margin: 3px 1px; border: 0; border-top: 1px solid #808080; border-bottom: 1px solid #fff; }
 #scr .sm .its button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: #000;
   border-radius: 0;
-  min-height: 32px;
-  padding: 6px 30px 6px 14px;
+  min-height: 38px;
+  padding: 3px 24px 3px 6px;
   font-family: inherit;
   line-height: 1.3;
+  white-space: nowrap;
 }
-#scr .sm .its button:last-child {
-  margin-top: 4px;
-  border-top: 1px solid #808080;
-  box-shadow: 0 -1px #fff;
-}
-#scr .sm .its button:hover, #scr .sm .its button:focus-visible {
+#scr .sm .its button span { flex: 1; }
+#scr .sm .its i { flex: none; width: 32px; height: 32px; background-size: 400% 400%; image-rendering: pixelated; }
+#scr .sm .smf button { min-height: 28px; gap: 6px; padding: 2px 22px 2px 4px; }
+#scr .sm .smf i { width: 20px; height: 20px; image-rendering: auto; }
+#scr .sm .its button:hover, #scr .sm .its button:focus-visible, #scr .sm .its button.open {
   background: #000080;
   color: #fff;
   outline-color: #fff;
 }
+#scr .sm .its button.none, #scr .sm .its button.none:hover { color: #808080; background: none; }
 #scr .fg, #scr .np {
   border: 1px solid;
   border-color: #808080 #fff #fff #808080;
@@ -1427,7 +1442,6 @@ body.titling .hscr,body.intro:not(.dealing) .hscr{visibility:hidden}
  #man .page-body figure svg{max-width:min(320px,70%)}#man .manual-running-head{margin-top:10px;margin-bottom:8px}#man .manual-foot{margin-bottom:8px;min-height:24px}
 }
 @media (prefers-reduced-motion:reduce){#man .curl:not(#_):not(#__),#man .leaves.hov-r #curl:not(#_):not(#__),#man .leaves.hov-l .curl-l:not(#_):not(#__){transition:none}}
-/* ---- PLAY.exe ---- */
 #dt.pl-on>.w,#dt.pl-on .tbw,#dt.pl-on #sm,#dt.pl-on>.tb{visibility:hidden!important}
 #dt.pl-hide .ics .ic{visibility:hidden!important}
 #dt.pl-on .ics{pointer-events:none}
@@ -1779,8 +1793,14 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{tran
     <tr data-hint="net-630"><td>56K 撥接出現「錯誤 630」</td><td>數據機沒有電：變壓器要插在有電的插座<span class="hx" data-hx="net-630"></span></td></tr>
     <tr data-hint="net-633"><td>56K 撥接出現「錯誤 633」</td><td>序列線沒有接到主機背板的 COM1<span class="hx" data-hx="net-633"></span></td></tr>
     <tr data-hint="net-680"><td>56K 撥接出現「錯誤 680」</td><td>電話線沒接好，要接牆上電話孔與數據機的 LINE 孔<span class="hx" data-hx="net-680"></span></td></tr></table></section>
+  <section class="pg"><h2>附錄　Windoms 3.1 磁片安裝</h2><p class="manual-lead">Windoms 3.1 中文版，14 片裝。不會影響原本的 Windoms 95。</p><ol>
+    <li>找到磁片盒：成功開機進入 Windoms 95 後，主機右側的桌面上會出現「Windoms 3.1 中文版」磁片外盒。點擊外盒會拿出安裝要用的 12 張 3.5 吋磁片（#1～#9、#A～#C），#D 與 #E 留在盒底。</li>
+    <li>從軟碟機開機：重開機按 Del 進入 BIOS，將 Boot Sequence 改為 A,C,SCSI 並按 F10 儲存重開。切到主機前面板，將磁片 #1 插入軟碟機。</li>
+    <li>開始安裝：於 A:\&gt; 提示字元輸入 setup 並按 Enter。前半段為英文藍底畫面，依提示依序更換 #2～#8；進入中文圖形介面後，會再要求插入 #9、#A、#B、#C。換片時按「返回」離開螢幕，從主機的軟碟機退片、插片，再點螢幕繼續。</li>
+    <li>中途關機沒關係：安裝程式會記住裝到第幾片。再用磁片 #1 開機並輸入 setup，就能從下一片接著裝。</li>
+    <li>啟動與返回：安裝完畢並抽出磁片後，點選「返回 M-DOS」即可於 C:\&gt; 輸入 win 進入 Windoms 3.1。想回到原本的 Windoms 95，只要在程式管理員結束 Windoms 並於 C:\&gt; 輸入 win95，或抽出磁片後按 RESET 重新開機即可。之後要再進 Windoms 3.1，在 Windoms 95 按「開始」→「程式集」→「M-DOS 終端」，輸入 win。</li></ol></section>
   <div class="curl" id="curl"></div></div>
-  <div class="mnav"><button class="b game-button" id="mp" type="button">上一頁</button><span id="mi" role="status" data-noi18n>1 / 8</span><button class="b game-button" id="mn" type="button">下一頁</button><button class="b game-button" id="mc" type="button">闔上</button></div>
+  <div class="mnav"><button class="b game-button" id="mp" type="button">上一頁</button><span id="mi" role="status" data-noi18n>1 / 9</span><button class="b game-button" id="mn" type="button">下一頁</button><button class="b game-button" id="mc" type="button">闔上</button></div>
 </div></div>
 
 <div id="intro">
@@ -1826,6 +1846,7 @@ const ENR=[[/^(上午|下午) (\d\d:\d\d)$/,(m,a,b)=>b+(a==='上午'?' AM':' PM'
 function tr(s){if(LANG!=='en'||typeof s!=='string'||!s)return s;if(s in EN)return EN[s];const k=s.trim();if(k&&k!==s&&k in EN){const r=EN[k];return r?s.replace(k,r):''}for(const[r,f]of ENR){r.lastIndex=0;if(r.test(s)){r.lastIndex=0;return s.replace(r,f)}}return s}
 const I18A=['aria-label','title','placeholder'];
 function trNode(n){if(n.nodeType===3){if(n.parentElement&&n.parentElement.closest('[data-noi18n],script,style'))return;const v=tr(n.data);if(v!==n.data)n.data=v}else if(n.nodeType===1){if(n.closest('[data-noi18n]'))return;I18A.forEach(a=>{const v=n.getAttribute(a);if(v){const w=tr(v);if(w!==v)n.setAttribute(a,w)}});const tw=document.createTreeWalker(n,5);let c;while(c=tw.nextNode()){if(c.nodeType===3)trNode(c);else if(c.closest('[data-noi18n]'))continue;else I18A.forEach(a=>{const v=c.getAttribute(a);if(v){const w=tr(v);if(w!==v)c.setAttribute(a,w)}})}}}
+Object.assign(EN,{"附錄　Windoms 3.1 磁片安裝":"Appendix: Windoms 3.1 Floppy Setup","Windoms 3.1 中文版，14 片裝。不會影響原本的 Windoms 95。":"Windoms 3.1 Chinese Edition, 14 disks. Your Windoms 95 is not affected.","找到磁片盒：成功開機進入 Windoms 95 後，主機右側的桌面上會出現「Windoms 3.1 中文版」磁片外盒。點擊外盒會拿出安裝要用的 12 張 3.5 吋磁片（#1～#9、#A～#C），#D 與 #E 留在盒底。":"Find the disk box: after booting into Windoms 95 at least once, a \"Windoms 3.1 Chinese Edition\" box appears on the desk to the right of the PC. Click it to take out the 12 disks Setup needs (#1–#9, #A–#C). #D and #E stay at the bottom of the box.","從軟碟機開機：重開機按 Del 進入 BIOS，將 Boot Sequence 改為 A,C,SCSI 並按 F10 儲存重開。切到主機前面板，將磁片 #1 插入軟碟機。":"Boot from drive A: restart and press Del to enter BIOS Setup. Change Boot Sequence to A,C,SCSI and press F10 to save and reboot. Switch to the front panel and insert Disk #1 into the floppy drive.","開始安裝：於 A:\\> 提示字元輸入 setup 並按 Enter。前半段為英文藍底畫面，依提示依序更換 #2～#8；進入中文圖形介面後，會再要求插入 #9、#A、#B、#C。換片時按「返回」離開螢幕，從主機的軟碟機退片、插片，再點螢幕繼續。":"Run Setup: at the A:\\> prompt, type setup and press Enter. Swap disks #2 through #8 during the blue text-mode phase, then #9, #A, #B, and #C during the graphical phase. To swap disks, press Back to leave the screen, eject and insert at the floppy drive on the PC, then click the monitor to continue.","中途關機沒關係：安裝程式會記住裝到第幾片。再用磁片 #1 開機並輸入 setup，就能從下一片接著裝。":"You can stop halfway: Setup remembers which disk you reached. Boot from Disk #1 again and type setup to continue with the next disk.","啟動與返回：安裝完畢並抽出磁片後，點選「返回 M-DOS」即可於 C:\\> 輸入 win 進入 Windoms 3.1。想回到原本的 Windoms 95，只要在程式管理員結束 Windoms 並於 C:\\> 輸入 win95，或抽出磁片後按 RESET 重新開機即可。之後要再進 Windoms 3.1，在 Windoms 95 按「開始」→「程式集」→「M-DOS 終端」，輸入 win。":"Launch and return: eject the floppy when Setup finishes, choose \"Return to M-DOS\", then type win at C:\\> to launch Windoms 3.1. To return to Windoms 95, exit Program Manager and type win95 at C:\\>, or eject the floppy and press RESET. To launch Windoms 3.1 again from Windoms 95, choose Start, Programs, M-DOS Prompt and type win.","M-DOS 終端":"M-DOS Prompt","執行":"Run","輸入程式的名稱，Windoms 會為您開啟。":"Type the name of a program, and Windoms will open it for you.","開啟：":"Open:"});
 Object.assign(EN,{"這個資料夾是空的。": "This folder is empty.","無法開啟檔案。檔案可能已損毀。": "Cannot open this file. It may be damaged."});
 Object.assign(EN,{"除錯模式：ON":"Debug mode: ON","除錯模式：OFF":"Debug mode: OFF","自動組裝 PC":"Auto-build PC","滿版":"Fill","外框":"Bezel","返回":"Back","最小化":"Minimize","工作列":"Taskbar"});
 Object.assign(EN,{"磁碟機：光碟機、軟碟機與硬碟的安裝方式，見「磁碟機」一頁。": "Drives: see the Drives page to install the CD-ROM drive, floppy drive and hard drive.","磁碟機": "Drives","取下最上面的槽蓋，從正面推入 5.25 吋光碟機。": "Remove the top bay cover and slide the 5.25-inch CD-ROM drive in from the front.","取下 3.5 吋槽蓋，從正面推入軟碟機。": "Remove the 3.5-inch bay cover and slide the floppy drive in from the front.","硬碟標籤朝上，從機殼內側推入下方的 3.5 吋機架。": "With the label facing up, slide the hard drive into the lower 3.5-inch bay from inside the case.","對齊側面的螺絲孔，點兩個孔鎖上螺絲。另一側會自動鎖好。": "Line up the screw holes on the side. Click both holes to fasten the screws. The other side is secured automatically.","機殼正面": "Front","機殼內側": "Inside","固定螺絲": "Mounting screws","十字螺絲起子": "Phillips screwdriver"});
@@ -2023,14 +2044,14 @@ function cardKey(id){let node,pos,ti;if(id.startsWith('c:')){const c=id.slice(2)
  else{const sl=IT[id][1],zs=[Z[sl],sl==='spkz'&&Z.spkz2].filter(Boolean),r=nRight(ZO[sl]||'root');node=ZO[sl]||'root';pos=zs.map(z=>z.getWorldPosition(V(0,0,0))).sort((a,b)=>a.dot(r)-b.dot(r))[0];ti=ORDER.indexOf(id)}
  const N=nord()[node]||[9,99];return[N[0],N[1],Math.round(pos.dot(nRight(node))*10),ti]}
 function sortCards(L){try{const K=new Map(L.map(id=>[id,cardKey(id)]));return L.slice().sort((a,b)=>{const x=K.get(a),y=K.get(b);for(let i=0;i<4;i++)if(x[i]!==y[i])return x[i]-y[i];return 0})}catch(_){return L}}
-function cardIds(){return sortCards(ORDER.filter(id=>!used(id)&&S.dealt.has(id)).concat(typeof CAB==='undefined'?[]:CAB.filter(c=>c.ex()&&!c.port&&!(S.cd&&S.cd.id==='c:'+c.id&&false)&&S.dealt.has('c:'+c.id)).map(c=>'c:'+c.id)))}
+function cardIds(){return sortCards(ORDER.filter(id=>!used(id)&&S.dealt.has(id)).concat(typeof CAB==='undefined'?[]:CAB.filter(c=>c.ex()&&!c.port&&!(S.cd&&S.cd.id==='c:'+c.id&&false)&&S.dealt.has('c:'+c.id)).map(c=>'c:'+c.id)).concat(window.W31?W31.cards():[]))}
 const cname=id=>MTW&&MTW[id.slice(2)]?MTW[id.slice(2)].n[!S.tw[id.slice(2)]?0:S.tw[id.slice(2)].end==='mon'?1:2]:id==='c:pcord'?(S.pcEnd==='case'?'主機電源線（插頭端）':'主機電源線（主機端）'):id.startsWith('c:')?CN[id.slice(2)]:IT[id][0];
 // 卡片上只寫短名稱，讓圖片大一點；完整名稱留在 aria-label
 const CSH={'主機殼':['機殼','Case'],'電源供應器 300W':['電源供應器','PSU'],'主機板':['主機板','Motherboard'],'音效卡':['音效卡','Sound Card'],'喇叭（一對）':['喇叭','Speakers'],'CPU 233MHz':['CPU','CPU'],'散熱膏':['散熱膏','Paste'],'CPU 散熱風扇':['風扇','CPU Fan'],'記憶體 32MB':['記憶體','RAM'],'AGP 顯示卡':['顯示卡','Graphics'],'硬碟 4.3GB':['硬碟','Hard Drive'],'光碟機 24X':['光碟機','CD-ROM'],'軟碟機 1.44MB':['軟碟機','Floppy'],'IDE 排線':['IDE 排線','IDE Cable'],'15 吋 CRT 螢幕':['螢幕','Monitor'],'鍵盤':['鍵盤','Keyboard'],'滑鼠':['滑鼠','Mouse'],'主機電源線':['電源線','Power Cord'],'光碟':['光碟','CD'],'3.5 吋磁片':['磁片','Floppy Disk'],'ATX 電源接頭':['ATX 電源','ATX Power'],'CPU 風扇的線':['風扇線','Fan Cable'],'IDE 排線（中段接頭）':['IDE 中段','IDE Middle'],'IDE 排線（末端接頭）':['IDE 末端','IDE End'],'主機電源線（另一頭）':['電源線','Power Cord'],'主機電源線（插頭端）':['電源線插頭','Power Plug'],'主機電源線（主機端）':['電源線','Power Cord'],'大 4P 電源線':['大 4P','Large 4-pin'],'軟碟機電源線（小 4P）':['小 4P','Small 4-pin'],'軟碟排線':['軟碟排線','Floppy Cable'],'前面板線（電源開關、燈號）':['前面板線','Front Panel'],'喇叭音源線（綠色）':['音源線','Audio Cable'],'喇叭電源線':['喇叭電源','Speaker Power'],'延長線插頭':['延長線','Power Strip'],'螢幕電源線':['螢幕電源','Monitor Power'],'螢幕電源線（插頭端）':['螢幕電源','Monitor Power'],'螢幕電源線（螢幕端）':['螢幕電源','Monitor Power'],'螢幕訊號線（VGA）':['VGA 線','VGA Cable'],'螢幕訊號線（接主機端）':['VGA 線','VGA Cable'],'螢幕訊號線（接螢幕端）':['VGA 線','VGA Cable'],'鍵盤線':['鍵盤線','KB Cable'],'滑鼠線':['滑鼠線','Mouse Cable'],'REALFAKE PCI 網路卡':['網路卡','NIC'],'USRoboticz ADSL 數據機':['數據機','Modem'],'USRoboticz 56K 數據機':['數據機','Modem'],'RS-232 序列埠線':['序列線','Serial'],'數據機變壓器':['變壓器','Modem PWR'],'RJ-45 網路線':['網路線','LAN Cable'],'RJ-11 電話線':['電話線','Phone'],'RJ-11 電話線（牆壁端）':['電話線','Phone'],'RJ-11 電話線（數據機端）':['電話線','Phone']},cshort=n=>CSH[n]?LZ(...CSH[n]):n;
 function mkCard(id){const d=document.createElement('div');d.className='card'+(id.startsWith('c:')?' cab':'');d.dataset.id=id;d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label',cname(id));d.innerHTML=`<span class="well"><img alt="" src="${ART[id==='c:pcord'&&S.pcEnd==='case'?'c:pcord#wall':id==='c:mpow'&&S.tw&&S.tw.mpow&&S.tw.mpow.end==='far'?'c:pcord':id]||''}"></span><b>${cshort(cname(id))}</b>`;return d}
 function renderTray(){if(!hand)return;let ids=cardIds();if(typeof CAB!=='undefined')CAB.forEach(c=>{if(c.ex()&&!c.port&&!S.dealt.has('c:'+c.id)&&!S.intro){S.dealt.add('c:'+c.id);ids.push('c:'+c.id);S.newCards.push('c:'+c.id)}});
  ids=sortCards(ids);const have=new Map([...hand.children].map(e=>[e.dataset.id,e]));have.forEach((e,id)=>{if(!ids.includes(id)&&!(S.cd&&S.cd.id===id))e.remove()});
- let prv=null;ids.forEach(id=>{const e=hand.querySelector(`.card[data-id="${id}"]`)||mkCard(id),w=prv?prv.nextElementSibling:hand.firstElementChild;if(e!==w)hand.insertBefore(e,w);prv=e});layoutHand()}
+ let prv=null;ids.forEach(id=>{const e=hand.querySelector(`.card[data-id="${id}"]`)||mkCard(id),w=prv?prv.nextElementSibling:hand.firstElementChild;if(e!==w)hand.insertBefore(e,w);prv=e});window.W31&&W31.marks();layoutHand()}
 function layoutHand(){const els=[...hand.children];
  els.forEach(e=>{const id=e.dataset.id,on=S.sel===id,out=!!(S.cd&&S.cd.drag&&S.cd.id===id)||S.landing.has(id);e.style.left='';e.style.zIndex='';if(!e.dataset.ret)e.style.transform='';e.classList.toggle('sel',on);e.setAttribute('aria-pressed',String(on));e.classList.toggle('out',out);e.tabIndex=out?-1:0});
  handFit();
@@ -3096,6 +3117,7 @@ function drawMini(){const x=sx,m=S.mode,F=(c,a,b,w,h)=>box2d(x,c,a,b,w,h);
  else if(!screenOK()){F('#000',0,0,128,96);x.strokeStyle='#66ccff';x.strokeRect(32.5,38.5,63,18);x.fillStyle='#66ccff';x.font='10px monospace';x.fillText('NO SIGNAL',37,51)}
  else if(m==='bios'||m==='black'||m==='shut'){F('#000',0,0,128,96);if(m!=='black')for(let i=0;i<9;i++)F(m==='shut'?'#e9a23b':'#9a9a9a',6,6+i*9,20+(i*37)%80,3)}
  else if(m==='splash'){F('#88C2DD',0,0,128,96);for(let k=1;k<=4;k++)for(let r=0;r<5;r++)if((r+k)%4)F(['#003f60','#a8d8f0','#a8d8f0','#70b878','#003f60'][r],60-k*7,22+r*5,4-k*.6,4-k*.6);F('#003f60',62,20,26,26);F('#008080',64,22,22,22);F('#a8d8f0',66,24,18,12);F('#ffe078',78,26,4,4);F('#70b878',66,36,18,6);F('#102F46',38,58,52,8);F('#1d4f73',38,76,52,5)}
+ else if(m==='w31')W31.mini(F);
  else if(m==='desk'){F('#2b7f7c',0,0,128,96);F('#c0c0c0',0,88,128,8);for(let i=0;i<4;i++)F('#e6e6e6',6,6+i*18,10,9);if(document.querySelector('#dt .w')){F('#c0c0c0',4,4,120,82);F('#6a5d4a',6,12,70,70)}}
  if(S.osd&&performance.now()<S.osd.t&&mOn()){const v=S[S.osd.k];F('#0b1a2e',14,62,100,22);F('#7fb3ff',14,62,100,1);x.fillStyle='#cfe3ff';x.font='9px monospace';x.fillText(S.osd.k==='bri'?'BRIGHTNESS':'CONTRAST',18,72);for(let i=0;i<10;i++)F(i<Math.round(v*10)?'#7fd36a':'#2a3a4a',18+i*9,76,7,5)}
  scrT.needsUpdate=true}
@@ -3104,7 +3126,7 @@ function render(){const h=S.has;for(const id in PILE)PILE[id].visible=!used(id);
  ['psu','mb','cpu','fan','vga','snd','nic','hdd','cdrom','fdd','ide','monitor','kb','ms','spk','modem'].forEach(k=>PT[k].visible=!!h[k]);if(S.dHide)PT[S.dHide].visible=false;caseG.visible=!!h.case;spkLed.material.color.set(hot(conn('spkp'))?'#7cd36a':'#334433');
  PT.ram.visible=S.ram>0;ramIn.position.x=S.ram===1?-.1:0;ramIn.rotation.y=S.ram===1?.06:0;clips.forEach((c,i)=>{c.rotation.z=S.ram===2?0:(i?.5:-.5)});
  stripLamp.material.color.set(live()?'#ff4a30':'#5a2a22');paste.visible=!!h.cpu&&!!h.paste;cov1.visible=!h.cdrom;cov3.visible=!h.fdd;DRIVES.forEach(id=>{const m=h[id]?S.mount[id]:0;SCR[id].forEach(q=>{if(!q.anim){q.pv.visible=!!(m&q.bit);q.s.position.x=0;q.s.rotation.x=0}});RINGS[id].forEach((r,zi)=>r.visible=!!h[id]&&S.dAnim!==id&&!(m&(1<<zi))&&!(S.fix&&S.fix.id===id&&S.fix.busy))});strip0.visible=!h.vga;pciCov.visible=!h.snd;nicCov.visible=!h.nic;disc.visible=!!S.disc;disc.material[1]=DTOP;disc.parent.children[3].visible=false;flop.visible=S.fdIn;jcap.position.x=JX[S.jumper];cdjc.position.x=CJX[S.cdj];
- const zv={casez:!h.case,psuz:h.case&&!h.psu,mbz:h.case&&!h.mb,snd:!h.snd,nicz:!h.nic,modemz:!h.modem,spkz:!h.spk,spkz2:!h.spk,cpu:!h.cpu,paste:!!h.cpu&&!h.fan&&!h.paste,fan:!h.fan,ram:!S.ram,vga:!h.vga,ide:!h.ide,cdrom:!h.cdrom,fdd:!h.fdd,hdd:!h.hdd,cdromF:!h.cdrom,fddF:!h.fdd,fslot:mounted('fdd')&&!S.fdIn,monitor:!h.monitor,kbz:!h.kb,msz:!h.ms,strip:!h.pcord};for(const k in Z){const u=Z[k].userData;u.zv=!!zv[k];u.bv=u.zv&&activeX(ZO[k]);Z[k].visible=u.bv}
+ const zv={casez:!h.case,psuz:h.case&&!h.psu,mbz:h.case&&!h.mb,snd:!h.snd,nicz:!h.nic,modemz:!h.modem,spkz:!h.spk,spkz2:!h.spk,cpu:!h.cpu,paste:!!h.cpu&&!h.fan&&!h.paste,fan:!h.fan,ram:!S.ram,vga:!h.vga,ide:!h.ide,cdrom:!h.cdrom,fdd:!h.fdd,hdd:!h.hdd,cdromF:!h.cdrom,fddF:!h.fdd,fslot:mounted('fdd')&&!S.fdIn,monitor:!h.monitor,kbz:!h.kb,msz:!h.ms,strip:!h.pcord};for(const k in Z){const u=Z[k].userData;u.zv=!!zv[k];u.bv=u.zv&&(activeX(ZO[k])||k==='fslot'&&curN()==='root');Z[k].visible=u.bv}
  ledP.material.color.set(S.on?'#7cd36a':'#334433');ledCD.material.color.set(S.on&&S.cdIn&&!S.tray?'#7cd36a':'#5a5a46');
  ledM.material.color.set(!mOn()?'#334433':screenOK()?'#7cd36a':'#e9a23b');
  drawMini();fgCompute();renderTray()}
@@ -3117,6 +3139,7 @@ function popOff(m,sd){const o=m.clone();o.material=Array.isArray(m.material)?m.m
 function stepPops(dt){for(let i=pops.length-1;i>=0;i--){const p=pops[i],o=p.o;p.t+=dt;p.v.y-=7*dt;o.position.addScaledVector(p.v,dt);o.rotation.x+=p.w.x*dt;o.rotation.y+=p.w.y*dt;o.rotation.z+=p.w.z*dt;const a=Math.max(0,1-Math.max(0,p.t-.45)/.45);(Array.isArray(o.material)?o.material:[o.material]).forEach(q=>q.opacity=a);if(p.t>.9){o.parent.remove(o);(Array.isArray(o.material)?o.material:[o.material]).forEach(q=>q.dispose());pops.splice(i,1)}}}
 function place(id,slot){const want=IT[id][1],h=S.has;
   if(want!==slot)return no(id==='fan'&&slot==='cpu'?'要先裝 CPU，風扇才有地方放。':'形狀不合，放不進去。');
+ if(/^fd[1-9A-C]$/.test(id))return W31.insert(id[2]);
  if(SV[slot]==='side'&&S.on)return no('電腦還開著，先關機再拆吧。');
  if(isDrive(id))return installDrive(id);
  if(id==='ram')S.ram=1;else if(id==='cd')S.disc=id;else if(id==='fd')S.fdIn=true;else h[id]=true;
@@ -3209,8 +3232,9 @@ function act(a){
  if(a==='mpwr'){btnPress(mPwB);if(!S.has.monitor)return;S.monOff=!S.monOff;if(S.monOff){if(S.zoom)zoom(false);nz(.06,300,1,.25)}else if(mPw()){nz(.35,90,.5,.3);if(screenOK())crtOn()}tick();return render()}
  if(/^mb[0-3]$/.test(a)){const i=+a[2],k=i<2?'bri':'con';btnPress(mBtn[i]);if(!mOn())return;S[k]=Math.max(0,Math.min(1,Math.round((S[k]+(i%2?.1:-.1))*10)/10));S.osd={k,t:performance.now()+1800};applyPic();render();setTimeout(render,1900);return}
  if(a==='eject'){if(!mounted('cdrom'))return;if(!S.on)return say('沒通電，按了沒反應。');if(!molexAt('p-cdpw'))return say('電腦開著，光碟機卻一點反應都沒有。…它有接上電源嗎？');S.tray=!S.tray;motor();say(S.tray?'托盤滑出來了。':S.disc?'光碟機「嗡──」地轉起來。':'托盤收回去了。');if(!S.tray&&S.disc){seek(6);tone(220,1.2,'sine',.03);}return render()}
- if(a==='fdeject'){if(!mounted('fdd')||S.fdBusy)return;if(!S.fdIn){tick();return say('磁碟機裡沒有磁片。')}S.fdBusy=1;nz(.04,2600,2,.45);nz(.06,900,1.5,.3,.04);const z0=flop.position.z;
-  tw(260,e=>{flop.position.z=z0+.28*e}).then(()=>{flop.position.z=z0;S.fdIn=false;S.fdBusy=0;if(!S.dealt.has('fd')){S.dealt.add('fd')}S.newCards.push('fd');say('磁片彈出來了。');save();renderTray();render()});return}
+ if(a==='fdeject'){if(!mounted('fdd')||S.fdBusy)return;if(!S.fdIn){tick();return say('磁碟機裡沒有磁片。')}S.fdBusy=1;window.W31&&W31.out();const z0=flop.position.z;
+  tw(260,e=>{flop.position.z=z0+.28*e}).then(()=>{flop.position.z=z0;S.fdIn=false;S.fdBusy=0;window.W31&&W31.ejected();save();renderTray();render()});return}
+ if(a==='w31box')return W31.box();
  if(a==='takedisc'){if(!S.tray||!S.disc)return;const id=S.disc;S.disc=null;S.dealt.add(id);S.newCards.push(id);tick();save();renderTray();return render()}
  if(a==='zoom'){if(screenOK())zoom(true);else if(S.on&&mOn())say('螢幕只顯示 NO SIGNAL。');return}
  if(a==='ramseat'&&S.ram!==1)return;
@@ -3231,7 +3255,6 @@ function power(){if(S.on){off();return say('關機了。')}if(pendingDrive()){th
  if(conn('atx')!=='p-atx')return say('一點反應都沒有。主機板有接上電源嗎？');
  if(conn('fp')!=='p-fp'){tick();return say('按下去沒反應。…電源開關的線接到主機板了嗎？')}
  S.on=true;S.hung=0;S.mode='black';S.bios=[];S.fail=false;S.wantSetup=false;render();boot(++S.run).catch(()=>{})}
-/* ---------- PLAY.exe 當機：藍白畫面與暖開機 ---------- */
 let BS=null,bsGrace=0;
 function clearBS(){if(!BS)return;BS.lock=true;if(BS.timers){BS.timers.forEach(clearTimeout);BS.timers.clear()}BS=null}
 function playCrash(sn){if(!S.on)return;clearBS();S.run++;S.wait=null;S.lagU=0;scr.classList.remove('lag');try{tbo&&tbo.disconnect()}catch(_){}
@@ -3286,7 +3309,8 @@ const key=k=>new Promise(r=>{S.wait={k,r}}),keyAny=ks=>new Promise(r=>{S.wait={k
 const SEQS=['C,A,SCSI','CDROM,C,A','A,C,SCSI'];
 function drawSetup(){const L1=` ROM PCI/ISA BIOS (2A69KS2B)\n BIOS FEATURES SETUP\n AMARD SOFTWARE, INC.\n\n Virus Warning            : Disabled\n CPU Internal Cache       : Enabled\n External Cache           : Enabled\n Quick Power On Self Test : Enabled\n`,L2=`\n Swap Floppy Drive        : Disabled\n Boot Up Floppy Seek      : Enabled\n Boot Up NumLock Status   : On\n\n\n Enter : Change Value     F10 : Save & Exit Setup`;
  scr.innerHTML=`<div class="bios setup"><pre>${esc(L1)}<span class="hl">${esc(' Boot Sequence            : '+SEQS[S.seq].padEnd(10))}</span>${esc(L2)}</pre></div>`}
-function press(k){if(!S.on||S.hung)return;if(!kbOK())return say(conn('kbc')==='p-ms'?'鍵盤沒反應…接頭插對孔了嗎？':'鍵盤沒接，按什麼都沒用。');tone(300,.02,'square',.02);
+function press(k){if(!S.on||S.hung)return;if(!kbOK())return say(conn('kbc')==='p-ms'?'鍵盤沒反應…接頭插對孔了嗎？':'鍵盤沒接，按什麼都沒用。');if(!(S.mode==='w31'&&S.w31?.at==='setup'))tone(300,.02,'square',.02);
+ if(S.mode==='w31')return W31.key(k);
  if(S.wait&&(S.wait.k===k||Array.isArray(S.wait.k)&&S.wait.k.includes(k))){const w=S.wait;S.wait=null;w.r(k);return}
  if(S.mode==='bios'&&k==='Del'){if(S.fail){S.fail=false;S.wantSetup=true;S.bios=[];S.wait=null;setMode('bios');boot(++S.run).catch(()=>{})}else S.wantSetup=true;return}
  if(S.fail&&k==='Enter'){S.bios.push('DISK BOOT FAILURE, INSERT SYSTEM DISK AND PRESS ENTER');drawBios()}}
@@ -3314,15 +3338,15 @@ async function boot(k){const h=S.has,W=async ms=>{await sl(ms);if(k!==S.run)thro
  const fdOK=mounted('fdd')&&conn('fddc')==='p-fdd'&&conn('fddp')==='p-fddpw';if(!fdOK){await L('Floppy disk(s) fail (40)');await L('Press F1 to continue, DEL to enter SETUP');asmFault('post-floppy');await key('F1');await W(10)}
  await L('Verifying DMI Pool Data ............',900);let how=null;
  for(const d of SEQS[S.seq].split(',')){
-  if(d==='A'&&fdOK){seek(6);await W(1100);if(S.fdIn){await L('Non-System disk or disk error');await L('Replace and press any key when ready');S.wait=null;const kw=keyAny(['Enter','F1']);asmFault('post-nonsystem');await kw;await W(10)}}
+  if(d==='A'&&fdOK){seek(6);await W(1100);while(S.fdIn&&!(window.W31&&W31.boots())){await L('Non-System disk or disk error');await L('Replace and press any key when ready');S.wait=null;const kw=keyAny(['Enter','F1']);asmFault('post-nonsystem');await kw;seek(6);await W(700)}if(S.fdIn){how='fdd';break}}
   if(d==='C'&&ma){how='hdd';break}
   if(d==='CDROM'&&cd){seek(5);await W(900)}}
  if(!how){await L('');await L('DISK BOOT FAILURE, INSERT SYSTEM DISK AND PRESS ENTER');S.fail=true;asmFault('post-disk');return say(h.hdd&&!hp?'硬碟一點聲音都沒有…它有接上電源嗎？':h.hdd&&!ideTo('p-hdd')?'硬碟有在轉，但 BIOS 找不到它。排線呢？':'找不到能開機的硬碟？…翻翻手冊吧。')}
- S.cdOK=cd;S.src=how;
+ S.cdOK=cd;S.src=how;if(how==='fdd')return W31.start(k);
  await L('Starting Windoms 95...',800);
- setMode('splash');seek(14);await W(2000);seek(10);await W(1800);
- S.ms=conn('msc')==='p-ms';S.cdOK=cd;setMode('desk');buildDesk();chime()}
-function updKeys(){const k=$('#kk'),v=['bios','setup'].includes(S.mode)?'':'none';if(k.style.display===v)return;k.style.display=v;if(UI.full&&S.zoom&&document.body.classList.contains('crtport'))fit()}
+ await go95(W)}
+async function go95(W){setMode('splash');seek(14);await W(2000);seek(10);await W(1800);S.ms=conn('msc')==='p-ms';setMode('desk');buildDesk();chime()}
+function updKeys(){const k=$('#kk'),v=['bios','setup'].includes(S.mode)||S.mode==='w31'&&W31.keys()?'':'none';window.W31&&W31.chips();if(k.style.display===v)return;k.style.display=v;if(UI.full&&S.zoom&&document.body.classList.contains('crtport'))fit()}
 const UIK='1999-ui',FSZ=[[.9,'小'],[1,'標準'],[1.2,'大'],[1.4,'特大']];let UI={};try{UI=JSON.parse(localStorage.getItem(UIK)||'{}')||{}}catch(_){}
 if(UI.full===undefined)UI.full=matchMedia('(pointer:coarse) and (max-height:520px)').matches;
 if(typeof UI.full!=='boolean')UI.full=matchMedia('(pointer:coarse)').matches;if(!FSZ.some(f=>f[0]===UI.fs))UI.fs=1;
@@ -3331,7 +3355,7 @@ function uiApply(){document.body.classList.toggle('crtfull',UI.full);document.do
 function zoom(on){const fin=!on&&document.activeElement&&crt.contains(document.activeElement);S.zoom=on;crt.style.display=on?'flex':'none';document.body.classList.toggle('zoomed',!!on);if(fin)$('#bz0').focus({preventScroll:true});if(on){fit();updKeys()}else if(S.newCards.length)layoutHand()}
 // Safari 會把螢幕的 CSS zoom 在 iframe 內再套一次：這裡抵銷掉，讓 iframe 以 1:1 顯示
 function fit(){requestAnimationFrame(()=>{if(window.PL&&PL.refit)PL.refit()});const r=$('#stage').getBoundingClientRect(),port=UI.full&&r.height>r.width;document.body.classList.toggle('crtport',port);
- let h;if(port){const cb=$('#crtctl').getBoundingClientRect(),kb=$('#crtbar').getBoundingClientRect(),kv=$('#kk')&&$('#kk').style.display!=='none'&&kb.height>0,top=Math.max(0,cb.bottom-r.top)+6,bot=kv?Math.max(0,r.bottom-kb.top)+6:0,res=Math.max(top,bot);h=Math.min(r.width*.75,r.height-2*res)}else h=UI.full?Math.min(r.height,(r.width-120)*.75):Math.min((r.height-96)*.94,(r.width-60)*.75);h=Math.max(h,140);const lo=S.mode==='desk'&&h<470,SW=lo?640:800,SH=lo?480:600;scr.classList.toggle('lo',lo);scr.style.width=SW+'px';scr.style.height=SH+'px';scr.style.zoom=(h/SH).toFixed(4);scr.style.setProperty('--u','1')}
+ let h;if(port){const cb=$('#crtctl').getBoundingClientRect(),kb=$('#crtbar').getBoundingClientRect(),kv=$('#kk')&&$('#kk').style.display!=='none'&&kb.height>0,top=Math.max(0,cb.bottom-r.top)+6,bot=kv?Math.max(0,r.bottom-kb.top)+6:0,res=Math.max(top,bot);h=Math.min(r.width*.75,r.height-2*res)}else h=UI.full?Math.min(r.height,(r.width-120)*.75):Math.min((r.height-96)*.94,(r.width-60)*.75);const w3=S.mode==='w31';if(w3&&!UI.full){const c=$('#crtctl').getBoundingClientRect(),m=(r.width-2*(r.right-c.left)-56)*.75;if(h>m&&(r.height-h-94)/2<c.bottom-r.top)h=m}h=Math.max(h,140);const lo=S.mode==='desk'&&h<470,SW=lo||w3?640:800,SH=lo||w3?480:600;scr.classList.toggle('lo',lo);scr.style.width=SW+'px';scr.style.height=SH+'px';scr.style.zoom=(h/SH).toFixed(4);scr.style.setProperty('--u','1')}
 const scrZ=()=>parseFloat(scr.style.zoom)||1;
 
 /* ---------- 每一格 ---------- */
@@ -3382,7 +3406,7 @@ const curIt=()=>S.drag||S.sel;
 
 /* ---------- Windoms ---------- */
 let zt=10,wc=0,dw=null;
-function buildDesk(){if(S.zoom)fit();scr.innerHTML=`<div class="dt" id="dt"><div class="ics">${[['comp','我的電腦','comp'],['net','網路上的芳鄰','hood'],['dun','連線到 HiiNet','dial'],['ie','Internet<br>Exploder','ie'],['bin','資源回收筒','bin'],['play',LZ('開始大逃亡.exe','Start Button Panic.exe'),'play']].map(([k,n,o])=>`<button class="ic" data-o="${o}">${ico(k)}<span>${n.replace(/\.(?=[A-Z]{3}$)/i,'<wbr>.')}</span></button>`).join('')}</div><div class="tb"><button class="bv st" data-o="start">${ico('logo')}開始</button><div class="tbw" id="tbw" role="toolbar" aria-label="工作列"></div><button class="ntr" id="ntr" type="button" data-o="netst" hidden>${ico('net')}</button><span class="clk" id="clk"></span></div></div>`;clk();netTray();netLoad();tbo?.disconnect();tbo=new MutationObserver(tbu);tbo.observe($('#dt'),{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});tbu();
+function buildDesk(){if(S.zoom)fit();window.W31&&W31.seen();scr.innerHTML=`<div class="dt" id="dt"><div class="ics">${[['comp','我的電腦','comp'],['net','網路上的芳鄰','hood'],['dun','連線到 HiiNet','dial'],['ie','Internet<br>Exploder','ie'],['bin','資源回收筒','bin'],['play',LZ('開始大逃亡.exe','Start Button Panic.exe'),'play']].map(([k,n,o])=>`<button class="ic" data-o="${o}">${ico(k)}<span>${n.replace(/\.(?=[A-Z]{3}$)/i,'<wbr>.')}</span></button>`).join('')}</div><div class="tb"><button class="bv st" data-o="start">${ico('logo')}開始</button><div class="tbw" id="tbw" role="toolbar" aria-label="工作列"></div><button class="ntr" id="ntr" type="button" data-o="netst" hidden>${ico('net')}</button><span class="clk" id="clk"></span></div></div>`;clk();netTray();netLoad();tbo?.disconnect();tbo=new MutationObserver(tbu);tbo.observe($('#dt'),{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});tbu();
  if(!S.ms){msg('Windoms','找不到滑鼠。請關閉電腦，檢查滑鼠連接線後再重新開機。',true);say('滑鼠沒反應。…開機前沒接好，Windoms 就認不出來。')}
  else say('Windoms 開機完成。');render();asmDoneChk();if(!S.ms)asmFault('post-mouse')}
 let tbo=null;
@@ -3402,12 +3426,30 @@ function win(id,title,body,cls=''){let w=document.getElementById('w-'+id);if(w){
 function msg(t,x,block,kind){dlgSfx(kind||(block?'stop':'info'));const w=win('m'+(++wc),t,`<div class="mg"><span class="mi">!</span><p>${x}</p></div>${block?'':'<div class="ok"><button class="bv" data-x>確定</button></div>'}`,'dlg');if(block){const b=document.createElement('div');b.className='blk';w.before(b);w.querySelector('[data-x]').remove()}return w}
 const fg=a=>`<div class="fg">${a.map(([k,n,o])=>`<button class="fi" data-o="${o}">${ico(k)}<span>${n}</span></button>`).join('')}</div>`;
 const note=(id,t,x)=>win(id,t+' - 記事本',`<pre class="np">${esc(x)}</pre>`);
+const kbGate=i=>{i.addEventListener('beforeinput',e=>{if(!kbOK()){e.preventDefault();say('鍵盤沒接，按什麼都沒用。')}});i.autocomplete='off';i.spellcheck=false;i.autocapitalize='off';i.setAttribute('autocorrect','off')};
+function runWin(){const had=document.getElementById('w-run'),w=win('run','執行','<div class="mg"><p>輸入程式的名稱，Windoms 會為您開啟。</p></div><label class="runl"><span>開啟：</span><input type="text" maxlength="60"></label><div class="ok"><button class="bv" data-go>確定</button><button class="bv" data-x>取消</button></div>','dlg'),i=w.querySelector('input');
+ if(!had){kbGate(i);const go=()=>{const v=i.value.trim();if(!v)return;w.remove();if(/^command(\.com)?$/i.test(v))return openT('mdos');msg(LZ('執行','Run'),LZ(`找不到檔案「${esc(v)}」。`,`Cannot find the file "${esc(v)}".`),false,'error')};w.querySelector('[data-go]').onclick=go;i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&kbOK()){e.preventDefault();e.stopPropagation();go()}}}
+ i.focus({preventScroll:true});return w}
+function dosWin(){const had=document.getElementById('w-mdos'),w=win('mdos','M-DOS 終端','<div class="dosw" data-noi18n><pre></pre><label><span>C:\\WINDOMS&gt;</span><input type="text" maxlength="60" aria-label="M-DOS"></label></div>'),i=w.querySelector('input');
+ if(!had){kbGate(i);const pre=w.querySelector('pre'),box=w.querySelector('.dosw');let L=['Minisoft(R) Windoms 95','   (C)Copyright Minisoft Corp 1981-1996.',''];const draw=()=>{pre.textContent=L.slice(-200).join('\n')+(L.length?'\n':'');box.scrollTop=box.scrollHeight};draw();
+  box.addEventListener('click',()=>{if(!String(getSelection()))i.focus({preventScroll:true})});
+  i.onkeydown=e=>{if(e.key!=='Enter'||e.isComposing||!kbOK())return;e.preventDefault();e.stopPropagation();const raw=i.value,c=raw.trim().toLowerCase().replace(/\.(exe|com)$/,'');i.value='';L.push('C:\\WINDOMS>'+raw);
+   if(c==='exit'){w.remove();render();return}
+   if(c==='win'&&window.W31&&W31.installed()){draw();return W31.toWin()}
+   if(c==='cls')L=[];else if(c==='ver')L.push('','Windoms 95. [Version 4.00.1111]','');else if(c==='dir')L.push('',' Volume in drive C is WINDOMS95',' Directory of C:\\WINDOMS','','COMMAND  COM','WIN      COM','SYSTEM       <DIR>','        3 file(s)','');else if(c)L.push('Bad command or file name','');draw()}}
+ i.focus({preventScroll:true});return w}
+const SMENU=[['prog',0,'程式集','Programs','P'],['fav',1,'我的最愛','Favorites','A'],['doc',2,'文件','Documents','D'],['set',3,'設定','Settings','S'],['find',4,'尋找','Find','F'],['nf',5,'說明','Help','H'],['run',6,'執行','Run','R'],['shut',7,'關機','Shut Down','U']];
+const SSUB={prog:[['ie',10,'Internet Exploder','Internet Exploder'],['mdos',9,'M-DOS 終端','M-DOS Prompt'],['play',15,'開始大逃亡','Start Button Panic']],fav:[['ie',10,'奇檬站','Kimoji']],doc:[['nf',-1,'（空的）','(Empty)']],set:[['nf',11,'控制台','Control Panel'],['nf',12,'印表機','Printers']],find:[['nf',4,'檔案或資料夾...','Files or Folders...'],['nf',14,'電腦...','Computer...']]};
+const smi=(i,s)=>i<0?'':`<i style="background-image:url(${window.W31A?.[s?'starts':'start']||''});background-position:${i%4/3*100}% ${(i>>2)/3*100}%"></i>`;
+function smSub(o,focus){const m=$('#sm');if(!m)return;const P=m.querySelector('.its'),had=P.querySelector(':scope>.smf');if(had&&had.dataset.k===o){if(focus)had.querySelector('button').focus({preventScroll:true});return}had?.remove();P.querySelectorAll('.sub').forEach(b=>b.classList.toggle('open',b.dataset.o===o));if(!o)return;
+ const b=P.querySelector(`[data-o="${o}"]`),f=document.createElement('div');f.className='smf';f.dataset.k=o;f.innerHTML=SSUB[o].map(([k,i,zh,en])=>`<button data-o="${k}"${i<0?' aria-disabled="true" class="none"':''}>${smi(i,1)}<span>${LZ(zh,en)}</span></button>`).join('');P.appendChild(f);f.style.top=Math.max(0,Math.min(b.offsetTop-3,P.offsetHeight-f.offsetHeight))+'px';if(focus)f.firstChild.focus({preventScroll:true})}
 function openT(o){const r=open(o),w=r;if(w&&w.classList&&w.classList.contains('w')&&!w.classList.contains('dlg'))w.dataset.o=o;save();return w}
 function open(o){const nf=()=>{};// 沒有功能的項目：按了沒反應
  if(o==='nf')return;
  if(o==='play'){if(window.PL)PL.open();return}
- if(o==='start'){const m=$('#sm');if(m)return m.remove();const d=document.createElement('div');d.className='sm';d.id='sm';d.innerHTML=`<div class="side">Windoms 95</div><div class="its"><button data-o="prog" aria-haspopup="true" class="sub">程式集</button>${['設定','說明','執行…'].map(n=>`<button data-o="nf">${n}</button>`).join('')}<button data-o="shut">關機…</button></div>`;return $('#dt').appendChild(d)}
- if(o==='prog'||o==='acc'){const m=$('#sm');if(!m)return;const b=m.querySelector(`[data-o="${o}"]`),P=b.parentElement,had=P.querySelector(':scope > .smf');if(had)had.remove();const f=document.createElement('div');f.className='smf';f.innerHTML=o==='prog'?'<button data-o="acc" aria-haspopup="true" class="sub">附屬應用程式</button>':'<button data-o="dial">連線到 HiiNet</button>';f.style.top=b.offsetTop+'px';P.appendChild(f);return f.firstChild.focus({preventScroll:true})}
+ if(o==='start'){const m=$('#sm');if(m)return m.remove();const d=document.createElement('div');d.className='sm';d.id='sm';d.dataset.noi18n='';d.innerHTML=`<div class="side"><b>Windoms</b>95</div><div class="its">${SMENU.map(([k,i,zh,en,u])=>(k==='shut'?'<hr>':'')+`<button data-o="${k}"${SSUB[k]?' aria-haspopup="true" class="sub"':''}>${smi(i)}<span>${LZ(`${zh}(<u>${u}</u>)`,en.replace(u,`<u>${u}</u>`))}${k==='run'||k==='shut'?'...':''}</span></button>`).join('')}</div>`;
+  d.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.its>button');if(!b)return;if(b.classList.contains('sub'))smSub(b.dataset.o);else smSub(null)});return $('#dt').appendChild(d)}
+ if(SSUB[o])return smSub(o,true);
  $('#sm')?.remove();
  if(o==='ie')return ieOpen();if(o==='dun')o='dial';if(o==='dial'||o==='hood'||o==='netst')return netOpen(o);
  if(o==='comp')return win('comp','我的電腦',fg([['A','3.5 磁碟 (A:)','A'],['C','本機磁碟 (C:)','C'],...(S.has.cdrom?[['D','光碟機 (D:)','D']]:[])]));
@@ -3418,6 +3460,8 @@ function open(o){const nf=()=>{};// 沒有功能的項目：按了沒反應
  if(o==='config')return note('cf','CONFIG.SYS','DEVICE=C:\\WINDOMS\\HIMEM.SYS\nFILES=40\nBUFFERS=30');
  if(o==='shut'){if(!$('#w-sd'))dlgSfx('question');}if(o==='shut')return win('sd','關閉 Windoms','<div class="mg"><span class="mi">?</span><p>確定要關閉電腦嗎？</p></div><div class="ok"><button class="bv" data-o="shutyes">是</button><button class="bv" data-x>否</button></div>','dlg');
  if(o==='shutyes'){sfxStop(['question'],20);sfxStop(null,60);sfx('shutdown');S.mode='shut';scr.innerHTML='<div class="sh">正在結束 Windoms…</div>';render();const k=S.run;setTimeout(()=>{if(k===S.run){setMode('shut');say('回到桌前，按下主機的電源鍵。')}},1800);return}
+ if(o==='mdos')return dosWin();
+ if(o==='run')return runWin();
  if(o==='docs')return win('docs','我的文件','<div class="fg"><span class="emp">這個資料夾是空的。</span></div>');
  if(o.startsWith('f:'))return openDir(o.slice(2));
  if(o.startsWith('t:')){const k=o.slice(2);return TXT[k]!==undefined?note('t'+k,TXN[k],TXT[k]):nf()}
@@ -3592,7 +3636,7 @@ function childAt(h){const k=curN(),po=NODES[k].o;let best=null,bv=1e9;for(const 
 function clickAt(x,y){if(window.PEN&&PEN.click(x,y))return;if(driveClick(x,y))return;if(S.sel&&apply(S.sel,hovFor(S.sel,x,y))){S.hov=null;return}
  if(curN()==='root'&&calCan()&&calHit(x,y,calPT==='touch')){calEnter('desk');return}
  const h=hitAt(x,y),k=curN();if(!h){if(k!=='root')popF();return}
- {let o=h.object;while(o){const a=o.userData.act;if(a&&(k!=='root'||a==='eject'||a==='fdeject'||a==='takedisc'||a==='power'||a==='reset'||a==='mpwr'||a==='parcel'))return act(a);o=o.parent}}
+ {let o=h.object;while(o){const a=o.userData.act;if(a&&(k!=='root'||a==='eject'||a==='fdeject'||a==='takedisc'||a==='power'||a==='reset'||a==='mpwr'||a==='parcel'||a==='w31box'))return act(a);o=o.parent}}
  const ch=childAt(h);if(ch)pushF(ch)}
 function tearEnds(){const a=cbox.localToWorld(V(-BXW/2,TY,0)),b=cbox.localToWorld(V(BXW/2,TY,0));return[scrPos(a),scrPos(b)]}
 function tearStart(e){if(S.intro!==1||S.title||S.torn)return;const[A,B]=tearEnds(),tp=S.tp||0,P=[A[0]+(B[0]-A[0])*tp,A[1]+(B[1]-A[1])*tp];
@@ -3626,7 +3670,7 @@ function dragUpd(){const d=S.cd;if(!d)return;const p=dragPos(d.x,d.y),oh=overHan
  S.hov=oh?null:hovFor(d.id,d.x,d.y);}
 const DHT=$('#dhint');function dHint(h,x,y){const DH=DHT;if(!h){DH.classList.remove('on');return}DH.textContent=h.ok?LZ('✓ 放開安裝','✓ Release to install'):LZ('× 無法安裝','× Can\'t install here');DH.classList.toggle('bad',!h.ok);DH.classList.add('on');const w=DH.offsetWidth,hh=DH.offsetHeight;DH.style.left=Math.max(8+w/2,Math.min(innerWidth-8-w/2,x))+'px';DH.style.top=Math.max(8+hh,y-20)+'px'}
 function startCardDrag(){const d=S.cd;d.drag=true;S.sel=null;modFlip(d.id);const c=cabOf(d.id);
- if(!c){const src=PILE[d.id];gObj=src.clone();gObj.position.set(0,0,0);gObj.scale.setScalar(1);gObj.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(gObj),z=b.getSize(V(0,0,0));gSize=Math.max(z.x,z.y,z.z)||1;
+ if(!c){const src=PILE[d.id]||W31.mesh(d.id);gObj=src.clone();gObj.position.set(0,0,0);gObj.scale.setScalar(1);gObj.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(gObj),z=b.getSize(V(0,0,0));gSize=Math.max(z.x,z.y,z.z)||1;
   const ctr=b.getCenter(V(0,0,0));const wrap=new THREE.Group();gObj.position.sub(ctr);wrap.add(gObj);gObj=wrap;gObj.traverse(o=>{o.visible=true;o.userData={drag:1,noPick:1}});scene.add(gObj)}
  nz(.08,1800,.8,.3);layoutHand();dragUpd()}
 function endCardDrag(x,y){const d=S.cd;S.cd=null;dHint(null);const c=cabOf(d.id),h=overHand(y)?null:S.hov;S.hov=null;if(gObj){scene.remove(gObj);gObj=null}if(c)c.drag=null;
@@ -3985,11 +4029,14 @@ INTRO.onclick=e=>{if(e&&e.target&&!e.target.closest('button,a,[role=button]')&&c
 {let d0=null,ht=0;const dg=$('#intro-drag'),hide=()=>dg.classList.remove('on');
  cv.addEventListener('pointerdown',e=>{d0=S.intro===1&&!S.title&&!S.torn?{x:e.clientX,y:e.clientY,tp:S.tp||0}:null;hide()});
  cv.addEventListener('pointerup',e=>{if(!d0||S.torn)return;if((S.tp||0)-d0.tp<.02&&Math.hypot(e.clientX-d0.x,e.clientY-d0.y)<12){const[A,B]=tearEnds();dg.style.setProperty('--x',(A[0]+B[0])/2+'px');dg.style.setProperty('--y',Math.max(A[1],B[1])+'px');dg.classList.add('on');clearTimeout(ht);ht=setTimeout(hide,2800)}d0=null})}
-function makeArt(){const R2=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R2.outputEncoding=THREE.sRGBEncoding;R2.setPixelRatio(1);R2.setSize(192,144,false);scene.environment=null;const sc=new THREE.Scene();sc.add(new THREE.AmbientLight(0xc4ccdc,.85));const L=new THREE.DirectionalLight(0xfff0d8,1.1);L.position.set(2,4,3);sc.add(L);const ac2=new THREE.PerspectiveCamera(30,96/72,.05,50);
+function artRig(){const E0=scene.environment,R2=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R2.outputEncoding=THREE.sRGBEncoding;R2.setPixelRatio(1);R2.setSize(192,144,false);scene.environment=null;const sc=new THREE.Scene();sc.add(new THREE.AmbientLight(0xc4ccdc,.85));const L=new THREE.DirectionalLight(0xfff0d8,1.1);L.position.set(2,4,3);sc.add(L);const ac2=new THREE.PerspectiveCamera(30,96/72,.05,50);
  const shot=(o,id)=>{o.position.set(0,0,0);sc.add(o);o.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(o),c=b.getCenter(V(0,0,0)),r=b.getSize(V(0,0,0)).length()/2||1;o.position.sub(c);ac2.position.set(r*1.6,r*1.55,r*2.6);ac2.lookAt(0,0,0);R2.setClearColor(0,0);R2.render(sc,ac2);ART[id]=R2.domElement.toDataURL();sc.remove(o)};
+ return{shot,done(){R2.dispose();if(E0)scene.environment=E0}}}
+function cardShot(L){const{shot,done}=artRig();L.forEach(([o,id])=>shot(o,id));done()}
+function makeArt(){const{shot,done}=artRig();
  ORDER.forEach(id=>{if(!PILE[id]){const g=pgr(mkDisc(.32,.012));g.children[0].material=[mat('#c6ceda'),DXP,DBOT];g.rotation.set(.03,0,0);return shot(g,id)}const o=PILE[id].clone();o.traverse(m=>m.visible=true);o.rotation.copy(PILE[id].rotation);shot(o,id)});
  [...CAB,{id:'pcord#wall',type:'wall',col:'#2a2a2a',r:.045}].forEach(c=>{const g=new THREE.Group(),k=pkOf(c),[w,h,d,col]=PLUG[k],rj=/^rj/.test(k);const pl=new THREE.Mesh(plugGeo(k),plugMat(k,col||c.pc));g.add(pl);const L0=rj?.16:Math.max(.3,Math.max(w,h)*.9),cur=new THREE.CatmullRomCurve3([V(-.08,-L0*.5,-d/2-L0),V(-.02,-L0*.15,-d/2-L0*.5),V(0,0,-d/2-.04)]);g.add(new THREE.Mesh(new THREE.TubeGeometry(cur,12,rj?.014:Math.max(c.r,.03),6,false),mat(c.col)));g.rotation.set(.15,.15,0);shot(g,'c:'+c.id)});
- R2.dispose()}
+ done()}
 function fixZ(){scene.updateMatrixWorld(true);const L=[],ax=['x','y','z'];
  scene.traverse(o=>{if(!o.isMesh||o.userData.noFix||o.userData.slot||o.userData.plug||o.userData.cabB||o.userData.cabF||o.userData.ring||!o.geometry||o.geometry.type!=='BoxGeometry')return;const e=o.matrixWorld.elements,al=[0,1,2].every(c=>[0,1,2].filter(r=>Math.abs(e[c*4+r])>1e-4).length===1);if(!al)return;L.push(o)});
  const box=o=>new THREE.Box3().setFromObject(o);let n=0;
@@ -4016,7 +4063,7 @@ function fanRoar(ms){if(!fan||!ac)return;const t=ac.currentTime,d=ms/1000,{g,f,o
 function lagFor(ms){S.lagU=performance.now()+ms;scr.classList.add('lag');setTimeout(()=>{if(performance.now()>=S.lagU)scr.classList.remove('lag')},ms+60)}
 function heatReset(){if(!S.on)return;S.mode='black';S.bios=[];S.fail=false;S.wantSetup=false;S.wait=null;S.hung=0;clearInterval(loopT);loopT=null;S.lagU=0;scr.classList.remove('lag');scr.innerHTML='';updKeys();render();
  const k=++S.run;setTimeout(()=>{if(S.on&&k===S.run){render();boot(++S.run).catch(()=>{})}},900)}
-function heatTick(){const risky=!S.has.paste||conn('fan')!=='p-fan';if(!S.on||S.hung||!risky||!['desk','bios','splash','setup'].includes(S.mode)){HEAT.t=0;return}const now=performance.now();
+function heatTick(){const risky=!S.has.paste||conn('fan')!=='p-fan';if(!S.on||S.hung||!risky||!['desk','bios','splash','setup','w31'].includes(S.mode)){HEAT.t=0;return}const now=performance.now();
  if(!HEAT.t){HEAT.t=now+25000+Math.random()*25000;return}if(now<HEAT.t)return;HEAT.t=0;if(Math.random()<.5){hang();asmFault('post-heat')}else heatReset()}
 setInterval(heatTick,1000);
 {const D=900,hold=e=>{if(e.__lag||!S.lagU||performance.now()>S.lagU||window.PL&&PL.active())return false;if(e.type.startsWith('key')&&!S.zoom)return false;e.stopImmediatePropagation();e.preventDefault();return true};
@@ -4168,7 +4215,7 @@ if(location.hash==='#dev')Object.assign(window,{__calE:calEnter,__calX:calExit,_
 /* ---------- 自動存檔 ---------- */
 function snap(){if(S.intro||S.title)return null;const wins=S.on&&['desk','dos'].includes(S.mode)?[...document.querySelectorAll('#dt .w[data-o]')].map(w=>[w.dataset.o,w.style.left,w.style.top,w.classList.contains('min')?1:0]):[];
  return JSON.stringify({v:1,asm:1,has:S.has,ram:S.ram,jumper:S.jumper,cdj:S.cdj,seq:S.seq,lev:S.lev,cpuLk:S.cpuLk,clip:S.clip,tray:S.tray,disc:S.disc,fdIn:S.fdIn,pcEnd:S.pcEnd||null,pcAt:S.pcAt||null,dealt:[...S.dealt],ports:Object.fromEntries(CAB.map(c=>[c.id,c.port||null])),tw:S.tw,mount:{...S.mount},
-  on:S.on,mode:S.mode==='bsod'?'desk':S.mode,zoom:S.zoom,ms:!!S.ms,cdOK:!!S.cdOK,wins,muted,hideCab:!!S.hideCab,mdm:S.mdm,net:{on:NET.st==='on'}})}
+  on:S.on,mode:S.mode==='bsod'?'desk':S.mode,zoom:S.zoom,ms:!!S.ms,cdOK:!!S.cdOK,wins,muted,hideCab:!!S.hideCab,mdm:S.mdm,net:{on:NET.st==='on'},w31:S.w31||null})}
 function save(){if(noSave)return;const j=snap();if(j&&j!==lastSave){try{localStorage.setItem(SK,j);lastSave=j}catch(_){}}}
 setInterval(save,700);// 另一個分頁拆了電腦／清除存檔（存檔被刪除）：這個分頁也停止存檔並重新載入，免得把舊進度寫回去
 addEventListener('storage',e=>{if(e.key!==SK)return;if(e.newValue===null){noSave=true;location.reload()}else lastSave=e.newValue});addEventListener('pagehide',save);addEventListener('visibilitychange',()=>{if(document.hidden)save()});
@@ -4186,24 +4233,26 @@ function restore(d){
    if(!d.tw&&pt&&PB[pt]){if(pt===T.mon){const f=Object.keys(PB).find(k=>T.far.test(k)&&PB[k].type===T.farT&&!Object.values(d.ports).includes(k));if(f)t={end:'far',at:f}}else if(T.far.test(pt))t={end:'mon',at:T.mon}}}
   if(t)setTw(c,t.end,t.at)}
  CAB.forEach(c=>{c.port=d.ports&&d.ports[c.id]||null;if(c.port&&(!PB[c.port]||PB[c.port].type!==c.type))c.port=null;c.drag=null;c.key=''});
- S.disc=null;S.dealt.delete('cd');S.fdIn=false;S.dealt.delete('fd')
+ S.disc=null;S.dealt.delete('cd');S.fdIn=false;S.dealt.delete('fd');S.w31=d.w31||null;window.W31&&W31.restored();
  if(d.hideCab&&!S.hideCab)$('#bcab').click();
  if(d.muted){vol=0;const r=$('#vol');if(r)r.value=0;try{localStorage.setItem('1999-vol','0')}catch(_){}}muted=false;if(mg)mg.gain.value=gv();sndLbl();
  for(const id in PILE)PILE[id].visible=false;cbox.visible=false;tapeG.visible=false;S.torn=1;S.intro=0;S.introFoc=false;S.fopen=1;S.fo=1.6;document.body.classList.remove('intro');
  resize();{const[t,g]=camGoal();cam.position.copy(g);camLook.copy(t);cam.lookAt(t)}fgCompute();renderTray();render();
  if(!d.on)return;
  if(!(pcPow()&&conn('atx')==='p-atx'))return;
+ if(d.mode==='w31'&&window.W31){S.on=true;S.run++;fanOn(true);S.ms=d.ms;S.cdOK=d.cdOK;W31.resume(S.run);updKeys();render();if(screenOK()){crtOn();if(d.zoom)zoom(true)}return}
  if(d.mode==='desk'||d.mode==='dos'){S.on=true;S.run++;fanOn(true);S.ms=d.ms;S.cdOK=d.cdOK;
   S.mode='desk';if(d.net&&d.net.on&&netLink())netUp();SX.quiet=1;try{buildDesk()}finally{SX.quiet=0}fanQuiet();
   (d.wins||[]).filter(([o])=>!(typeof o==='string'&&o.startsWith('f:')&&!FS[o.slice(2)])).forEach(([o,l,t,m])=>{const w=openT(o);if(w&&w.style){if(l||t){w.style.transform='none';w.dataset.mv='1'}if(l){w.style.right='auto';w.style.left=l}if(t)w.style.top=t;if(m)w.classList.add('min')}});
   updKeys();render();if(screenOK()){crtOn();if(d.zoom)zoom(true)}return}
  power()}
 if(location.hash==='#dev')window.__t={NET,PEER,peerBeat,peerDraw,netDial,setMdm,NB,netLoad,netEnd,mdPow,mdLan,mdLine,mdLed,openT,fanG:()=>fan?[+fan.g.gain.value.toFixed(4),+fan.og.gain.value.toFixed(4),fan.base]:null,sfx,sfxStop,sfxRender,sfxRenderMix,SFXD,SX,SXK,dlgSfx,cam,tcam,camLook,canPlace,ideState,ledPC:()=>ledP.material.color.getHexString(),gv,mgG:()=>mg?mg.gain.value:null,showPg,pgsF:()=>pgs,titleGo,installDrive,screwIn,driveClick,holeAt,SCR,RINGS,driveCage,DRIVE_MOUNT,driver,fixCam,pushCam,sideP,sideIn,cov1,cov3,PT,mounted,popOff,save,snap,finishTear,renderTray,setTear,cbox,tapeG,S,PILE,Z,IT,place,apply,act,power,zoom,render,pushF,popF,autoBuild,mono,cam,scene,scrPos,MTW,setTw,mOn,vgaOK,CAB,PB,plugIn,unplug,press,cardIds,NODES,heatReset,hang,setSpkVol,knob,resetView,curN,conn,setPcEnd,SO,camGoal};
-// PLAY.exe 與牆上錦旗（play.js）使用的內部介面
-window.__G={ren,renB,sfx,sfxStop,playCrash,restartAfterPlayCrash,WI,R,ico,S,esc,tick,clack,tone,nz,viaSpk,calInfo,zoom,get tbo(){return tbo},tbu,clk,scrZ,$,T2,sm,prop,grp,BACKD,scene,cam,rc,setNdc,scrPos,V,PI,cv,CAL,MODALS,setM,curN};
+window.__G={ren,renB,sfx,sfxStop,playCrash,restartAfterPlayCrash,WI,R,ico,S,esc,tick,clack,tone,nz,viaSpk,calInfo,zoom,get tbo(){return tbo},tbu,clk,scrZ,$,T2,sm,prop,grp,BACKD,scene,cam,rc,setNdc,scrPos,V,PI,cv,CAL,MODALS,setM,curN,SO,flop,Z,IT,REQ,ART,cardShot,PILE,save,render,renderTray,layoutHand,hand,act,setMode,updKeys,fit,go95,heatReset,sl,seek,fanOn,crtOn,netLoad,NB,SFXD,SXK,sxBuf,dlgSfx,mounted,kbOK,bx,bxF,tmat,mat,burst,GOLD,UI,FS,LZ,get ac(){return ac},get mg(){return mg},get man(){return $('#man').classList.contains('open')}};
 }
 </script>
 <script src="pen-glyphs.js"></script>
 <script src="play.js"></script>
+<script src="w31-assets.js"></script>
+<script src="w31-games.js"></script><script src="w31.js"></script>
 </body>
 </html>
