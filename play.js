@@ -24,10 +24,15 @@ function awNorm(g,map){const E={};if(g&&g.earned&&typeof g.earned==='object')for
  const ks=Object.keys(E).map(Number);let sel=key(g&&g.selected);if(!E[sel])sel=ks.length?Math.max(...ks):null;
  const ld=key(g&&g.lastDifficulty);return{v:2,games:{play:{selected:sel,lastDifficulty:AWARD_KEYS.includes(ld)?ld:30,earned:E}}}}
 let awMig=false;
+const MINI={calc:[4,7,10],sol:[1,2,3,4]};
+function awMini(a,games){for(const k in MINI){const g=games&&games[k],E={};for(const T of MINI[k]){const e=g&&g.earned&&g.earned[T];if(okDate(e))E[T]={month:e.month,day:e.day}}
+ const ks=Object.keys(E).map(Number);a.games[k]={selected:ks.includes(g&&g.selected)?g.selected:ks.length?Math.max(...ks):null,earned:E}}return a}
+function awGrant(k,v){const g=AW.games[k],C=calInfo();let top=null;for(const T of MINI[k])if(T<=v&&!g.earned[T]){g.earned[T]={month:C.month,day:C.day};top=T}
+ if(top){g.selected=top;awSave();try{window.PEN&&PEN.refresh()}catch(_){}}return top}
 function awLoad(){const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(_){return null}};
- const v2=rd(AK);if(v2&&v2.v===2&&v2.games&&v2.games.play&&typeof v2.games.play==='object'){awMig=false;return awNorm(v2.games.play,{30:30,60:60,120:120})}
- const v1=rd(OLD_AK);if(v1&&v1.v===1&&v1.games&&v1.games.play&&typeof v1.games.play==='object'){awMig=true;return awNorm(v1.games.play,MIGRATE)}
- awMig=false;return awNorm(null,{})}
+ const v2=rd(AK);if(v2&&v2.v===2&&v2.games&&v2.games.play&&typeof v2.games.play==='object'){awMig=false;return awMini(awNorm(v2.games.play,{30:30,60:60,120:120}),v2.games)}
+ const v1=rd(OLD_AK);if(v1&&v1.v===1&&v1.games&&v1.games.play&&typeof v1.games.play==='object'){awMig=true;return awMini(awNorm(v1.games.play,MIGRATE))}
+ awMig=false;return awMini(awNorm(null,{}))}
 let AW=awLoad(),awOK=true;
 function awSave(){try{localStorage.setItem(AK,JSON.stringify(AW));awOK=true}catch(_){awOK=false}return awOK}
 if(awMig)awSave();
@@ -641,7 +646,7 @@ if(location.hash==='#dev'){P.devNoAW=true;
   allowAW:on=>{P.devNoAW=!on},noHit:on=>{P.devNoHit=!!on},
   stop:()=>{cancelAnimationFrame(P.raf);P.st='devshot'},
   AW:()=>AW,awSave,awLoad:()=>{AW=awLoad();return AW}}}
-PL._aw={get:()=>AW,save:awSave,reload:()=>{AW=awLoad()},G};
+PL._aw={grant:awGrant,get:()=>AW,save:awSave,reload:()=>{AW=awLoad()},G};
 })();
 /* ---------- 牆上的錦旗 ----------
    書法字形：LXGW WenKai TC（霞鶩文楷 TC）v1.530，Copyright 2024 LXGW，
@@ -650,9 +655,23 @@ PL._aw={get:()=>AW,save:awSave,reload:()=>{AW=awLoad()},G};
 'use strict';
 if(typeof THREE==='undefined'||typeof PEN_G==='undefined'||!window.__G)return;
 const{WI,R,ico,S,esc,tick,clack,tone,nz,viaSpk,calInfo,zoom,tbu,clk,scrZ,$,T2,sm,prop,grp,BACKD,scene,cam,rc,setNdc,scrPos,V,PI,cv,CAL,MODALS,setM,curN}=window.__G||{};
-const COL={30:{b:'#008343',l:'#13A05A',d:'#005D31',aw:'季'},60:{b:'#282CC7',l:'#4248E8',d:'#151A91',aw:'亞'},120:{b:'#D92B28',l:'#F34235',d:'#A5191D',aw:'冠'}};
-const SEED={30:60,60:120,120:180};
-const INK='#FFFDF2',ORDER=[30,60,120],PEN_TXT='開始按鈕在工作列閃躲惡意程式',PEN_OLD='開始按鈕在工作列閃躲錯誤視窗';
+const START='開始按鈕在工作列閃躲惡意程式',SNAKE='由小到大吃齊花色化為龍',ABACUS=n=>`三十秒內撥珠答對${n}題`;
+const flag=(b,l,d,big,side,seed,name,how)=>({b,l,d,big,side,seed,name,how});
+const FLAGS={
+ play:{title:['開始大逃亡','Start Button Panic'],about:'The Start button dodges malicious programs on the taskbar.',tiers:{
+  30:flag('#008343','#13A05A','#005D31','季軍',START,60,['季軍','Third Place'],['第 3 關','Stage 3']),
+  60:flag('#282CC7','#4248E8','#151A91','亞軍',START,120,['亞軍','Second Place'],['第 4 關','Stage 4']),
+  120:flag('#D92B28','#F34235','#A5191D','冠軍',START,180,['冠軍','First Place'],['第 5 關','Stage 5'])}},
+ calc:{title:['小算盤','Abacus'],about:'Move the beads to answer within 30 seconds.',tiers:{
+  4:flag('#007C7C','#149A98','#00565A','巧算',ABACUS('四'),204,['巧算','Quick Fingers'],['答對 4 題','4 correct']),
+  7:flag('#6A2A9A','#8644B8','#47186C','妙算',ABACUS('七'),207,['妙算','Sharp Mind'],['答對 7 題','7 correct']),
+  10:flag('#8E1B3A','#AE3152','#5F0E24','神算',ABACUS('十'),210,['神算','Abacus Master'],['答對 10 題','10 correct'])}},
+ sol:{title:['接龍','Solitaire'],about:'Eat a suit from low to high and become a dragon.',tiers:{
+  1:flag('#1C8F1C','#35AD30','#0F6412','潛龍',SNAKE,301,['潛龍','Hidden Dragon'],['完成 1 條龍','1 dragon']),
+  2:flag('#E06A00','#F58A20','#A84B00','見龍',SNAKE,302,['見龍','Rising Dragon'],['完成 2 條龍','2 dragons']),
+  3:flag('#D3161A','#EE3A34','#9A0C12','躍龍',SNAKE,303,['躍龍','Leaping Dragon'],['完成 3 條龍','3 dragons']),
+  4:flag('#345B80','#4A769F','#22405C','飛龍',SNAKE,304,['飛龍','Flying Dragon'],['完成 4 條龍','4 dragons'])}}};
+const INK='#FFFDF2';
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mul=seed=>{let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
 const P2={};const path=ch=>P2[ch]||(P2[ch]=new Path2D(PEN_G[ch]));
@@ -660,7 +679,7 @@ function glyph(x,ch,cx,cy,sz,al,dil){if(!PEN_G[ch])return;x.save();x.globalAlpha
 function group(x,s,cx,cy,sz,al){const n=s.length,adv=.6*sz;[...s].forEach((c,i)=>glyph(x,c,cx+(i-(n-1)/2)*adv,cy,sz,al))}
 const outline=x=>{x.beginPath();x.moveTo(0,0);x.lineTo(360,0);x.lineTo(360,480);x.lineTo(180,535);x.lineTo(0,480);x.closePath()};
 /* 旗面圖稿：360×540 邏輯座標 */
-function drawCloth(x,T,date){const C=COL[T],R=mul(0x1999+SEED[T]);
+function drawCloth(x,C,date){const R=mul(0x1999+C.seed);
  x.save();outline(x);x.clip();
  x.fillStyle=C.b;x.fillRect(0,0,360,540);
  // 自然垂褶
@@ -670,10 +689,8 @@ function drawCloth(x,T,date){const C=COL[T],R=mul(0x1999+SEED[T]);
  x.fillStyle='rgba(255,255,255,.02)';for(let y=15;y<540;y+=1.5)x.fillRect(0,y,360,.5);x.fillStyle='rgba(0,0,0,.02)';for(let a=0;a<360;a+=1.5)x.fillRect(a,15,.5,525);
  // 上緣摺痕
  x.strokeStyle='rgba(0,0,0,.07)';x.lineWidth=.8;for(let i=0;i<9;i++){const a=R()*360;x.beginPath();x.moveTo(a,16);x.lineTo(a+(R()-.5)*14,16+8+R()*12);x.stroke()}
- // 文字
- glyph(x,C.aw,182,158,145,1,true);glyph(x,'軍',182,368,151,1,true);
- // 右側直書（pspec6 §8.4）；字形尚未收錄時暫用舊旗文
- [...([...PEN_TXT].every(c=>PEN_G[c])?PEN_TXT:PEN_OLD)].forEach((c,i)=>glyph(x,c,326,49+i*30,22,.98));
+ glyph(x,C.big[0],182,158,145,1,true);glyph(x,C.big[1],182,368,151,1,true);
+ const gap=Math.min(40,390/(C.side.length-1));[...C.side].forEach((c,i)=>glyph(x,c,326,49+i*gap,gap*22/30,.98));
  [...'製作人'].forEach((c,i)=>glyph(x,c,72,248+i*34,30,1));[...'托尼白'].forEach((c,i)=>glyph(x,c,72,370+i*36,32,1));
  ['中','華','民','國','88','年',String(date.month),'月',String(date.day),'日'].forEach((s,i)=>{const y=292+i*19;if(s.length>1||/\d/.test(s))group(x,s,29,y,18,.96);else glyph(x,s,29,y,18,.96)});
  // 上方白色縫帶
@@ -693,7 +710,7 @@ function shade(x,TSs,seed){const c=x.canvas,W=c.width,H=c.height,id=x.getImageDa
  for(let py=0;py<H;py++){const ly=Math.min(LH-1,(py/TSs)|0);for(let px=0;px<W;px++){const i=(py*W+px)*4;if(!d[i+3])continue;const f=k[ly*LW+Math.min(LW-1,(px/TSs)|0)];d[i]=Math.min(255,d[i]*f);d[i+1]=Math.min(255,d[i+1]*f);d[i+2]=Math.min(255,d[i+2]*f)}}
  x.putImageData(id,0,0)}
 const TEX={};
-function clothTex(T,date){const k=T+':'+date.month+'/'+date.day;if(TEX[k])return TEX[k];const t=T2(360,540,x=>drawCloth(x,T,date));const cx=t.image.getContext('2d');shade(cx,t.image.width/360,0xA11+SEED[T]);t.needsUpdate=true;TEX[k]=t;return t}
+function clothTex(g,T,date){const k=g+T+':'+date.month+'/'+date.day,C=FLAGS[g].tiers[T];if(TEX[k])return TEX[k];const t=T2(360,540,x=>drawCloth(x,C,date));const cx=t.image.getContext('2d');shade(cx,t.image.width/360,0xA11+C.seed);t.needsUpdate=true;TEX[k]=t;return t}
 /* ---------- 幾何 ---------- */
 // 合併多個幾何（套用矩陣、可選頂點色）
 function merge(list){let n=0;const L=list.map(([g,m,c])=>{g=g.index?g.toNonIndexed():g;if(m)g.applyMatrix4(m);n+=g.attributes.position.count;return[g,c]});
@@ -709,7 +726,7 @@ function clothGeo(){const SX=32,SY=48,P=[],U=[],I=[];for(let j=0;j<=SY;j++)for(l
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();return g}
 // 旗面邊緣上的點（局部座標，相對於橫桿樞紐）
 const edgePt=u=>{const by=botY(u);return[(u-.5)*1.12,-.47-by*1.12/360+.46,zAt(u,1)-.071]};
-function build(){const root=prop(-2.9,3.63,-3.2,0);root.name='pennant';root.visible=false;
+function build(g){const root=prop(-2.9,3.63,-3.2,0);root.name='pennant-'+g;root.visible=false;
  const pivot=grp(0,-.46,.071,root);
  const front=new THREE.Mesh(clothGeo(),sm({roughness:.91,envMapIntensity:.12,side:THREE.FrontSide}));
  const back=new THREE.Mesh(front.geometry,sm({roughness:.91,envMapIntensity:.12,side:THREE.BackSide,color:'#555'}));
@@ -733,50 +750,44 @@ function build(){const root=prop(-2.9,3.63,-3.2,0);root.name='pennant';root.visi
  const ropeM=new THREE.Mesh(merge(gs),gm);root.add(ropeM);
  const nail=new THREE.Mesh(new THREE.SphereGeometry(.022,12,8,0,Math.PI*2,0,Math.PI/2),sm({color:'#4A4A48',roughness:.52,metalness:.45,envMapIntensity:.18}));nail.rotation.x=Math.PI/2;nail.position.z=.085;root.add(nail);
  root.traverse(o=>{if(o.isMesh){o.userData.noPick=1;o.userData.noFix=1;o.castShadow=true;o.receiveShadow=true}});
- return{root,pivot,front,back}}
-/* ---------- 狀態 ---------- */
-const AWx=()=>window.PL&&PL._aw;
-let W=null,busy=0,hov=false;
-function earned(){const a=AWx();if(!a)return[];const E=a.G().earned;return ORDER.filter(t=>E[t])}
-function refresh(newOne){const a=AWx();if(!a)return;if(!W)W=build();const g=a.G(),E=earned();if(!E.length){W.root.visible=false;return}
- let sel=g.selected;if(!E.includes(sel))sel=Math.max(...E);setTex(sel);W.root.visible=true;W.cur=sel}
-function setTex(T){const a=AWx(),e=a.G().earned[T];const t=clothTex(T,e);W.front.material.map=t;W.front.material.needsUpdate=true;W.back.material.color.set(COL[T].d);W.cur=T}
-/* 旗面在畫面上的投影矩形 */
-function rect(){if(!W||!W.root.visible)return null;W.root.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(W.pivot),xs=[],ys=[];
+ return{g,root,pivot,front,back,cur:null}}
+const AWx=()=>window.PL&&PL._aw,WS={},MONTH=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let busy=0,hov=null;
+const rec=g=>AWx().get().games[g],earned=g=>Object.keys(FLAGS[g].tiers).map(Number).filter(T=>rec(g).earned[T]);
+function refresh(){if(!AWx())return;for(const g in FLAGS){const E=earned(g);if(!E.length){if(WS[g])WS[g].root.visible=false;continue}
+ const w=WS[g]||(WS[g]=build(g)),sel=rec(g).selected;setTex(w,E.includes(sel)?sel:Math.max(...E));w.root.visible=true}
+ const up=Object.keys(FLAGS).map(g=>WS[g]).filter(w=>w&&w.root.visible),[x,gap,k]=up.length>2?[-2.57,1.13,.78]:[-2.9,1.65,1];up.forEach((w,i)=>{w.root.position.x=x-i*gap;w.root.scale.setScalar(k)})}
+function setTex(w,T){w.front.material.map=clothTex(w.g,T,rec(w.g).earned[T]);w.front.material.needsUpdate=true;w.back.material.color.set(FLAGS[w.g].tiers[T].d);w.cur=T}
+function rect(w){if(!w||!w.root.visible)return null;w.root.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(w.pivot),xs=[],ys=[];
  for(const x of[b.min.x,b.max.x])for(const y of[b.min.y,b.max.y])for(const z of[b.min.z,b.max.z]){const p=scrPos(V(x,y,z));xs.push(p[0]);ys.push(p[1])}return{l:Math.min(...xs),r:Math.max(...xs),t:Math.min(...ys),b:Math.max(...ys)}}
-function canUse(){return W&&W.root.visible&&BACKD.visible&&!S.title&&!S.intro&&curN()==='root'&&!S.zoom&&!S.sel&&!S.cd&&!S.pdrag&&!(CAL.on||CAL.out)&&!$('#man').classList.contains('open')&&setM.hidden&&!MODALS.length}
-// 命中：最前方的可見網格必須是旗面（不能隔著機殼、CRT 點到）
-function hit(x,y,touch){const r=rect();if(!r)return false;const pad=touch?Math.max(0,(44-(r.r-r.l))/2,(44-(r.b-r.t))/2,6):0;if(x<r.l-pad||x>r.r+pad||y<r.t-pad||y>r.b+pad)return false;
- setNdc(x,y);const L=[];scene.traverseVisible(o=>{if(o.isMesh&&o.layers.test(cam.layers))L.push(o)});const h=rc.intersectObjects(L,false)[0];
- if(h){let o=h.object;while(o){if(o===W.pivot)return true;o=o.parent}}
- if(touch&&h&&h.object.userData.isBackWall){{const c=[(r.l+r.r)/2,(r.t+r.b)/2];setNdc(c[0],c[1]);const h2=rc.intersectObjects(L,false)[0];let q=h2&&h2.object;while(q){if(q===W.pivot)return true;q=q.parent}}}
- return false}
-/* hover 提示 */
+function canUse(){return Object.values(WS).some(w=>w.root.visible)&&BACKD.visible&&!S.title&&!S.intro&&curN()==='root'&&!S.zoom&&!S.sel&&!S.cd&&!S.pdrag&&!(CAL.on||CAL.out)&&!$('#man').classList.contains('open')&&setM.hidden&&!MODALS.length}
+const inside=(o,w)=>{while(o){if(o===w.pivot)return true;o=o.parent}return false};
+function hit(x,y,touch){const L=[];let best=null;
+ for(const w of Object.values(WS)){const r=rect(w);if(!r)continue;const pad=touch?Math.max(0,(44-(r.r-r.l))/2,(44-(r.b-r.t))/2,6):0;if(x<r.l-pad||x>r.r+pad||y<r.t-pad||y>r.b+pad)continue;const cx=(r.l+r.r)/2,d=Math.abs(x-cx);if(!best||d<best.d)best={w,d,cx,cy:(r.t+r.b)/2}}
+ if(!best)return null;scene.traverseVisible(o=>{if(o.isMesh&&o.layers.test(cam.layers))L.push(o)});
+ const first=(a,b)=>{setNdc(a,b);const h=rc.intersectObjects(L,false)[0];return h&&h.object},o=first(x,y);if(inside(o,best.w))return best.w;
+ return touch&&o&&o.userData.isBackWall&&inside(first(best.cx,best.cy),best.w)?best.w:null}
 const tip=document.createElement('div');tip.id='pen-tip';tip.setAttribute('aria-hidden','true');document.body.appendChild(tip);
-const NAME={30:['季軍','Third Place'],60:['亞軍','Second Place'],120:['冠軍','First Place']};
-const STG={30:3,60:4,120:5},MONTH=['January','February','March','April','May','June','July','August','September','October','November','December'];
-function tipHTML(touch){const E=earned(),T=W.cur;let h=`<b>${LZ('開始大逃亡','Start Button Panic')}</b><span>${LZ(`${NAME[T][0]} · 第 ${STG[T]} 關`,`${NAME[T][1]} · Stage ${STG[T]}`)}</span>`;if(E.length>1)h+=`<span>${touch?LZ('點按切換錦旗','Tap to switch pennants'):LZ('點擊切換錦旗','Click to switch pennants')}</span>`;return h}
+function tipHTML(w,touch){const F=FLAGS[w.g],C=F.tiers[w.cur];let h=`<b>${LZ(...F.title)}</b><span>${LZ(`${C.name[0]} · ${C.how[0]}`,`${C.name[1]} · ${C.how[1]}`)}</span>`;if(earned(w.g).length>1)h+=`<span>${touch?LZ('點按切換錦旗','Tap to switch pennants'):LZ('點擊切換錦旗','Click to switch pennants')}</span>`;return h}
 let tipT=0,tipX=0,tipY=0,tipHideT=0;
-function tipShow(x,y,touch,ms){tip.innerHTML=tipHTML(touch);tip.classList.add('on');const w=tip.offsetWidth,h=tip.offsetHeight;let l=x+12,t=y+12;if(l+w>innerWidth-8)l=x-12-w;if(t+h>innerHeight-8)t=y-12-h;tip.style.left=Math.max(8,l)+'px';tip.style.top=Math.max(8,t)+'px';clearTimeout(tipHideT);if(ms)tipHideT=setTimeout(tipHide,ms)}
+function tipShow(p,x,y,touch,ms){tip.innerHTML=tipHTML(p,touch);tip.classList.add('on');const w=tip.offsetWidth,h=tip.offsetHeight;let l=x+12,t=y+12;if(l+w>innerWidth-8)l=x-12-w;if(t+h>innerHeight-8)t=y-12-h;tip.style.left=Math.max(8,l)+'px';tip.style.top=Math.max(8,t)+'px';clearTimeout(tipHideT);if(ms)tipHideT=setTimeout(tipHide,ms)}
 function tipHide(){clearTimeout(tipT);tip.classList.remove('on')}
-function setHov(on){if(on===hov)return;hov=on;if(W)W.front.material.color.setScalar(on?1.06:1);cv.style.cursor=on?'pointer':(cv.style.cursor==='pointer'?'':cv.style.cursor);if(!on)tipHide()}
+function setHov(on){if(on===hov)return;if(hov){hov.front.material.color.setScalar(1);tipHide()}hov=on;if(on)on.front.material.color.setScalar(1.06);cv.style.cursor=on?'pointer':(cv.style.cursor==='pointer'?'':cv.style.cursor);if(!on)tipHide()}
 let mvQ=null;
-cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(e.buttons){setHov(false);return}mvQ=[e.clientX,e.clientY];if(mvQ.raf)return;requestAnimationFrame(()=>{const q=mvQ;mvQ=null;if(!q)return;const on=canUse()&&hit(q[0],q[1],false);setHov(on);if(on){tipX=q[0];tipY=q[1];if(tip.classList.contains('on'))tipShow(tipX,tipY,false);else{clearTimeout(tipT);tipT=setTimeout(()=>{if(hov)tipShow(tipX,tipY,false)},150)}}})});
-cv.addEventListener('pointerleave',()=>setHov(false));
-/* 點擊：位移 <6px、按住 <450ms */
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(e.buttons){setHov(null);return}mvQ=[e.clientX,e.clientY];if(mvQ.raf)return;requestAnimationFrame(()=>{const q=mvQ;mvQ=null;if(!q)return;const on=canUse()?hit(q[0],q[1],false):null;setHov(on);if(on){tipX=q[0];tipY=q[1];if(tip.classList.contains('on'))tipShow(on,tipX,tipY,false);else{clearTimeout(tipT);tipT=setTimeout(()=>{if(hov)tipShow(hov,tipX,tipY,false)},150)}}})});
+cv.addEventListener('pointerleave',()=>setHov(null));
 let down=null;
-cv.addEventListener('pointerdown',e=>{down=null;if(e.button!==0&&e.pointerType==='mouse')return;if(!canUse())return;const touch=e.pointerType!=='mouse';if(hit(e.clientX,e.clientY,touch))down={x:e.clientX,y:e.clientY,t:performance.now(),touch,id:e.pointerId}},true);
-function click(x,y){if(!down)return false;const d=down;down=null;if(Math.hypot(x-d.x,y-d.y)>=6||performance.now()-d.t>=450||!canUse())return false;switchNext(d.touch,x,y);return true}
-function switchNext(touch,x,y){const E=earned();if(!E.length)return;if(E.length>1&&!busy){const i=E.indexOf(W.cur),n=E[(i+1)%E.length],a=AWx();a.G().selected=n;a.save();anim(n,()=>upd())}else upd();
- function upd(){if(touch)tipShow(x,y,true,1600);else{setHov(true);tipShow(x,y,false)}}}
-function anim(n,after){busy=1;try{nz(.12,2200,.7,.11)}catch(_){}const P=W.pivot,deg=Math.PI/180;
- if(matchMedia('(prefers-reduced-motion:reduce)').matches){setTex(n);busy=0;if(after)after();return}
+cv.addEventListener('pointerdown',e=>{down=null;if(e.button!==0&&e.pointerType==='mouse')return;if(!canUse())return;const touch=e.pointerType!=='mouse';const w=hit(e.clientX,e.clientY,touch);if(w)down={w,x:e.clientX,y:e.clientY,t:performance.now(),touch,id:e.pointerId}},true);
+function click(x,y){if(!down)return false;const d=down;down=null;if(Math.hypot(x-d.x,y-d.y)>=6||performance.now()-d.t>=450||!canUse())return false;switchNext(d.w,d.touch,x,y);return true}
+function switchNext(w,touch,x,y){const E=earned(w.g),upd=()=>{if(touch)tipShow(w,x,y,true,1600);else{setHov(w);tipShow(w,x,y,false)}};if(E.length<2||busy)return upd();
+ const n=E[(E.indexOf(w.cur)+1)%E.length];rec(w.g).selected=n;AWx().save();anim(w,n,upd)}
+function anim(w,n,after){busy=1;try{nz(.12,2200,.7,.11)}catch(_){}const P=w.pivot,deg=Math.PI/180;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){setTex(w,n);busy=0;after();return}
  const t0=performance.now(),K=[[0,0],[90,-5],[250,1.5],[380,0]];let swapped=false;
- const f=()=>{const t=performance.now()-t0;if(t>=90&&!swapped){swapped=true;setTex(n);if(after)after()}let a=0;for(let i=1;i<K.length;i++)if(t<K[i][0]){const u=(t-K[i-1][0])/(K[i][0]-K[i-1][0]),e=.5-.5*Math.cos(Math.PI*u);a=K[i-1][1]+(K[i][1]-K[i-1][1])*e;break}
+ const f=()=>{const t=performance.now()-t0;if(t>=90&&!swapped){swapped=true;setTex(w,n);after()}let a=0;for(let i=1;i<K.length;i++)if(t<K[i][0]){const u=(t-K[i-1][0])/(K[i][0]-K[i-1][0]),e=.5-.5*Math.cos(Math.PI*u);a=K[i-1][1]+(K[i][1]-K[i-1][1])*e;break}
   P.rotation.x=a*deg;if(t<380)requestAnimationFrame(f);else{P.rotation.x=0;busy=0}};requestAnimationFrame(f)}
-/* 結算對話框的預覽：同一張旗面貼圖＋2D 吊繩、橫桿、流蘇 */
-function preview(T,w,h){const a=AWx();if(!a)return null;const e=a.G().earned[T];if(!e)return null;const t=clothTex(T,e),dpr=Math.max(2,devicePixelRatio||1),c=document.createElement('canvas');c.width=w*dpr;c.height=h*dpr;c.style.width=w+'px';c.style.height=h+'px';c.setAttribute('role','img');
- c.setAttribute('aria-label',LZ(`${NAME[T][0]}錦旗，開始大逃亡，第 ${STG[T]} 關。開始按鈕在工作列閃躲惡意程式。製作人托尼白。中華民國88年${e.month}月${e.day}日。`,`${NAME[T][1]} pennant, Start Button Panic, Stage ${STG[T]}. The Start button dodges malicious programs on the taskbar. Producer Tony Pai. ${MONTH[e.month-1]} ${e.day}, 1999.`));
+function preview(g,T,w,h){const e=AWx()&&rec(g).earned[T];if(!e)return null;const F=FLAGS[g],C=F.tiers[T],t=clothTex(g,T,e),dpr=Math.max(2,devicePixelRatio||1),c=document.createElement('canvas');c.width=w*dpr;c.height=h*dpr;c.style.width=w+'px';c.style.height=h+'px';c.setAttribute('role','img');
+ c.setAttribute('aria-label',LZ(`${C.name[0]}錦旗，${F.title[0]}，${C.how[0]}。${C.side}。製作人托尼白。中華民國88年${e.month}月${e.day}日。`,`${C.name[1]} pennant, ${F.title[1]}, ${C.how[1]}. ${F.about} Producer Tony Pai. ${MONTH[e.month-1]} ${e.day}, 1999.`));
  const x=c.getContext('2d');x.scale(dpr,dpr);const k=h/2.33,cx=w/2,top=4,S2=v=>v*k,fw=S2(1.12),fh=fw*540/360,fy=top+S2(.47),fx=cx-fw/2;
  x.strokeStyle='#C99512';x.lineWidth=Math.max(1,S2(.018));x.beginPath();x.moveTo(cx-S2(.6),top+S2(.455));x.quadraticCurveTo(cx-S2(.2),top+S2(.05),cx,top);x.quadraticCurveTo(cx+S2(.2),top+S2(.05),cx+S2(.6),top+S2(.455));x.stroke();
  x.fillStyle='#4A4A48';x.beginPath();x.arc(cx,top,Math.max(1.5,S2(.022)),0,7);x.fill();
@@ -786,6 +797,6 @@ function preview(T,w,h){const a=AWx();if(!a)return null;const e=a.G().earned[T];
  for(let i=0;i<48;i++){const u=(i+.5)/48,by=botY(u)/540*fh;x.strokeStyle=GL[i%3];x.beginPath();x.moveTo(fx+u*fw,fy+by-1);x.lineTo(fx+u*fw,fy+by+S2(.14));x.stroke()}
  x.fillStyle='#EEE6D0';x.fillRect(cx-S2(.65),top+S2(.435),S2(1.3),Math.max(2,S2(.05)));x.fillStyle='#AA9C7B';x.fillRect(cx-S2(.65),top+S2(.435)+Math.max(2,S2(.05))-1,S2(1.3),1);
  return c}
-window.PEN={refresh,preview,click,hit:(x,y,t)=>hit(x,y,!!t),cur:()=>W&&W.cur,_W:()=>W,rect};
+window.PEN={refresh,preview,click,hit:(x,y,t)=>(hit(x,y,!!t)||{}).g,cur:g=>WS[g]&&WS[g].cur,rect:g=>rect(WS[g])};
 refresh();
 })();
