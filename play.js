@@ -1,4 +1,4 @@
-/* PLAY.exe「開始大逃亡」與牆上的錦旗。
+/* 「開始大逃亡」與牆上的錦旗。
    錦旗書法字形取自 LXGW WenKai TC（霞鶩文楷 TC），SIL Open Font License 1.1。 */
 (()=>{
 'use strict';
@@ -41,8 +41,7 @@ let RNG=Math.random;
 const rnd=(a,b)=>a+RNG()*(b-a);
 /* ---------- 像素圖示（任意寬度） ---------- */
 const px=(rows,pal)=>{let o='<g shape-rendering="crispEdges">';rows.forEach((r,y)=>{let x=0;const n=r.length;while(x<n){const c=r[x];if(c==='.'){x++;continue}let e=x;while(e<n&&r[e]===c)e++;o+=R(x,y,e-x,1,pal[c]);x=e}});return o+'</g>'};
-WI.play=px(['................','.WWWWWWWWWWWWWK.','.WBBBBBBBBBBRWK.','.WBBBBBBBBBBRWK.','.WSSSSSSSSSSSGK.','.WSFFFFFFFFFSGK.','.WSFFDKFFFFFSGK.','.WSFFDLDKFFFSGK.','.WSFFDLLLDKFSGK.','.WSFFDLLLLDKSGK.','.WSFFDLLLDKFSGK.','.WSFFDLDKFFFSGK.','.WSFFDKFFFFFSGK.','.WSSSSSSSSSSSGK.','.GGGGGGGGGGGGGK.','.KKKKKKKKKKKKKK.'],
- {W:'#FFFFFF',S:'#C0C0C0',G:'#808080',K:'#202020',B:'#000080',R:'#FF6060',F:'#F4F4F4',D:'#006020',L:'#00D840'});
+WI.play=`<image href="${(window.NIGHT||{}).play||''}" width="16" height="16"/>`;
 const EICO={err:px(['.....DDDDDD.....','...DDRRRRRRDD...','..DRRRRRRRRRRD..','.DRRRRRRRRRRRRD.','.DRRWWRRRRWWRRD.','DRRRWWWRRWWWRRRD','DRRRRWWWWWWRRRRD','DRRRRRWWWWRRRRRD','DRRRRRWWWWRRRRRD','DRRRRWWWWWWRRRRD','DRRRWWWRRWWWRRRD','.DRRWWRRRRWWRRD.','.DRRRRRRRRRRRRD.','..DRRRRRRRRRRD..','...DDRRRRRRDD...','.....DDDDDD.....'],{D:'#750000',R:'#D40000',W:'#FFFFFF'}),
  warn:px(['.......DD.......','......DYYD......','......DYYD......','.....DYYYYD.....','.....DYKKYD.....','....DYYKKYYD....','....DYYKKYYD....','...DYYYKKYYYD...','...DYYYKKYYYD...','..DYYYYKKYYYYD..','..DYYYYYYYYYYD..','.DYYYYYKKYYYYYD.','.DYYYYYKKYYYYYD.','DYYYYYYYYYYYYYYD','DDDDDDDDDDDDDDDD','................'],{D:'#805600',Y:'#FFDA00',K:'#191919'}),
  info:px(['.....DDDDDD.....','...DDBBBBBBDD...','..DBBBBBBBBBBD..','.DBBBBBWWBBBBBD.','.DBBBBBWWBBBBBD.','DBBBBBBBBBBBBBBD','DBBBBBWWWBBBBBBD','DBBBBBBWWBBBBBBD','DBBBBBBWWBBBBBBD','DBBBBBBWWBBBBBBD','DBBBBBBWWBBBBBBD','.DBBBBWWWWBBBBD.','.DBBBBBBBBBBBBD.','..DBBBBBBBBBBD..','...DDBBBBBBDD...','.....DDDDDD.....'],{D:'#001C67',B:'#003EBA',W:'#FFFFFF'})};
@@ -144,7 +143,6 @@ function fitDialog(d){if(!d||!d.isConnected)return;const w=+d.dataset.w,z=Math.m
  d.style.left=Math.round((800-w)/2)+'px';d.style.top=Math.max(4,Math.round((568-hh)/2))+'px';d.style.transformOrigin='50% 50%';d.style.transform=k>1?`scale(${k})`:'none'}
 function refit(){if(!P.L)return;fitLayer();const d=$L('.pl-dlg');if(d)fitDialog(d)}
 function closeDlg(){const b=$L('.pl-dlgs');if(b)b.innerHTML=''}
-/* ---------- 開啟 PLAY.exe：直接開場→倒數 ---------- */
 function openPlay(){if(P.st!=='idle'||!S.on||!S.zoom||S.mode!=='desk'||!dtEl())return;$('#sm')?.remove();if(!ensureLayer())return;
  setStage(retryStage);clearTimers();P.kc.clear();P.tp.clear();P.lastTap=null;P.dashPending=0;P.cdMode='fresh';intro()}
 /* ---------- 開場：桌面被吸進資源回收筒 ---------- */
@@ -461,7 +459,7 @@ function advanceStage(){if(P.scStage>=LAST_STAGE){finishGame();return}setStage(P
 function freezeStage(){clearTimers();clearStageField();$L('.pl-sc').hidden=true;P.st='scfrozen'}
 function finishGame(){P.st='win';retryStage=1;$L('.pl-mask').hidden=false;$L('.pl-mask').className='pl-mask m16';
  const tot=LEVELS.reduce((a,b)=>a+b,0);
- const d=dlg('PLAY.exe',`<div class="pl-fin"><svg viewBox="0 0 16 16" class="pl-fi" aria-hidden="true">${WI.play}</svg><div class="pl-ft"><b class="pl-h">${LZ('全部通關！','All Stages Clear!')}</b><p>${LZ('「開始」成功撐過了五關。','The Start button survived all five stages.')}</p><p class="pl-tt2"><span>${LZ('生存總時長：','Total survival time:')}</span><b>${mmss(tot)}</b></p><p>${LZ('桌面終於清靜了。','The desktop is finally quiet.')}</p>${awOK?'':`<p class="pl-warn">${LZ('無法儲存遊戲紀錄。','Game records could not be saved.')}</p>`}</div>
+ const d=dlg(LZ('開始大逃亡.exe','Start Button Panic.exe'),`<div class="pl-fin"><svg viewBox="0 0 16 16" class="pl-fi" aria-hidden="true">${WI.play}</svg><div class="pl-ft"><b class="pl-h">${LZ('全部通關！','All Stages Clear!')}</b><p>${LZ('「開始」成功撐過了五關。','The Start button survived all five stages.')}</p><p class="pl-tt2"><span>${LZ('生存總時長：','Total survival time:')}</span><b>${mmss(tot)}</b></p><p>${LZ('桌面終於清靜了。','The desktop is finally quiet.')}</p>${awOK?'':`<p class="pl-warn">${LZ('無法儲存遊戲紀錄。','Game records could not be saved.')}</p>`}</div>
   <div class="pl-btns"><button class="bv pl-a" type="button">${LZ('再玩一次','Play Again')}</button><button class="bv pl-c" type="button">${LZ('回到桌面','Back to Desktop')}</button></div></div>`,432,{cls:'pl-wd',onX:()=>restore(true)});
  d.querySelector('.pl-a').onclick=()=>{setStage(1);retryStage=1;startCountdown('fresh')};d.querySelector('.pl-c').onclick=()=>restore(true);P.resKeys={enter:null,esc:()=>restore(true)};d.querySelector('.pl-c').focus({preventScroll:true})}
 /* ---------- 暫停／離開 ---------- */
@@ -469,10 +467,10 @@ function pause(auto){if(P.st!=='running'&&P.st!=='countdown')return;const wasCd=
 // 關間失焦：凍結於已完成狀態並切換到下一關資料，等玩家按繼續才開始倒數
 function blurStage(){if(P.st!=='stageclear')return;const st=P.stage;freezeStage();if(st>=LAST_STAGE){finishGame();return}setStage(st+1);resetRun();$L('.pl-si').hidden=true;$L('.pl-cd').hidden=true;drawAll();P.st='paused';P.pausedCd='next';showPause()}
 function showPause(){$L('.pl-mask').hidden=false;$L('.pl-mask').className='pl-mask m22';$L('.pl-cd').hidden=true;$L('.pl-si').hidden=true;const rs=Math.max(0,Math.ceil((P.T*120-P.stepCount)/120-1e-9));
- const d=dlg('PLAY.exe',`<div class="pl-pause"><b>${LZ('遊戲暫停','Game Paused')}</b><div class="pl-pst">${LZ(`第 ${P.stage} 關`,`Stage ${P.stage}`)}</div><div class="pl-pnm">${LZ(SNAME[P.stage][0],SNAME[P.stage][1])}</div><div class="pl-psn">${LZ(`第 ${P.stage} 關・${SNAME[P.stage][0]}`,`Stage ${P.stage} · ${SNAME[P.stage][1]}`)}</div><div class="pl-ptm">${mmss(rs)}</div><button class="bv pl-a" type="button">${LZ('繼續遊戲','Resume')}</button><button class="bv pl-b" type="button">${LZ('重新開始本關','Restart Stage')}</button><button class="bv pl-d" type="button">${LZ('回到桌面','Back to Desktop')}</button></div>`,308,{cls:'pl-pd',onX:resume});{const tb=d.querySelector('.wt b');if(tb){const sp=document.createElement('span');sp.className='pl-tsub';sp.textContent=LZ('－遊戲暫停',' – Game Paused');tb.appendChild(sp)}}
+ const d=dlg(LZ('開始大逃亡.exe','Start Button Panic.exe'),`<div class="pl-pause"><b>${LZ('遊戲暫停','Game Paused')}</b><div class="pl-pst">${LZ(`第 ${P.stage} 關`,`Stage ${P.stage}`)}</div><div class="pl-pnm">${LZ(SNAME[P.stage][0],SNAME[P.stage][1])}</div><div class="pl-psn">${LZ(`第 ${P.stage} 關・${SNAME[P.stage][0]}`,`Stage ${P.stage} · ${SNAME[P.stage][1]}`)}</div><div class="pl-ptm">${mmss(rs)}</div><button class="bv pl-a" type="button">${LZ('繼續遊戲','Resume')}</button><button class="bv pl-b" type="button">${LZ('重新開始本關','Restart Stage')}</button><button class="bv pl-d" type="button">${LZ('回到桌面','Back to Desktop')}</button></div>`,308,{cls:'pl-pd',onX:resume});{const tb=d.querySelector('.wt b');if(tb){const sp=document.createElement('span');sp.className='pl-tsub';sp.textContent=LZ('－遊戲暫停',' – Game Paused');tb.appendChild(sp)}}
  d.querySelector('.pl-a').onclick=resume;d.querySelector('.pl-b').onclick=()=>{retryStage=P.stage;startCountdown('fresh')};d.querySelector('.pl-d').onclick=askEnd;P.resKeys={enter:null,esc:resume};d.querySelector('.pl-a').focus({preventScroll:true})}
 function resume(){if(P.st!=='paused')return;closeDlg();$L('.pl-mask').hidden=true;if(P.pausedCd&&P.pausedCd!=='resume'){startCountdown(P.pausedCd);return}startCountdown('resume')}
-function askEnd(){if(P.st!=='paused')return;const d=dlg('PLAY.exe',`<div class="pl-res"><div class="pl-msg">${esvg('warn')}<div><b>${LZ('要結束這次遊戲嗎？','End this run?')}</b><p>${LZ('下次將從第 1 關重新開始。','Your next run will start at Stage 1.')}</p></div></div><div class="pl-btns"><button class="bv pl-a" type="button">${LZ('回到桌面','Back to Desktop')}</button><button class="bv pl-b" type="button">${LZ('取消','Cancel')}</button></div></div>`,320,{onX:()=>back()});
+function askEnd(){if(P.st!=='paused')return;const d=dlg(LZ('開始大逃亡.exe','Start Button Panic.exe'),`<div class="pl-res"><div class="pl-msg">${esvg('warn')}<div><b>${LZ('要結束這次遊戲嗎？','End this run?')}</b><p>${LZ('下次將從第 1 關重新開始。','Your next run will start at Stage 1.')}</p></div></div><div class="pl-btns"><button class="bv pl-a" type="button">${LZ('回到桌面','Back to Desktop')}</button><button class="bv pl-b" type="button">${LZ('取消','Cancel')}</button></div></div>`,320,{onX:()=>back()});
  const back=()=>{closeDlg();P.st='paused';showPause()};
  d.querySelector('.pl-a').onclick=()=>{retryReset();restore(true)};d.querySelector('.pl-b').onclick=back;P.resKeys={enter:null,esc:back};P.st='exitask';d.querySelector('.pl-b').focus({preventScroll:true})}
 function askExit(){const s=P.st;if(s==='crashing'||s==='exitask'||s==='restore'||s==='idle')return;
@@ -482,7 +480,7 @@ function askExit(){const s=P.st;if(s==='crashing'||s==='exitask'||s==='restore'|
  let scSt=0;if(s==='stageclear'||s==='scfrozen'){scSt=P.st==='scfrozen'?P.scStage||P.stage:P.stage;freezeStage()}
  if(P.st!=='paused'&&P.st!=='scfrozen'){hardStop();restoreNow();zoom(false);return}
  const from=P.st;if(from==='scfrozen'){$L('.pl-mask').hidden=false;$L('.pl-mask').className='pl-mask m22'}
- const d=dlg('PLAY.exe',`<div class="pl-res"><div class="pl-msg">${esvg('warn')}<div><b>${LZ('要離開 PLAY.exe 嗎？','Exit PLAY.exe?')}</b><p>${LZ('下次將從第 1 關重新開始。','Your next run will start at Stage 1.')}</p></div></div><div class="pl-btns"><button class="bv pl-a" type="button">${LZ('離開','Exit')}</button><button class="bv pl-b" type="button">${LZ('取消','Cancel')}</button></div></div>`,320,{onX:()=>cancelX()});
+ const d=dlg(LZ('開始大逃亡.exe','Start Button Panic.exe'),`<div class="pl-res"><div class="pl-msg">${esvg('warn')}<div><b>${LZ('要離開「開始大逃亡.exe」嗎？','Exit Start Button Panic.exe?')}</b><p>${LZ('下次將從第 1 關重新開始。','Your next run will start at Stage 1.')}</p></div></div><div class="pl-btns"><button class="bv pl-a" type="button">${LZ('離開','Exit')}</button><button class="bv pl-b" type="button">${LZ('取消','Cancel')}</button></div></div>`,320,{onX:()=>cancelX()});
  const cancelX=()=>{closeDlg();if(from==='paused'){P.st='paused';showPause();return}
   $L('.pl-mask').hidden=true;if(scSt>=LAST_STAGE)finishGame();else stageMsg(scSt)};
  d.querySelector('.pl-a').onclick=()=>{retryReset();hardStop();restoreNow();zoom(false)};d.querySelector('.pl-b').onclick=cancelX;P.resKeys={enter:null,esc:cancelX};P.st='exitask';d.querySelector('.pl-b').focus({preventScroll:true})}
