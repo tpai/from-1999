@@ -654,7 +654,7 @@ PL._aw={grant:awGrant,get:()=>AW,save:awSave,reload:()=>{AW=awLoad()},G};
 (()=>{
 'use strict';
 if(typeof THREE==='undefined'||typeof PEN_G==='undefined'||!window.__G)return;
-const{WI,R,ico,S,esc,tick,clack,tone,nz,viaSpk,calInfo,zoom,tbu,clk,scrZ,$,T2,sm,prop,grp,BACKD,scene,cam,rc,setNdc,scrPos,V,PI,cv,CAL,MODALS,setM,curN}=window.__G||{};
+const{WI,R,ico,S,esc,tick,clack,tone,nz,viaSpk,calInfo,zoom,tbu,clk,scrZ,$,T2,sm,prop,grp,BACKD,scene,cam,rc,setNdc,scrPos,V,PI,cv,CAL,ZF,zfEnter,zfExit,zfCam,uiModal,MODALS,setM,curN}=window.__G||{};
 const START='開始按鈕在工作列閃躲惡意程式',SNAKE='由小到大吃齊花色化為龍',ABACUS=n=>`三十秒內撥珠答對${n}題`;
 const flag=(b,l,d,big,side,seed,name,how)=>({b,l,d,big,side,seed,name,how});
 const FLAGS={
@@ -760,7 +760,7 @@ function refresh(){if(!AWx())return;for(const g in FLAGS){const E=earned(g);if(!
 function setTex(w,T){w.front.material.map=clothTex(w.g,T,rec(w.g).earned[T]);w.front.material.needsUpdate=true;w.back.material.color.set(FLAGS[w.g].tiers[T].d);w.cur=T}
 function rect(w){if(!w||!w.root.visible)return null;w.root.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(w.pivot),xs=[],ys=[];
  for(const x of[b.min.x,b.max.x])for(const y of[b.min.y,b.max.y])for(const z of[b.min.z,b.max.z]){const p=scrPos(V(x,y,z));xs.push(p[0]);ys.push(p[1])}return{l:Math.min(...xs),r:Math.max(...xs),t:Math.min(...ys),b:Math.max(...ys)}}
-function canUse(){return Object.values(WS).some(w=>w.root.visible)&&BACKD.visible&&!S.title&&!S.intro&&curN()==='root'&&!S.zoom&&!S.sel&&!S.cd&&!S.pdrag&&!(CAL.on||CAL.out)&&!$('#man').classList.contains('open')&&setM.hidden&&!MODALS.length}
+function canUse(){return Object.values(WS).some(w=>w.root.visible)&&BACKD.visible&&!S.title&&!S.intro&&curN()==='root'&&!S.zoom&&!S.sel&&!S.cd&&!S.pdrag&&!(CAL.on||CAL.out||ZF.on||ZF.out)&&!$('#man').classList.contains('open')&&setM.hidden&&!MODALS.length}
 const inside=(o,w)=>{while(o){if(o===w.pivot)return true;o=o.parent}return false};
 function hit(x,y,touch){const L=[];let best=null;
  for(const w of Object.values(WS)){const r=rect(w);if(!r)continue;const pad=touch?Math.max(0,(44-(r.r-r.l))/2,(44-(r.b-r.t))/2,6):0;if(x<r.l-pad||x>r.r+pad||y<r.t-pad||y>r.b+pad)continue;const cx=(r.l+r.r)/2,d=Math.abs(x-cx);if(!best||d<best.d)best={w,d,cx,cy:(r.t+r.b)/2}}
@@ -768,7 +768,7 @@ function hit(x,y,touch){const L=[];let best=null;
  const first=(a,b)=>{setNdc(a,b);const h=rc.intersectObjects(L,false)[0];return h&&h.object},o=first(x,y);if(inside(o,best.w))return best.w;
  return touch&&o&&o.userData.isBackWall&&inside(first(best.cx,best.cy),best.w)?best.w:null}
 const tip=document.createElement('div');tip.id='pen-tip';tip.setAttribute('aria-hidden','true');document.body.appendChild(tip);
-function tipHTML(w,touch){const F=FLAGS[w.g],C=F.tiers[w.cur];let h=`<b>${LZ(...F.title)}</b><span>${LZ(`${C.name[0]} · ${C.how[0]}`,`${C.name[1]} · ${C.how[1]}`)}</span>`;if(earned(w.g).length>1)h+=`<span>${touch?LZ('點按切換錦旗','Tap to switch pennants'):LZ('點擊切換錦旗','Click to switch pennants')}</span>`;return h}
+function tipHTML(w,touch){const F=FLAGS[w.g],C=F.tiers[w.cur];let h=`<b>${LZ(...F.title)}</b><span>${LZ(`${C.name[0]} · ${C.how[0]}`,`${C.name[1]} · ${C.how[1]}`)}</span>`;h+=`<span>${touch?LZ('點按查看錦旗','Tap to view'):LZ('點擊查看錦旗','Click to view')}</span>`;return h}
 let tipT=0,tipX=0,tipY=0,tipHideT=0;
 function tipShow(p,x,y,touch,ms){tip.innerHTML=tipHTML(p,touch);tip.classList.add('on');const w=tip.offsetWidth,h=tip.offsetHeight;let l=x+12,t=y+12;if(l+w>innerWidth-8)l=x-12-w;if(t+h>innerHeight-8)t=y-12-h;tip.style.left=Math.max(8,l)+'px';tip.style.top=Math.max(8,t)+'px';clearTimeout(tipHideT);if(ms)tipHideT=setTimeout(tipHide,ms)}
 function tipHide(){clearTimeout(tipT);tip.classList.remove('on')}
@@ -778,14 +778,27 @@ cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(e.but
 cv.addEventListener('pointerleave',()=>setHov(null));
 let down=null;
 cv.addEventListener('pointerdown',e=>{down=null;if(e.button!==0&&e.pointerType==='mouse')return;if(!canUse())return;const touch=e.pointerType!=='mouse';const w=hit(e.clientX,e.clientY,touch);if(w)down={w,x:e.clientX,y:e.clientY,t:performance.now(),touch,id:e.pointerId}},true);
-function click(x,y){if(!down)return false;const d=down;down=null;if(Math.hypot(x-d.x,y-d.y)>=6||performance.now()-d.t>=450||!canUse())return false;switchNext(d.w,d.touch,x,y);return true}
-function switchNext(w,touch,x,y){const E=earned(w.g),upd=()=>{if(touch)tipShow(w,x,y,true,1600);else{setHov(w);tipShow(w,x,y,false)}};if(E.length<2||busy)return upd();
- const n=E[(E.indexOf(w.cur)+1)%E.length];rec(w.g).selected=n;AWx().save();anim(w,n,upd)}
+function click(x,y){if(!down)return false;const d=down;down=null;if(Math.hypot(x-d.x,y-d.y)>=6||performance.now()-d.t>=450||!canUse())return false;fEnter(d.w);return true}
 function anim(w,n,after){busy=1;try{nz(.12,2200,.7,.11)}catch(_){}const P=w.pivot,deg=Math.PI/180;
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){setTex(w,n);busy=0;after();return}
  const t0=performance.now(),K=[[0,0],[90,-5],[250,1.5],[380,0]];let swapped=false;
  const f=()=>{const t=performance.now()-t0;if(t>=90&&!swapped){swapped=true;setTex(w,n);after()}let a=0;for(let i=1;i<K.length;i++)if(t<K[i][0]){const u=(t-K[i-1][0])/(K[i][0]-K[i-1][0]),e=.5-.5*Math.cos(Math.PI*u);a=K[i-1][1]+(K[i][1]-K[i-1][1])*e;break}
   P.rotation.x=a*deg;if(t<380)requestAnimationFrame(f);else{P.rotation.x=0;busy=0}};requestAnimationFrame(f)}
+const FU=document.createElement('div');FU.id='pen-ui';FU.setAttribute('role','dialog');FU.setAttribute('aria-modal','true');FU.hidden=true;
+FU.innerHTML='<button id="pen-back" class="game-button" type="button"><svg viewBox="0 0 14 12" aria-hidden="true"><path d="M13 6H2M6.5 1.5 2 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg><span class="lb"></span></button><div id="pen-pad"></div><div id="pen-nav"><button id="pen-next" class="game-button" type="button"></button></div><div id="pen-live" class="visually-hidden" aria-live="polite"></div>';
+document.body.appendChild(FU);
+const FB=FU.querySelector('#pen-back'),FP=FU.querySelector('#pen-pad'),FN=FU.querySelector('#pen-next'),FL=FU.querySelector('#pen-live'),fRM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+let F=null,fRdy=false,fM=null,fRAF=0,fBG=null;
+function fTexts(){const F0=FLAGS[F.g],C=F0.tiers[F.cur],many=earned(F.g).length>1;FU.setAttribute('aria-label',LZ(`${F0.title[0]}錦旗`,`${F0.title[1]} pennant`));FB.querySelector('.lb').textContent=LZ('返回','Back');FN.textContent=LZ('換一面','Next pennant');FN.parentElement.hidden=!many;FP.classList.toggle('sw',many);return LZ(`${C.name[0]}，${C.how[0]}`,`${C.name[1]}, ${C.how[1]}`)}
+function fPad(){if(F&&!FU.hidden){const r=rect(F),st=FP.style;if(r){st.left=r.l+'px';st.top=r.t+'px';st.width=Math.max(0,r.r-r.l)+'px';st.height=Math.max(0,r.b-r.t)+'px'}fRAF=requestAnimationFrame(fPad)}else fRAF=0}
+function fEnter(w){if(!zfEnter(w.root,()=>zfCam(w.root,[0,-1.14,.07],1.7,2.4)))return;setHov(null);F=w;fRdy=false;FL.textContent='';fTexts();FU.classList.remove('on');FU.hidden=false;if(!fRAF)fPad();
+ fM=uiModal(FU,{ret:()=>$('#bset'),first:FB,onEsc:fExit});const rm=fRM();setTimeout(()=>{if(F)FU.classList.add('on')},rm?0:500);setTimeout(()=>{if(F)fRdy=true},rm?0:650)}
+function fExit(){if(!F)return;F=null;fRdy=false;tipHide();FU.classList.remove('on');if(fM){const m=fM;fM=null;m.close()}setTimeout(()=>{if(!F)FU.hidden=true},fRM()?0:100);zfExit()}
+function fNext(x,y){if(!F||!fRdy||busy)return;const w=F,E=earned(w.g);if(E.length<2)return;const n=E[(E.indexOf(w.cur)+1)%E.length];rec(w.g).selected=n;AWx().save();anim(w,n,()=>{if(F!==w)return;FL.textContent=fTexts();if(x!=null)tipShow(w,x,y,true,1600)})}
+FB.onclick=fExit;FN.onclick=()=>fNext();
+FP.addEventListener('click',e=>{if(e.detail)fNext(e.clientX,e.clientY)});
+FU.addEventListener('pointerdown',e=>{fBG=e.target===FU?e.pointerId:null});FU.addEventListener('pointerup',e=>{if(fBG!==null&&e.pointerId===fBG&&e.target===FU&&fRdy)fExit();fBG=null});
+FU.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
 function preview(g,T,w,h){const e=AWx()&&rec(g).earned[T];if(!e)return null;const F=FLAGS[g],C=F.tiers[T],t=clothTex(g,T,e),dpr=Math.max(2,devicePixelRatio||1),c=document.createElement('canvas');c.width=w*dpr;c.height=h*dpr;c.style.width=w+'px';c.style.height=h+'px';c.setAttribute('role','img');
  c.setAttribute('aria-label',LZ(`${C.name[0]}錦旗，${F.title[0]}，${C.how[0]}。${C.side}。製作人托尼白。中華民國88年${e.month}月${e.day}日。`,`${C.name[1]} pennant, ${F.title[1]}, ${C.how[1]}. ${F.about} Producer Tony Pai. ${MONTH[e.month-1]} ${e.day}, 1999.`));
  const x=c.getContext('2d');x.scale(dpr,dpr);const k=h/2.33,cx=w/2,top=4,S2=v=>v*k,fw=S2(1.12),fh=fw*540/360,fy=top+S2(.47),fx=cx-fw/2;
