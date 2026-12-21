@@ -3,7 +3,7 @@ const G = window.__G, A = window.W31A, W31G = window.W31G;
 if (!G || !A || !W31G) return undefined;
 const { S, $, LZ, esc, THREE: T3 } = { ...G, THREE: window.THREE };
 const scr = $('#scr'), crt = $('#crt'), kk = $('#kk'), bar = $('#crtbar');
-const IDS = [...'123456789ABCDE'], USED = IDS.slice(0, 12), LAST = 12, TEXT_LAST = 8;
+const IDS = [...'123456789ABCD'], USED = IDS, LAST = 12, TEXT_LAST = 8, HELLO = 'D';
 const num = l => IDS.indexOf(l) + 1;
 const diskName = l => `Windoms 3.1 Chinese Edition Disk #${l}`;
 const FILES = ['GDI.EXE', 'ARRAY30.SET', 'A15.TBL', 'CFFONT.FOD', 'MINGLI16.FON', 'MINGLI.TT1', 'MINGLI.TT2', 'MINGLI.FOT', 'CALC.EXE', 'SOL.EXE', 'APPS.INF', 'PROGMAN.HLP', 'DRIVERS.INF', 'FONTS.INF'];
@@ -123,6 +123,7 @@ function read(on) {
 
 const mats = {};
 function labelTex(l) {
+  if (l === HELLO) return window.PRINTER_DESIGN.drHelloLabelTex(G);
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const x = c.getContext('2d'), t = new T3.CanvasTexture(c); t.encoding = T3.sRGBEncoding; t.anisotropy = 8;
   x.drawImage(A.im.label, 0, 0, 256, 256);
@@ -131,14 +132,14 @@ function labelTex(l) {
   w('Minisoft®', 41, 25, '#FFFFFF');
   w('Windoms™', 88, 25, '#222428'); w('3.1 中文版', 115, 22, '#222428');
   w(`磁片 #${l}`, 186, 46, '#1B4F9C', 900);
-  w(l === '1' ? '開機暨安裝程式 / Boot & Setup' : 'DE'.includes(l) ? '補充驅動與字型 / Drivers & Fonts' : '安裝檔案 / Setup Files', 214, 14, '#222428');
+  w(l === '1' ? '開機暨安裝程式 / Boot & Setup' : '安裝檔案 / Setup Files', 214, 14, '#222428');
   w('Chinese Edition (3.5" 1.44MB)', 236, 13, '#555555', 400);
   return t;
 }
 const meshes = {};
 function mesh(id) {
   const l = id[2]; if (meshes[l]) return meshes[l];
-  const g = new T3.Group(), body = l === '1' ? '#1F3A60' : '#222428';
+  const g = new T3.Group(), body = l === '1' ? '#1F3A60' : l === HELLO ? '#203C2C' : '#222428';
   G.bx(.62, .022, .65, body, 0, 0, 0, g);
   G.bx(.3, .026, .2, '#B8BDC4', .03, 0, -.22, g); G.bx(.08, .028, .14, body, .09, 0, -.22, g);
   G.bx(.05, .026, .05, '#E5E0D0', -.26, 0, .28, g);
@@ -146,34 +147,19 @@ function mesh(id) {
   p.rotation.x = -G.PI / 2; p.position.set(0, .0125, .11); g.add(p);
   return meshes[l] = g;
 }
-let boxG = null, lidG = null;
-const stack = {}, LID = 1.95;
+let boxG = null, fb = null;
+const stack = {};
 function makeBox() {
-  const face = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); f(x); const t = new T3.CanvasTexture(c); t.encoding = T3.sRGBEncoding; t.anisotropy = 8; return G.tmat(t); };
-  const f = '"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif';
-  const w = (x, s, a, y, z, b, max, col = '#3A3A3A') => { x.font = `${b} ${z}px ${f}`; x.fillStyle = col; x.fillText(s, a, y, max); };
-  const top = face(512, 512, x => {
-    x.drawImage(A.im.box, 0, 0, 512, 512);
-    w(x, '注意：打開封套前請詳閱授權合約。', 24, 66, 27, 700, 464);
-    w(x, 'Minisoft®', 296, 205, 36, 700, 200); w(x, 'Windoms™', 296, 262, 38, 900, 200, '#222428'); w(x, '3.1 中文版', 296, 312, 38, 900, 200, '#222428');
-    w(x, '14 片裝', 24, 438, 46, 900, 300, '#1B4F9C'); w(x, '(3.5" 高密度磁片 #1-#9, #A-#E)', 24, 482, 27, 700, 464);
-  });
-  const side = face(512, 290, x => { x.fillStyle = '#D9D4C7'; x.fillRect(0, 0, 512, 290); x.fillStyle = '#C8C3B5'; x.fillRect(0, 0, 512, 44); w(x, 'Windoms 3.1 中文版', 26, 140, 48, 900, 460, '#222428'); w(x, '3.5" (14 Disks)', 26, 206, 38, 700, 460); });
-  const plain = G.mat('#B8B2A4');
-  const part = (w0, h, d, m, x, y, z, p) => { const o = G.bx(w0, h, d, m, x, y, z, p); o.userData.act = 'w31box'; o.castShadow = o.receiveShadow = true; return o; };
-  boxG = new T3.Group(); boxG.position.set(6.72, .006, 1.5); boxG.rotation.y = -.15;
-  part(.68, .02, .68, plain, 0, .012, 0, boxG);
-  part(.72, .4, .025, [plain, plain, plain, plain, side, plain], 0, .2, .3575, boxG); part(.72, .4, .025, plain, 0, .2, -.3575, boxG);
-  part(.025, .4, .69, plain, -.3475, .2, 0, boxG); part(.025, .4, .69, plain, .3475, .2, 0, boxG);
-  lidG = new T3.Group(); lidG.position.set(0, .402, -.37); boxG.add(lidG);
-  part(.72, .02, .74, [plain, plain, top, plain, plain, plain], 0, .01, .37, lidG);
-  IDS.forEach((l, i) => { const m = mesh('fd' + l).clone(); m.position.set(0, .034 + (13 - i) * .0265, 0); m.traverse(o => { if (o.isMesh) o.userData.act = 'w31box'; }); m.visible = !USED.includes(l); boxG.add(m); stack[l] = m; });
-  boxG.visible = false; G.scene.add(boxG); lidG.rotation.x = S.w31 && S.w31.open ? -LID : 0;
+  fb = window.PRINTER_DESIGN.buildFloppyBox(G, { ids: IDS, act: 'w31box', makeDiskMesh: l => { const g = new T3.Group(), m = mesh('fd' + l).clone(); m.rotation.x = G.PI / 2; g.add(m); stack[l] = m; return g; } });
+  boxG = fb.group; boxG.position.set(6.85, .006, 1.35); boxG.rotation.y = -.18;
+  boxG.visible = false; G.scene.add(boxG); shut(); sync();
 }
+const shut = () => { const o = S.w31 && S.w31.open ? 1 : 0; fb.setKeyTurn(o); fb.setLid(o); };
+function sync() { const w = S.w31; IDS.forEach(l => { if (stack[l]) stack[l].visible = !(w && (w.open || w.fd === l)); }); }
 const showBox = () => { if (boxG) boxG.visible = !!(S.w31 && S.w31.seen); };
 
-USED.forEach(l => { G.IT['fd' + l] = [LZ(`磁片 #${l}`, `Disk #${l}`), 'fslot']; G.REQ['fd' + l] = () => G.mounted('fdd') && !S.fdIn; });
-const ready = Promise.all(['label', 'box'].map(k => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = A[k]; (A.im = A.im || {})[k] = i; }))).then(() => {
+USED.forEach(l => { G.IT['fd' + l] = [l === HELLO ? LZ('Dr. Hello 安裝片', 'Dr. Hello Disk') : LZ(`磁片 #${l}`, `Disk #${l}`), 'fslot']; G.REQ['fd' + l] = () => G.mounted('fdd') && !S.fdIn; });
+const ready = Promise.all(['label'].map(k => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = A[k]; (A.im = A.im || {})[k] = i; }))).then(() => {
   makeBox(); showBox();
   G.cardShot(USED.map(l => { const o = mesh('fd' + l).clone(); o.rotation.set(.35, -.12, 0); return [o, 'fd' + l]; }));
   document.querySelectorAll('#hand .card[data-id^="fd"]').forEach(e => { const i = e.querySelector('img'), id = e.dataset.id; if (i && G.ART[id]) i.src = G.ART[id]; });
@@ -183,14 +169,19 @@ const ready = Promise.all(['label', 'box'].map(k => new Promise(r => { const i =
 const cards = () => S.w31 && S.w31.open ? USED.filter(l => l !== S.w31.fd).map(l => 'fd' + l) : [];
 const doneDisk = l => pending() && num(l) < S.w31.dk;
 function marks() {
-  document.querySelectorAll('#hand .card[data-id^="fd"]').forEach(e => e.classList.toggle('dn', /^fd[1-9A-E]$/.test(e.dataset.id) && doneDisk(e.dataset.id[2])));
+  document.querySelectorAll('#hand .card[data-id^="fd"]').forEach(e => e.classList.toggle('dn', /^fd[1-9A-C]$/.test(e.dataset.id) && doneDisk(e.dataset.id[2])));
   if (grab) { grab.visible = S.fdIn && G.curN() === 'root'; G.Z.fslot.scale.set(...(G.curN() === 'root' ? [1.3, 1.8, 1] : [1, 1, 1])); }
 }
 function seen() { st().seen = true; S.w31.at = 'dos'; S.w31.drv = 'C'; showBox(); }
 const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tween = (d, f) => new Promise(r => { const t0 = performance.now(), s = () => { const e = Math.min(1, (performance.now() - t0) / d); f(e); if (e < 1) requestAnimationFrame(s); else r(); }; s(); });
 const ease = e => e < .5 ? 2 * e * e : 1 - 2 * (1 - e) * (1 - e);
-function lid(open) { const a = lidG.rotation.x, b = open ? -LID : 0; G.nz(.2, 700, .8, .4); G.nz(.1, 1900, 1, .25, .07); return tween(420, e => { lidG.rotation.x = a + (b - a) * ease(e); }); }
+async function lid(open) {
+  const a = open ? 0 : 1, b = 1 - a;
+  if (open) { G.nz(.05, 3800, 1.2, .12); G.tone(2600, .02, 'square', .015); await tween(220, e => fb.setKeyTurn(a + (b - a) * ease(e))); G.nz(.06, 2400, 1, .18); }
+  G.nz(.16, 900, .8, .3); G.nz(.08, 2600, 1, .2, .06); await tween(460, e => fb.setLid(a + (b - a) * ease(e)));
+  if (!open) { G.nz(.08, 1200, 1, .25); await tween(200, e => fb.setKeyTurn(a + (b - a) * ease(e))); G.nz(.05, 3800, 1.2, .12); G.tone(2600, .02, 'square', .015); }
+}
 const actor = l => { const m = mesh('fd' + l).clone(); m.traverse(o => { o.userData = { drag: 1, noPick: 1 }; }); return m; };
 const spot = o => { o.updateWorldMatrix(true, false); return { p: o.getWorldPosition(new T3.Vector3()), q: o.getWorldQuaternion(new T3.Quaternion()), s: 1 }; };
 const tilt = new T3.Quaternion().setFromEuler(new T3.Euler(.95, -.35, 0));
@@ -214,11 +205,11 @@ const landed = l => { S.landing.delete('fd' + l); G.layoutHand(); const e = card
 let moving = false;
 async function box() {
   if (moving) return; const w = st(), L = USED.filter(l => l !== w.fd); load();
-  if (still() || !lidG) { w.open = !w.open; S.sel = null; if (lidG) lidG.rotation.x = w.open ? -LID : 0; G.nz(.18, 700, .8, .45); G.save(); G.renderTray(); G.render(); return; }
+  if (still() || !fb) { w.open = !w.open; S.sel = null; if (fb) { shut(); sync(); } G.nz(.18, 700, .8, .45); G.save(); G.renderTray(); G.render(); return; }
   moving = true;
   try {
     if (!w.open) {
-      L.forEach(l => { stack[l].visible = true; }); await lid(true);
+      await lid(true);
       w.open = true; L.forEach(l => S.landing.add('fd' + l)); G.save(); G.renderTray();
       await Promise.all(L.map(async (l, i) => {
         await sleep(i * 85); const from = spot(stack[l]); stack[l].visible = false; G.nz(.05, 1500, 1.4, .16);
@@ -233,7 +224,7 @@ async function box() {
       }));
       await lid(false);
     }
-  } finally { L.forEach(l => { stack[l].visible = false; S.landing.delete('fd' + l); }); lidG.rotation.x = w.open ? -LID : 0; G.layoutHand(); moving = false; }
+  } finally { L.forEach(l => { S.landing.delete('fd' + l); }); shut(); sync(); G.layoutHand(); moving = false; }
 }
 const slotZ = G.flop.position.z, REST = slotZ + .08 - .325;
 let slide = 0, grab = G.bx(1.02, .3, .2, new T3.MeshBasicMaterial({ visible: false }), 0, G.flop.position.y - .04, slotZ + .02, G.flop.parent); grab.userData.act = 'fdeject'; grab.visible = false;
@@ -270,10 +261,10 @@ function ejected() {
   v.then(async m => {
     const from = spot(m); m.parent.remove(m); const e = cardOf(l);
     const to = w.open && e ? () => { const c = cardOf(l); return c ? onCard(c.getBoundingClientRect()) : from; } : () => spot(stack[l]);
-    await fly(m, () => from, to, 420, .35); if (w.open) landed(l);
+    await fly(m, () => from, to, 420, .35); if (w.open) landed(l); else sync();
   });
 }
-function restored() { const w = S.w31; if (!w) return; if (!USED.includes(w.fd)) w.fd = null; S.fdIn = !!w.fd && G.mounted('fdd'); if (!S.fdIn) w.fd = null; if (lidG) lidG.rotation.x = w.open ? -LID : 0; showBox(); }
+function restored() { const w = S.w31; if (!w) return; if (!USED.includes(w.fd)) w.fd = null; S.fdIn = !!w.fd && G.mounted('fdd'); if (!S.fdIn) w.fd = null; if (fb) { shut(); sync(); } showBox(); }
 
 let P = null;
 const idle = () => ({ run: -1 });
