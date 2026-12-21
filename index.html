@@ -1759,6 +1759,7 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{tran
     <tr><td>LINE IN／MIC</td><td>音效卡擋板上的藍色、粉紅色孔</td><td>錄音用，接喇叭不會有聲音</td></tr>
     <tr data-hint="modem-lan"><td>RJ-45</td><td>網路卡擋板上的方孔</td><td>ADSL 數據機的網路線</td></tr>
     <tr data-hint="modem-serial"><td>COM1</td><td>背板左上方兩個青綠色 9 針孔中，上面那個</td><td>56K 數據機的序列線</td></tr>
+    <tr data-hint="printer-cable"><td>LPT1</td><td>COM 孔旁邊的紫紅色 25 針長孔</td><td>列表機的印表機傳輸線</td></tr>
     <tr><td>AC IN</td><td>電源供應器上的三孔插座</td><td>主機電源線</td></tr></table>
     <p data-hint="ps2-swap">鍵盤接紫色圓孔，滑鼠接綠色圓孔。</p>
     <p data-hint="pc-power">主機電源線有兩端，一端接主機，另一端接電源插座。</p>
@@ -1770,6 +1771,9 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{tran
     <p data-hint="modem-power">數據機變壓器插進牆上插座下方的空孔。</p>
     <p data-hint="modem-phone">電話線兩頭都要接：一頭插牆上的電話線孔，另一頭插數據機背面的 LINE 孔。</p>
     <p>接好後，點桌面上的「連線到 HiiNet」就能上網。</p>
+    <p data-hint="printer-place">裝好 Windoms 95 後會多一台撞針式列表機，把它放在桌面最左邊。</p>
+    <p data-hint="printer-power">列表機的電源線插到延長線上的空孔。</p>
+    <p data-hint="printer-paper">列表機要裝上連續報表紙才能列印。</p>
     <p>鍵盤、滑鼠請在開機前接好。開機的嗶聲來自主機板，跟喇叭無關。</p></section>
   <section class="pg"><h2>BIOS 設定與重新開機</h2>
     <p data-hint="bios-setup">開機自我測試時按 Del 進入 SETUP。按 Enter 切換，按 F10 儲存並重新開機。</p>
@@ -1862,7 +1866,7 @@ Object.assign(EN,{"這個資料夾是空的。": "This folder is empty.","無法
 Object.assign(EN,{"除錯模式：ON":"Debug mode: ON","除錯模式：OFF":"Debug mode: OFF","自動組裝 PC":"Auto-build PC","滿版":"Fill","外框":"Bezel","返回":"Back","最小化":"Minimize","工作列":"Taskbar"});
 Object.assign(EN,{"磁碟機：光碟機、軟碟機與硬碟的安裝方式，見「磁碟機」一頁。": "Drives: see the Drives page to install the CD-ROM drive, floppy drive and hard drive.","磁碟機": "Drives","取下最上面的槽蓋，從正面推入 5.25 吋光碟機。": "Remove the top bay cover and slide the 5.25-inch CD-ROM drive in from the front.","取下 3.5 吋槽蓋，從正面推入軟碟機。": "Remove the 3.5-inch bay cover and slide the floppy drive in from the front.","硬碟標籤朝上，從機殼內側推入下方的 3.5 吋機架。": "With the label facing up, slide the hard drive into the lower 3.5-inch bay from inside the case.","對齊側面的螺絲孔，點兩個孔鎖上螺絲。另一側會自動鎖好。": "Line up the screw holes on the side. Click both holes to fasten the screws. The other side is secured automatically.","機殼正面": "Front","機殼內側": "Inside","固定螺絲": "Mounting screws","十字螺絲起子": "Phillips screwdriver"});
 Object.assign(EN,{"拖動插好的接頭，就能把它拔下來。": "Drag a connected plug to unplug it.","機殼正面的大按鈕是電源，下方的小按鈕是 RESET。按下機殼正面的大按鈕，試著開機。": "On the front of the case, the large button is power and the small one below it is RESET. Press the large button on the front of the case to turn on the PC.","開機時不能拆裝主機內部的零件。先按機殼正面的電源鈕關機。": "You cannot fit or remove internal parts while the PC is on. Press the power button on the front of the case to turn it off first.","把機殼放到桌上，再開始安裝裡面的零件。": "Place the case on the desk before installing the parts inside.","電源供應器裝在機殼內最上方。": "The power supply mounts at the top, inside the case.","主機板對準銅柱鎖上，背板接頭要對齊擋板開口。": "Line the motherboard up with the standoffs; the rear connectors must match the openings in the I/O shield.","CPU：": "CPU: ","散熱：": "Cooling: ","記憶體：": "Memory: ","擴充卡：": "Expansion cards: ","排線：": "Cables: ","電源線：": "Power: ","先扳起 CPU 插座旁的拉桿。": "Lift the lever beside the CPU socket first. ","對準缺角，將 CPU 放入插座。": "Line up the marked corner and place the CPU in the socket. ","壓下拉桿，將 CPU 固定好。": "Lower the lever to secure the CPU.","裝風扇前，先在 CPU 中央塗一點散熱膏。": "Apply a little thermal paste to the center of the CPU before fitting the fan. ","把散熱風扇裝在 CPU 上。": "Fit the heatsink fan on the CPU. ","點一下散熱片的扣具，把它扣好。": "Click the heatsink clip to secure it. ","將風扇線接到主機板的 CPU FAN。": "Connect the fan cable to CPU FAN on the motherboard.","對準缺口，把記憶體垂直放進插槽。": "Line up the notch and set the RAM straight into the slot. ","記憶體放進插槽後，再按一下，讓兩側卡榫扣上。": "After inserting the RAM, press it again until both clips lock into place.","顯示卡插褐色的 AGP 插槽。": "Graphics card into the brown AGP slot. ","音效卡插下方的 PCI1。": "Sound card into PCI1 just below it.","IDE 排線一端接主機板 IDE1。": "One end of the IDE cable goes to IDE1 on the motherboard. ","排線中段或末端的接頭接硬碟。": "The middle or end connector goes to the hard drive. ","另一個接頭接光碟機。": "The other connector goes to the CD-ROM drive. ","軟碟機用較窄的軟碟排線。": "The floppy drive uses the narrower floppy cable.","ATX 20 針接主機板。": "The 20-pin ATX plug goes to the motherboard. ","大 4P 接硬碟。": "A large 4-pin plug goes to the hard drive. ","另一個大 4P 接光碟機。": "Another large 4-pin plug goes to the CD-ROM drive. ","小 4P 接軟碟機。": "The small 4-pin plug goes to the floppy drive.","點跳線帽可以切換 Master（MA）、Slave（SL）、Cable Select（CS）。": "Click the jumper cap to switch between Master (MA), Slave (SL) and Cable Select (CS).","設成 CS 時，接在排線末端的是 Master，接在中段的是 Slave。": "With CS, the device on the end connector is Master and the one on the middle connector is Slave.","同一條 IDE 排線上的兩台裝置，一台設為 Master，另一台設為 Slave。": "Set one device on the IDE cable to Master and the other to Slave.","只接一台硬碟時，請把跳線設為 Master。": "With only one hard drive connected, set its jumper to Master.","把螢幕放到桌上。": "Place the monitor on the desk.","把鍵盤放在螢幕前方。": "Place the keyboard in front of the monitor.","把滑鼠放在鍵盤旁邊。": "Place the mouse beside the keyboard.","把喇叭放在螢幕旁邊。": "Place the speakers beside the monitor.","鍵盤接紫色圓孔，滑鼠接綠色圓孔。": "Plug the keyboard into the purple port and the mouse into the green port.","主機電源線有兩端，一端接主機，另一端接電源插座。": "Connect one end of the power cord to the PC and the other to a power outlet.","螢幕的電源線兩頭都要接：一頭插螢幕背面，另一頭插延長線。": "Connect both ends of the monitor power cable: one into the back of the monitor, the other into the power strip.","螢幕的 VGA 訊號線兩頭都要接：一頭插螢幕背面，另一頭插顯示卡。": "Connect both ends of the VGA cable: one into the back of the monitor, the other into the graphics card.","延長線也要插到牆上的插座才有電。": "Plug the power strip into a wall outlet to supply power.","喇叭要另外插電。": "The speakers need their own power.","開機自我測試時按 Del 進入 SETUP。按 Enter 切換，按 F10 儲存並重新開機。": "Press Del during the power-on self test to enter SETUP. Enter changes a value; F10 saves and restarts.","Boot Sequence 決定開機順序：C 是硬碟、CDROM 是光碟機、A 是軟碟機。": "Boot Sequence sets the boot order: C is the hard drive, CDROM the CD-ROM drive, A the floppy drive.","沒有要使用軟碟機時，可以按 F1 繼續。": "If you are not using a floppy drive, press F1 to continue.","按 RESET 會直接重新開機，不必關掉電源。": "RESET restarts the computer without turning the power off.","滑鼠只在開機時偵測。滑鼠接好後，按 RESET 重新開機。": "The mouse is only detected at startup. After connecting the mouse, press RESET to restart the PC.","軟碟機裡有不能開機的磁片": "A non-bootable floppy disk is in the drive"});
-Object.assign(EN,{"REALFAKE PCI 網路卡":"REALFAKE PCI NIC","USRoboticz ADSL 數據機":"USRoboticz ADSL Modem","USRoboticz 56K 數據機":"USRoboticz 56K Modem","數據機":"Modem","RS-232 序列埠線":"RS-232 Serial Cable","數據機變壓器":"Modem Power Adapter","RJ-45 網路線":"RJ-45 Network Cable","RJ-11 電話線":"RJ-11 Phone Cord","RJ-11 電話線（牆壁端）":"RJ-11 Phone Cord (wall end)","RJ-11 電話線（數據機端）":"RJ-11 Phone Cord (modem end)","連線到 HiiNet":"Connect To HiiNet","網路上的芳鄰":"Network Neighborhood","附屬應用程式":"Accessories","網路卡插再下面的 PCI2。":"The network card goes in PCI2, just below it. ","網路卡擋板上的方孔":"Square jack on the network card bracket","ADSL 數據機的網路線":"ADSL modem network cable","背板左上方兩個青綠色 9 針孔中，上面那個":"The upper of the two teal 9-pin ports at the upper left of the rear panel","56K 數據機的序列線":"56K modem serial cable","把數據機放在桌面左側的空位。ADSL 或 56K 可以在「選單」裡更換。":"Place the modem in the empty space on the left side of the desk. You can switch between ADSL and 56K in the Menu.","數據機變壓器插進牆上插座下方的空孔。":"Plug the modem power adapter into the empty lower socket of the wall outlet.","電話線兩頭都要接：一頭插牆上的電話線孔，另一頭插數據機背面的 LINE 孔。":"Connect both ends of the phone cord: one to the wall phone jack, the other to the LINE jack on the back of the modem.","接好後，點桌面上的「連線到 HiiNet」就能上網。":"When everything is connected, open Connect To HiiNet on the desktop to go online.","56K 撥接出現「錯誤 630」":"56K dial-up shows Error 630","56K 撥接出現「錯誤 633」":"56K dial-up shows Error 633","序列線沒有接到主機背板的 COM1":"The serial cable is not connected to COM1 on the back of the PC","56K 撥接出現「錯誤 680」":"56K dial-up shows Error 680","連線出現「錯誤 769」":"Connecting shows Error 769","找不到網路卡：網路卡沒裝好":"No network card found: the card is not installed","「錯誤 678」，數據機 PWR 燈沒亮":"Error 678, modem PWR light is off","數據機沒有電：變壓器要插在有電的插座":"The modem has no power: plug its adapter into a live outlet","「錯誤 678」，數據機 LAN 燈沒亮":"Error 678, modem LAN light is off","網路線沒有接到網路卡":"The network cable is not connected to the network card","「錯誤 678」，數據機 DSL 燈一直閃":"Error 678, modem DSL light keeps blinking","電話線沒接好，要接牆上電話孔與數據機的 LINE 孔":"The phone cord is not connected from the wall jack to the LINE jack on the modem"});
+Object.assign(EN,{"REALFAKE PCI 網路卡":"REALFAKE PCI NIC","USRoboticz ADSL 數據機":"USRoboticz ADSL Modem","USRoboticz 56K 數據機":"USRoboticz 56K Modem","數據機":"Modem","RS-232 序列埠線":"RS-232 Serial Cable","數據機變壓器":"Modem Power Adapter","EPSOM LX-800 撞針式列表機":"EPSOM LX-800 Dot Matrix Printer","連續報表紙":"Continuous Form Paper","列表機電源線":"Printer Power Cord","印表機傳輸線":"Printer Cable","列表機":"Printer","列表機的位置":"Printer spot","送紙處":"Paper feed","RJ-45 網路線":"RJ-45 Network Cable","RJ-11 電話線":"RJ-11 Phone Cord","RJ-11 電話線（牆壁端）":"RJ-11 Phone Cord (wall end)","RJ-11 電話線（數據機端）":"RJ-11 Phone Cord (modem end)","連線到 HiiNet":"Connect To HiiNet","網路上的芳鄰":"Network Neighborhood","附屬應用程式":"Accessories","網路卡插再下面的 PCI2。":"The network card goes in PCI2, just below it. ","網路卡擋板上的方孔":"Square jack on the network card bracket","ADSL 數據機的網路線":"ADSL modem network cable","背板左上方兩個青綠色 9 針孔中，上面那個":"The upper of the two teal 9-pin ports at the upper left of the rear panel","COM 孔旁邊的紫紅色 25 針長孔":"The long magenta 25-pin port next to the COM ports","列表機的印表機傳輸線":"The printer cable","裝好 Windoms 95 後會多一台撞針式列表機，把它放在桌面最左邊。":"Once Windoms 95 is installed you get a dot matrix printer. Put it at the far left of the desk.","列表機的電源線插到延長線上的空孔。":"Plug the printer power cord into a free socket on the power strip.","列表機要裝上連續報表紙才能列印。":"The printer needs continuous form paper before it can print.","56K 數據機的序列線":"56K modem serial cable","把數據機放在桌面左側的空位。ADSL 或 56K 可以在「選單」裡更換。":"Place the modem in the empty space on the left side of the desk. You can switch between ADSL and 56K in the Menu.","數據機變壓器插進牆上插座下方的空孔。":"Plug the modem power adapter into the empty lower socket of the wall outlet.","電話線兩頭都要接：一頭插牆上的電話線孔，另一頭插數據機背面的 LINE 孔。":"Connect both ends of the phone cord: one to the wall phone jack, the other to the LINE jack on the back of the modem.","接好後，點桌面上的「連線到 HiiNet」就能上網。":"When everything is connected, open Connect To HiiNet on the desktop to go online.","56K 撥接出現「錯誤 630」":"56K dial-up shows Error 630","56K 撥接出現「錯誤 633」":"56K dial-up shows Error 633","序列線沒有接到主機背板的 COM1":"The serial cable is not connected to COM1 on the back of the PC","56K 撥接出現「錯誤 680」":"56K dial-up shows Error 680","連線出現「錯誤 769」":"Connecting shows Error 769","找不到網路卡：網路卡沒裝好":"No network card found: the card is not installed","「錯誤 678」，數據機 PWR 燈沒亮":"Error 678, modem PWR light is off","數據機沒有電：變壓器要插在有電的插座":"The modem has no power: plug its adapter into a live outlet","「錯誤 678」，數據機 LAN 燈沒亮":"Error 678, modem LAN light is off","網路線沒有接到網路卡":"The network cable is not connected to the network card","「錯誤 678」，數據機 DSL 燈一直閃":"Error 678, modem DSL light keeps blinking","電話線沒接好，要接牆上電話孔與數據機的 LINE 孔":"The phone cord is not connected from the wall jack to the LINE jack on the modem"});
 if(LANG==='en'){document.documentElement.lang='en';trNode(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trNode(m.target);else m.addedNodes.forEach(trNode)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:I18A})}
 function setLang(l){try{localStorage.setItem('1999-lang',l)}catch(_){}location.reload()}
 {
@@ -1879,9 +1883,9 @@ const box3=(x,y,w,h,f=B,l=BL,d=BD)=>R(x,y,w,h,f)+R(x,y,w,2,l)+R(x,y,2,h,l)+R(x+w
 const P=(d,c,w=3)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
 
 /* ---------- 資料 ---------- */
-const IT={case:['主機殼','casez'],psu:['電源供應器 300W','psuz'],mb:['主機板','mbz'],snd:['音效卡','snd'],nic:['REALFAKE PCI 網路卡','nicz'],modem:['USRoboticz ADSL 數據機','modemz'],spk:['喇叭（一對）','spkz'],cpu:['CPU 233MHz','cpu'],paste:['散熱膏','paste'],fan:['CPU 散熱風扇','fan'],ram:['記憶體 32MB','ram'],vga:['AGP 顯示卡','vga'],hdd:['硬碟 4.3GB','hdd'],cdrom:['光碟機 24X','cdrom'],fdd:['軟碟機 1.44MB','fdd'],ide:['IDE 排線','ide'],monitor:['15 吋 CRT 螢幕','monitor'],kb:['鍵盤','kbz'],ms:['滑鼠','msz'],pcord:['主機電源線','strip'],cd:['光碟','tray'],fd:['3.5 吋磁片','fslot']};
-const ORDER=['case','psu','mb','monitor','cpu','paste','fan','ram','vga','snd','nic','hdd','cdrom','fdd','ide','kb','ms','spk','modem','pcord','fd'];
-const SV={casez:'front',psuz:'side',mbz:'side',snd:'side',spkz:'front',cpu:'side',paste:'side',fan:'side',ram:'side',vga:'side',hdd:'side',cdrom:'side',fdd:'side',ide:'side',monitor:'front',kbz:'front',msz:'front',strip:'front',tray:'front',fslot:'front',nicz:'side',modemz:'front'};
+const IT={case:['主機殼','casez'],psu:['電源供應器 300W','psuz'],mb:['主機板','mbz'],snd:['音效卡','snd'],nic:['REALFAKE PCI 網路卡','nicz'],modem:['USRoboticz ADSL 數據機','modemz'],spk:['喇叭（一對）','spkz'],cpu:['CPU 233MHz','cpu'],paste:['散熱膏','paste'],fan:['CPU 散熱風扇','fan'],ram:['記憶體 32MB','ram'],vga:['AGP 顯示卡','vga'],hdd:['硬碟 4.3GB','hdd'],cdrom:['光碟機 24X','cdrom'],fdd:['軟碟機 1.44MB','fdd'],ide:['IDE 排線','ide'],monitor:['15 吋 CRT 螢幕','monitor'],kb:['鍵盤','kbz'],ms:['滑鼠','msz'],pcord:['主機電源線','strip'],cd:['光碟','tray'],fd:['3.5 吋磁片','fslot'],printer:['EPSOM LX-800 撞針式列表機','printerz'],paper:['連續報表紙','prpaper']};
+const ORDER=['case','psu','mb','monitor','cpu','paste','fan','ram','vga','snd','nic','hdd','cdrom','fdd','ide','kb','ms','spk','modem','printer','paper','pcord','fd'],LATE=['fd','printer','paper'];
+const SV={casez:'front',psuz:'side',mbz:'side',snd:'side',spkz:'front',cpu:'side',paste:'side',fan:'side',ram:'side',vga:'side',hdd:'side',cdrom:'side',fdd:'side',ide:'side',monitor:'front',kbz:'front',msz:'front',strip:'front',tray:'front',fslot:'front',nicz:'side',modemz:'front',printerz:'front',prpaper:'front'};
 const VN4=['正面','左側（拆開）','背面','右側'],VK=['front','side','back','right'];
 const MSG={case:'米白色的直立式機殼放上桌了。側板已拆下，裡面空空的。',psu:'電源供應器鎖進機殼上方，一束黃黑色的線垂下來。',mb:'主機板鎖在銅柱上，背後的接頭剛好對齊擋板。',snd:'音效卡插進 PCI 插槽，鎖上擋板。',spk:'一對米白色的喇叭，放在螢幕兩邊。',cpu:'CPU 對準缺角放進去，壓下拉桿。',paste:'在 CPU 正中間擠了一小坨散熱膏。',fan:'風扇裝好了。…電線還垂在旁邊。',ram:'記憶體插進去了。…好像有點緊？',vga:'顯示卡插進褐色的 AGP 插槽。',hdd:'硬碟鎖進機架。背後有個小小的跳線帽。',cdrom:'光碟機推進最上面的機架。',fdd:'軟碟機裝好了。',ide:'排線插上主機板的 IDE1 了。線上還有兩個接頭，要接到硬碟和光碟機。',monitor:'沉甸甸的 CRT 螢幕放上桌了。背後垂著兩條線。',kb:'鍵盤放好了。電線末端是紫色接頭。',ms:'滑鼠放好了。電線末端是綠色接頭。',pcord:'電源線插上延長線了。另一頭要接到主機背後。',cd:'光碟放上托盤。'};
 const CMSG={'p-atx':'主機板的 ATX 電源接頭插好了。','p-lineout':'綠色插頭插進音效卡的 LINE OUT。','p-fan':'風扇的線接上 CPU FAN 插座。','p-hdd':'排線接上硬碟。','p-cd':'排線接上光碟機。','p-acin':'主機電源線插好了。','p-strip':'螢幕插頭插上延長線。','p-vga':'鎖上藍色接頭的兩顆螺絲。','p-kb':'插進紫色的孔。','p-ms':'插進綠色的孔。'};
@@ -2044,11 +2048,11 @@ WI.ie=`<image href="${(window.NIGHT||{}).browser||''}" width="16" height="16"/>`
 const ico=k=>`<svg viewBox="0 0 16 16" class="i">${WI[k]}</svg>`;
 
 /* ---------- 紙箱 ---------- */
-const CN={atx:'ATX 電源接頭',fan:'CPU 風扇的線',ideA:'IDE 排線（中段接頭）',ideB:'IDE 排線（末端接頭）',pcord:'主機電源線（另一頭）',hddp:'大 4P 電源線',cdp:'大 4P 電源線',fddp:'軟碟機電源線（小 4P）',fddc:'軟碟排線',fp:'前面板線（電源開關、燈號）',spka:'喇叭音源線（綠色）',spkp:'喇叭電源線',scord:'延長線插頭',mpow:'螢幕電源線',vgac:'螢幕訊號線（VGA）',kbc:'鍵盤線',msc:'滑鼠線',mdp:'數據機變壓器',lan:'RJ-45 網路線',mds:'RS-232 序列埠線',phone:'RJ-11 電話線'};
+const CN={atx:'ATX 電源接頭',fan:'CPU 風扇的線',ideA:'IDE 排線（中段接頭）',ideB:'IDE 排線（末端接頭）',pcord:'主機電源線（另一頭）',hddp:'大 4P 電源線',cdp:'大 4P 電源線',fddp:'軟碟機電源線（小 4P）',fddc:'軟碟排線',fp:'前面板線（電源開關、燈號）',spka:'喇叭音源線（綠色）',spkp:'喇叭電源線',scord:'延長線插頭',mpow:'螢幕電源線',vgac:'螢幕訊號線（VGA）',kbc:'鍵盤線',msc:'滑鼠線',mdp:'數據機變壓器',lan:'RJ-45 網路線',mds:'RS-232 序列埠線',phone:'RJ-11 電話線',prp:'列表機電源線',prc:'印表機傳輸線'};
 const cicon=c=>{const col=PLUG[c.type][3]||c.pc,w=c.r>.04?5:3.5;return `<svg viewBox="0 0 40 28">${P('M2 25 C 12 25, 10 14, 22 14','#3a2e1f',w+2)}${P('M2 25 C 12 25, 10 14, 22 14',c.col,w)}${R(21,7,13,14,'#3a2e1f')}${R(22,8,11,12,col)}${R(33,11,5,6,'#9a9a9a')}</svg>`};
 const ART={};
 // 每張卡的目的地：零件看放置區，線材看要插的插孔；依聚焦層級（外 → 內）、再依該層預設視角的左 → 右排序
-const CTGT={atx:'p-atx',fan:'p-fan',ideA:'p-hdd',ideB:'p-cd',hddp:'p-hddpw',cdp:'p-cdpw',fddp:'p-fddpw',fddc:'p-fdd',fp:'p-fp',spka:'p-lineout',spkp:'p-strip2',mpow:'p-strip0',vgac:'p-vga',kbc:'p-kb',msc:'p-ms',scord:'p-wall0',mdp:'p-wall1',lan:'p-nic-rj45',mds:'p-com1',phone:'p-phone-wall'};
+const CTGT={atx:'p-atx',fan:'p-fan',ideA:'p-hdd',ideB:'p-cd',hddp:'p-hddpw',cdp:'p-cdpw',fddp:'p-fddpw',fddc:'p-fdd',fp:'p-fp',spka:'p-lineout',spkp:'p-strip2',mpow:'p-strip0',vgac:'p-vga',kbc:'p-kb',msc:'p-ms',scord:'p-wall0',mdp:'p-wall1',lan:'p-nic-rj45',mds:'p-com1',phone:'p-phone-wall',prp:'p-strip3',prc:'p-lpt'};
 let NORD=null;const nRight=k=>{if(k==='root')return V(1,0,0);const v=NODES[k].v;return V(v[2],0,-v[0]).normalize()};
 function nord(){if(NORD)return NORD;const N={};let i=0;const walk=(k,d)=>{N[k]=[d,i++];const r=nRight(k);Object.keys(NODES).filter(c=>NODES[c].p===k).map(c=>[c,nodeBox(c).getCenter(V(0,0,0)).dot(r)]).sort((a,b)=>a[1]-b[1]).forEach(([c])=>walk(c,d+1))};walk('root',0);return NORD=N}
 function cardKey(id){let node,pos,ti;if(id.startsWith('c:')){const c=id.slice(2),p=c==='pcord'?(S.pcEnd==='case'?'p-strip':'p-acin'):CTGT[c],P=PB[p];node=PO[p];pos=wp(P.o,P.p);ti=100+CAB.findIndex(q=>q.id===c)}
@@ -2058,7 +2062,7 @@ function sortCards(L){try{const K=new Map(L.map(id=>[id,cardKey(id)]));return L.
 function cardIds(){return sortCards(ORDER.filter(id=>!used(id)&&S.dealt.has(id)).concat(typeof CAB==='undefined'?[]:CAB.filter(c=>c.ex()&&!c.port&&!(S.cd&&S.cd.id==='c:'+c.id&&false)&&S.dealt.has('c:'+c.id)).map(c=>'c:'+c.id)).concat(window.W31?W31.cards():[]))}
 const cname=id=>MTW&&MTW[id.slice(2)]?MTW[id.slice(2)].n[!S.tw[id.slice(2)]?0:S.tw[id.slice(2)].end==='mon'?1:2]:id==='c:pcord'?(S.pcEnd==='case'?'主機電源線（插頭端）':'主機電源線（主機端）'):id.startsWith('c:')?CN[id.slice(2)]:IT[id][0];
 // 卡片上只寫短名稱，讓圖片大一點；完整名稱留在 aria-label
-const CSH={'主機殼':['機殼','Case'],'電源供應器 300W':['電源供應器','PSU'],'主機板':['主機板','Motherboard'],'音效卡':['音效卡','Sound Card'],'喇叭（一對）':['喇叭','Speakers'],'CPU 233MHz':['CPU','CPU'],'散熱膏':['散熱膏','Paste'],'CPU 散熱風扇':['風扇','CPU Fan'],'記憶體 32MB':['記憶體','RAM'],'AGP 顯示卡':['顯示卡','Graphics'],'硬碟 4.3GB':['硬碟','Hard Drive'],'光碟機 24X':['光碟機','CD-ROM'],'軟碟機 1.44MB':['軟碟機','Floppy'],'IDE 排線':['IDE 排線','IDE Cable'],'15 吋 CRT 螢幕':['螢幕','Monitor'],'鍵盤':['鍵盤','Keyboard'],'滑鼠':['滑鼠','Mouse'],'主機電源線':['電源線','Power Cord'],'光碟':['光碟','CD'],'3.5 吋磁片':['磁片','Floppy Disk'],'ATX 電源接頭':['ATX 電源','ATX Power'],'CPU 風扇的線':['風扇線','Fan Cable'],'IDE 排線（中段接頭）':['IDE 中段','IDE Middle'],'IDE 排線（末端接頭）':['IDE 末端','IDE End'],'主機電源線（另一頭）':['電源線','Power Cord'],'主機電源線（插頭端）':['電源線插頭','Power Plug'],'主機電源線（主機端）':['電源線','Power Cord'],'大 4P 電源線':['大 4P','Large 4-pin'],'軟碟機電源線（小 4P）':['小 4P','Small 4-pin'],'軟碟排線':['軟碟排線','Floppy Cable'],'前面板線（電源開關、燈號）':['前面板線','Front Panel'],'喇叭音源線（綠色）':['音源線','Audio Cable'],'喇叭電源線':['喇叭電源','Speaker Power'],'延長線插頭':['延長線','Power Strip'],'螢幕電源線':['螢幕電源','Monitor Power'],'螢幕電源線（插頭端）':['螢幕電源','Monitor Power'],'螢幕電源線（螢幕端）':['螢幕電源','Monitor Power'],'螢幕訊號線（VGA）':['VGA 線','VGA Cable'],'螢幕訊號線（接主機端）':['VGA 線','VGA Cable'],'螢幕訊號線（接螢幕端）':['VGA 線','VGA Cable'],'鍵盤線':['鍵盤線','KB Cable'],'滑鼠線':['滑鼠線','Mouse Cable'],'REALFAKE PCI 網路卡':['網路卡','NIC'],'USRoboticz ADSL 數據機':['數據機','Modem'],'USRoboticz 56K 數據機':['數據機','Modem'],'RS-232 序列埠線':['序列線','Serial'],'數據機變壓器':['變壓器','Modem PWR'],'RJ-45 網路線':['網路線','LAN Cable'],'RJ-11 電話線':['電話線','Phone'],'RJ-11 電話線（牆壁端）':['電話線','Phone'],'RJ-11 電話線（數據機端）':['電話線','Phone']},cshort=n=>CSH[n]?LZ(...CSH[n]):n;
+const CSH={'主機殼':['機殼','Case'],'電源供應器 300W':['電源供應器','PSU'],'主機板':['主機板','Motherboard'],'音效卡':['音效卡','Sound Card'],'喇叭（一對）':['喇叭','Speakers'],'CPU 233MHz':['CPU','CPU'],'散熱膏':['散熱膏','Paste'],'CPU 散熱風扇':['風扇','CPU Fan'],'記憶體 32MB':['記憶體','RAM'],'AGP 顯示卡':['顯示卡','Graphics'],'硬碟 4.3GB':['硬碟','Hard Drive'],'光碟機 24X':['光碟機','CD-ROM'],'軟碟機 1.44MB':['軟碟機','Floppy'],'IDE 排線':['IDE 排線','IDE Cable'],'15 吋 CRT 螢幕':['螢幕','Monitor'],'鍵盤':['鍵盤','Keyboard'],'滑鼠':['滑鼠','Mouse'],'主機電源線':['電源線','Power Cord'],'光碟':['光碟','CD'],'3.5 吋磁片':['磁片','Floppy Disk'],'ATX 電源接頭':['ATX 電源','ATX Power'],'CPU 風扇的線':['風扇線','Fan Cable'],'IDE 排線（中段接頭）':['IDE 中段','IDE Middle'],'IDE 排線（末端接頭）':['IDE 末端','IDE End'],'主機電源線（另一頭）':['電源線','Power Cord'],'主機電源線（插頭端）':['電源線插頭','Power Plug'],'主機電源線（主機端）':['電源線','Power Cord'],'大 4P 電源線':['大 4P','Large 4-pin'],'軟碟機電源線（小 4P）':['小 4P','Small 4-pin'],'軟碟排線':['軟碟排線','Floppy Cable'],'前面板線（電源開關、燈號）':['前面板線','Front Panel'],'喇叭音源線（綠色）':['音源線','Audio Cable'],'喇叭電源線':['喇叭電源','Speaker Power'],'延長線插頭':['延長線','Power Strip'],'螢幕電源線':['螢幕電源','Monitor Power'],'螢幕電源線（插頭端）':['螢幕電源','Monitor Power'],'螢幕電源線（螢幕端）':['螢幕電源','Monitor Power'],'螢幕訊號線（VGA）':['VGA 線','VGA Cable'],'螢幕訊號線（接主機端）':['VGA 線','VGA Cable'],'螢幕訊號線（接螢幕端）':['VGA 線','VGA Cable'],'鍵盤線':['鍵盤線','KB Cable'],'滑鼠線':['滑鼠線','Mouse Cable'],'REALFAKE PCI 網路卡':['網路卡','NIC'],'USRoboticz ADSL 數據機':['數據機','Modem'],'USRoboticz 56K 數據機':['數據機','Modem'],'RS-232 序列埠線':['序列線','Serial'],'數據機變壓器':['變壓器','Modem PWR'],'RJ-45 網路線':['網路線','LAN Cable'],'RJ-11 電話線':['電話線','Phone'],'RJ-11 電話線（牆壁端）':['電話線','Phone'],'RJ-11 電話線（數據機端）':['電話線','Phone'],'EPSOM LX-800 撞針式列表機':['列表機','Printer'],'連續報表紙':['報表紙','Paper'],'列表機電源線':['列表機電源','Printer PWR'],'印表機傳輸線':['傳輸線','LPT Cable']},cshort=n=>CSH[n]?LZ(...CSH[n]):n;
 function mkCard(id){const d=document.createElement('div');d.className='card'+(id.startsWith('c:')?' cab':'');d.dataset.id=id;d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label',cname(id));d.innerHTML=`<span class="well"><img alt="" src="${ART[id==='c:pcord'&&S.pcEnd==='case'?'c:pcord#wall':id==='c:mpow'&&S.tw&&S.tw.mpow&&S.tw.mpow.end==='far'?'c:pcord':id]||''}"></span><b>${cshort(cname(id))}</b>`;return d}
 function renderTray(){if(!hand)return;let ids=cardIds();if(typeof CAB!=='undefined')CAB.forEach(c=>{if(c.ex()&&!c.port&&!S.dealt.has('c:'+c.id)&&!S.intro){S.dealt.add('c:'+c.id);ids.push('c:'+c.id);S.newCards.push('c:'+c.id)}});
  ids=sortCards(ids);const have=new Map([...hand.children].map(e=>[e.dataset.id,e]));have.forEach((e,id)=>{if(!ids.includes(id)&&!(S.cd&&S.cd.id===id))e.remove()});
@@ -2587,8 +2591,10 @@ const modemG=grp(-4.3,0,-.85,scene);PT.modem=modemG;{const D=modemG,C='#e3dcc8';
  bx(.07,.05,.03,'#c0392b',-.4,.08,-.34,D);cy(.03,.02,'#1a1a1a',-.27,.08,-.345,D,'z',.03,12);mdAlt(bxF(.12,.078,.02,'#d8d2c0',{nz:T2(26,20,x=>{F(x,'#d8d2c0',0,0,26,20);F(x,'#141414',3,6,20,12);F(x,'#141414',9,2,8,4);for(let i=0;i<8;i++)F(x,'#c9a640',5.2+i*2,15,1,3)})},-.05,.08,-.345,D),'adsl');mdAlt(bx(.22,.07,.03,'#9aa0a6',-.05,.08,-.34,D),'56k').visible=false;
  const rj=T2(18,16,x=>{F(x,'#d8d2c0',0,0,18,16);F(x,'#141414',2,5,14,9);F(x,'#141414',6,2,6,3);for(let i=0;i<4;i++)F(x,'#d4a843',5.5+i*2,11,1,3)});[.18,.34].forEach(a=>bxF(.09,.08,.02,'#d8d2c0',{nz:rj},a,.08,-.345,D));
  const lbT=n=>T2(225,7.5,x=>{F(x,C,0,0,225,8);[['POWER',-.4],['9VAC',-.27],[n,-.05],['LINE',.18],['PHONE',.34]].forEach(([t,a])=>TX(x,t,112.5-a*250,6.6,7,'#2a2e34','center'))}),la=lbT('ETHERNET'),lb=new THREE.Mesh(new THREE.PlaneGeometry(.9,.03),tmat(la));mdSwap(lb,la,lbT('COM'));lb.position.set(0,.131,-.342);lb.rotation.y=PI;D.add(lb)}
-const stT=T2(56,17,x=>{F(x,'#e8e4da',0,0,56,17);bevel(x,56,17,'#f8f4ea','#c8c4ba');[20,34,48].forEach(a=>{F(x,'#c8c4ba',a-4,4,8,9);F(x,'#2a2a2a',a-2,6,1,3);F(x,'#2a2a2a',a+1,6,1,3);F(x,'#2a2a2a',a-1,10,2,1)});TX(x,'4',6,15,3,'#999')},false);
-const stripG=grp(-2.6,0,.8,scene);bxF(1.4,.16,.42,'#e8e4da',{py:stT},0,.08,0,stripG);const stripLamp=bx(.18,.08,.14,linSet(new THREE.MeshStandardMaterial({color:0x5a2a22,roughness:.35})),-.55,.18,0,stripG);bx(.12,.1,.1,'#e8e4da',-.72,.08,0,stripG);
+const stT=T2(71,17,x=>{F(x,'#e8e4da',0,0,71,17);bevel(x,71,17,'#f8f4ea','#c8c4ba');[20,34,48,62].forEach(a=>{F(x,'#c8c4ba',a-4,4,8,9);F(x,'#2a2a2a',a-2,6,1,3);F(x,'#2a2a2a',a+1,6,1,3);F(x,'#2a2a2a',a-1,10,2,1)});TX(x,'4',6,15,3,'#999')},false);
+const stripG=grp(-2.6,0,.8,scene);bxF(1.78,.16,.42,'#e8e4da',{py:stT},.19,.08,0,stripG);const stripLamp=bx(.18,.08,.14,linSet(new THREE.MeshStandardMaterial({color:0x5a2a22,roughness:.35})),-.55,.18,0,stripG);bx(.12,.1,.1,'#e8e4da',-.72,.08,0,stripG);
+const PDG={THREE,bx,bxF,cy,grp,sm,mat,tmat,T2},PRN=PRINTER_DESIGN.buildPrinter(PDG,{paperLoaded:false}),printerG=PRN.group;printerG.scale.setScalar(.6);printerG.position.set(-4.3,0,1.5);printerG.rotation.y=.35;scene.add(printerG);PT.printer=printerG;
+const PBOX=PRINTER_DESIGN.buildPaperBox(PDG,{act:'pbox'});PBOX.group.scale.setScalar(1.4);PBOX.group.position.set(-6,FY,1);PBOX.group.rotation.y=.2;scene.add(PBOX.group);
 // 牆上的插座（雙孔，台灣常見的有接地款）
 const wallG=grp(-3.4,.72,-3.2,scene);
 const outT=T2(30,48,x=>{F(x,'#efeadc',0,0,30,48);bevel(x,30,48,'#fbf8f0','#c4bead');[5,27].forEach(y=>{F(x,'#ddd6c4',6,y,18,16);bevel2(x,6,y,18,16);F(x,'#2a2622',10,y+3,2,7);F(x,'#2a2622',18,y+3,2,7);F(x,'#2a2622',14,y+11,2,2);F(x,'#2a2622',13,y+12,4,1)});screw(x,14,23);TX(x,'110V',15,46.4,2.2,'#a49c88','center')});
@@ -2806,7 +2812,7 @@ zone('cpu','CPU 插座',.3,.62,.62,.62,2.7,-1.3,caseG);zone('paste','CPU 表面'
 zone('cdrom','5.25 吋機架',1.5,.46,1.95,0,3.46,1.2,caseG);zone('fdd','3.5 吋機架（外接）',1.05,.3,1.45,0,2.55,1.45,caseG);zone('hdd','3.5 吋機架（內接）',1.05,.3,1.5,0,1.2,1.295,caseG);
 zone('cdromF','5.25 吋機架',1.5,.46,.08,0,3.46,2.2,caseG);Z.cdromF.userData.slot='cdrom';zone('fddF','3.5 吋機架（外接）',1.05,.3,.08,0,2.55,2.2,caseG);Z.fddF.userData.slot='fdd';
 zone('tray','光碟機托盤',1.1,.3,1.0,-.1,3.4,2.55,caseG);zone('fslot','軟碟機插槽',.8,.2,.25,0,2.58,FZ+.12,caseG);
-zone('monitor','螢幕的位置',3.8,3.4,3.0,.6,1.7,-.8,scene);zone('kbz','鍵盤的位置',3.3,.4,1.1,.5,.2,1.95,scene);zone('msz','滑鼠的位置',.6,.4,.8,3.0,.2,2.15,scene);zone('spkz','喇叭的位置',1,1.6,.9,2.95,.77,-.55,scene);zone('spkz2','喇叭的位置',1,1.6,.9,-1.75,.77,-.55,scene);Z.spkz2.userData.slot='spkz';zone('snd','PCI 插槽',.7,.2,1.1,.42,1.56,-1.5,caseG);zone('nicz','PCI 插槽',.7,.2,1.1,.42,1.26,-1.5,caseG);zone('modemz','數據機的位置',1.15,.4,.9,-4.3,.2,-.85,scene);zone('strip','延長線插座',1.5,.4,.6,-2.6,.2,.8,scene);zone('casez','主機的位置',1.9,4.3,4.4,5.0,2.15,-.3,scene);zone('psuz','電源供應器的位置',1.7,.72,1.32,0,3.78,-1.45,caseG);zone('mbz','主機板的位置',.3,2.9,2.5,.7,1.95,-.9,caseG);
+zone('monitor','螢幕的位置',3.8,3.4,3.0,.6,1.7,-.8,scene);zone('kbz','鍵盤的位置',3.3,.4,1.1,.5,.2,1.95,scene);zone('msz','滑鼠的位置',.6,.4,.8,3.0,.2,2.15,scene);zone('spkz','喇叭的位置',1,1.6,.9,2.95,.77,-.55,scene);zone('spkz2','喇叭的位置',1,1.6,.9,-1.75,.77,-.55,scene);Z.spkz2.userData.slot='spkz';zone('snd','PCI 插槽',.7,.2,1.1,.42,1.56,-1.5,caseG);zone('nicz','PCI 插槽',.7,.2,1.1,.42,1.26,-1.5,caseG);zone('modemz','數據機的位置',1.15,.4,.9,-4.3,.2,-.85,scene);zone('strip','延長線插座',1.9,.4,.6,-2.41,.2,.8,scene);zone('printerz','列表機的位置',2.3,.9,1.8,-4.3,.45,1.5,scene);zone('prpaper','送紙處',2.6,.7,1.4,0,1.0,-.35,printerG);zone('casez','主機的位置',1.9,4.3,4.4,5.0,2.15,-.3,scene);zone('psuz','電源供應器的位置',1.7,.72,1.32,0,3.78,-1.45,caseG);zone('mbz','主機板的位置',.3,2.9,2.5,.7,1.95,-.9,caseG);
 
 // 線材與插孔
 const PORTS=[
@@ -2821,6 +2827,7 @@ const PORTS=[
  {id:'p-strip0',type:'wall',o:stripG,p:V(-.2,.17,0),n:V(0,1,0),en:()=>!pcHere('p-strip0')},
  {id:'p-strip',type:'wall',o:stripG,p:V(.15,.17,0),n:V(0,1,0),en:()=>!pcHere('p-strip')},
  {id:'p-strip2',type:'wall',o:stripG,p:V(.5,.17,0),n:V(0,1,0),en:()=>!pcHere('p-strip2')},
+ {id:'p-strip3',type:'wall',o:stripG,p:V(.85,.17,0),n:V(0,1,0),en:()=>!pcHere('p-strip3')},
  {id:'p-hddpw',type:'molex',o:caseG,p:V(-.38,1.2,.515),n:V(0,0,-1),inside:1,en:()=>mounted('hdd')},
  {id:'p-cdpw',type:'molex',o:caseG,p:V(-.4,3.46,.2),n:V(0,0,-1),inside:1,en:()=>mounted('cdrom')},
  {id:'p-fdd',type:'fdd',o:caseG,p:V(.15,2.55,.7),n:V(0,0,-1),inside:1,en:()=>mounted('fdd')},
@@ -2833,12 +2840,13 @@ const PORTS=[
  {id:'p-wall1',type:'wall',o:wallG,p:V(0,-.13,.06),n:V(0,0,1),en:()=>true},
  {id:'p-com1',type:'com',o:caseG,p:V(.67,2.77,-2.2),n:V(0,0,-1),en:()=>!!S.has.mb},
  {id:'p-com2',type:'com',o:caseG,p:V(.67,2.59,-2.2),n:V(0,0,-1),en:()=>!!S.has.mb},
+ {id:'p-lpt',type:'lpt',o:caseG,p:V(.51,2.68,-2.2),n:V(0,0,-1),en:()=>!!S.has.mb},
  {id:'p-nic-rj45',type:'rj45',o:caseG,p:V(.45,1.22,-2.2),n:V(0,0,-1),en:()=>!!S.has.nic},
  {id:'p-modem-line',type:'rj11',o:modemG,p:V(.18,.08,-.33),n:V(0,0,-1),en:()=>!!S.has.modem},
  {id:'p-modem-phone',type:'rj11x',o:modemG,p:V(.34,.08,-.33),n:V(0,0,-1),en:()=>!!S.has.modem},
  {id:'p-phone-wall',type:'rj11',o:phoneWallG,p:V(0,0,.03),n:V(0,0,1),en:()=>true}];
 const PB={};PORTS.forEach(p=>{PB[p.id]=p;{const e0=p.en;p.en=()=>e0()&&!twHere(p.id)}const r=new THREE.Mesh(new THREE.RingGeometry(.09,.15,16),new THREE.MeshBasicMaterial({color:0xffe38a,transparent:true,side:THREE.DoubleSide,depthWrite:false}));r.visible=false;r.userData.noPick=1;r.userData.ring=1;scene.add(r);p.ring=r});
-const PLUG={atx:[.15,.45,.22,'#f4f4f4'],fan:[.15,.07,.1,'#f4f4f4'],ide:[.45,.1,.12,'#3a3a3a'],acin:[.2,.15,.26,'#222'],wall:[.2,.15,.22,'#222'],vga:[.28,.12,.2,'#2547a8'],ps2:[.13,.13,.2,null],molex:[.26,.1,.12,'#f4f4f4'],berg:[.13,.06,.1,'#f4f4f4'],fdd:[.32,.08,.1,'#3a3a3a'],fp:[.24,.09,.12,'#222'],mini:[.07,.07,.24,null],adp:[.26,.3,.22,'#1e1e20'],com:[.09,.17,.16,'#d8d2c0'],rj45:[.09,.06,.1,'#dde8ee'],rj11:[.065,.055,.09,'#dde8ee']},pkOf=c=>c.pk||c.type;
+const PLUG={atx:[.15,.45,.22,'#f4f4f4'],fan:[.15,.07,.1,'#f4f4f4'],ide:[.45,.1,.12,'#3a3a3a'],acin:[.2,.15,.26,'#222'],wall:[.2,.15,.22,'#222'],vga:[.28,.12,.2,'#2547a8'],ps2:[.13,.13,.2,null],molex:[.26,.1,.12,'#f4f4f4'],berg:[.13,.06,.1,'#f4f4f4'],fdd:[.32,.08,.1,'#3a3a3a'],fp:[.24,.09,.12,'#222'],mini:[.07,.07,.24,null],adp:[.26,.3,.22,'#1e1e20'],com:[.09,.17,.16,'#d8d2c0'],lpt:[.1,.34,.16,'#d8d2c0'],rj45:[.09,.06,.1,'#dde8ee'],rj11:[.065,.055,.09,'#dde8ee']},pkOf=c=>c.pk||c.type;
 const CAB=[
  {id:'atx',type:'atx',col:'#e8c030',r:.06,a:[caseG,V(.2,3.42,-1.0),V(0,-1,0)],rest:[caseG,V(-.3,.14,-1.3)],inside:1,ex:()=>!!S.has.psu},
  {id:'fan',type:'fan',col:'#222222',r:.02,a:[caseG,V(.42,2.9,-.98),V(0,0,1)],rest:[caseG,V(.1,2.0,-.8)],inside:1,ex:()=>!!S.has.fan},
@@ -2860,7 +2868,9 @@ const CAB=[
  {id:'mdp',type:'wall',pk:'adp',col:'#1c1c1e',r:.016,a:[modemG,V(-.27,.08,-.355),V(0,0,-1)],rest:[scene,V(-4.75,.07,-2.1)],ex:()=>!!S.has.modem},
  {id:'lan',type:'rj45',col:'#4a78a8',r:.018,a:[modemG,V(-.05,.08,-.455),V(0,0,-1)],rest:[scene,V(-4.3,.07,-2.15)],ex:()=>!!S.has.modem&&S.mdm==='adsl'},
  {id:'phone',type:'rj11',col:'#cfc9b8',r:.014,a:[phoneWallG,V(0,0,.12),V(0,0,1)],rest:[scene,V(-3.95,.07,-1.9)],ex:()=>true},
- {id:'mds',type:'com',col:'#dcd6c4',r:.02,a:[modemG,V(-.05,.08,-.355),V(0,0,-1)],rest:[scene,V(-4.3,.07,-2.15)],ex:()=>!!S.has.modem&&S.mdm==='56k'}];
+ {id:'mds',type:'com',col:'#dcd6c4',r:.02,a:[modemG,V(-.05,.08,-.355),V(0,0,-1)],rest:[scene,V(-4.3,.07,-2.15)],ex:()=>!!S.has.modem&&S.mdm==='56k'},
+ {id:'prp',type:'wall',col:'#2a2a2a',r:.04,a:[printerG,V(-1.06,.3,-1.2),V(0,0,-1)],rest:[scene,V(-3.3,.07,1.5)],ex:()=>!!S.has.printer},
+ {id:'prc',type:'lpt',col:'#9a968a',r:.035,a:[printerG,V(-.34,.3,-1.2),V(0,0,-1)],rest:[scene,V(-3.2,.07,1.95)],ex:()=>!!S.has.printer}];
 const PRONG=mat('#a9afb6');
 const gridTex=(c,r,bg,ho,pin,cw=5)=>T2(c*cw+2,r*cw+2,x=>{F(x,bg,0,0,c*cw+2,r*cw+2);for(let i=0;i<c;i++)for(let j=0;j<r;j++){F(x,ho,2+i*cw,2+j*cw,cw-2,cw-2);if(pin)F(x,pin,2+i*cw+(cw-2)/2-.5,2+j*cw+(cw-2)/2-.5,1,1)}});
 const FACE={},faceTex=t=>FACE[t]||(FACE[t]=
@@ -2871,11 +2881,13 @@ const FACE={},faceTex=t=>FACE[t]||(FACE[t]=
  t==='vga'?T2(17,6,x=>{F(x,'#c8ccd0',0,0,17,6);for(let i=0;i<5;i++){F(x,'#222',2+i*3,1,1,1);F(x,'#222',3+i*2.6,3,1,1)}for(let i=0;i<5;i++)F(x,'#222',2+i*3,5,1,1)}):
  t==='ps2'?T2(16,16,x=>{F(x,'#c8ccd0',0,0,16,16);F(x,'#1a1a1a',3,3,10,10);F(x,'#c8ccd0',7,3,2,3);[[5,6],[10,6],[4,9],[11,9],[6,11],[9,11]].forEach(([a,b])=>F(x,'#d4b24a',a,b,1,1))}):
  t==='adp'?T2(52,60,x=>{F(x,'#1e1e20',0,0,52,60);F(x,'#c8c8c0',5,10,42,36);TX(x,'AC ADAPTER',26,18,6,'#222','center');TX(x,'INPUT 110V~60Hz',26,27,4.4,'#222','center');TX(x,'OUTPUT 9V~1000mA',26,35,4.2,'#222','center');TX(x,'USRoboticz',26,43,5,'#222','center')}):
+ t==='lpt'?T2(8,32,x=>{F(x,'#c8ccd0',0,0,8,32);for(let i=0;i<13;i++)F(x,'#222',2,1.6+i*2.3,1.2,1.2);for(let i=0;i<12;i++)F(x,'#222',4.8,2.8+i*2.3,1.2,1.2)}):
  t==='com'?T2(8,16,x=>{F(x,'#c8ccd0',0,0,8,16);for(let i=0;i<5;i++)F(x,'#222',2,1.5+i*2.8,1.2,1.2);for(let i=0;i<4;i++)F(x,'#222',4.8,2.9+i*2.8,1.2,1.2)}):
  gridTex(1,1,'#222','#111'));
 const PARTS={
  adp:(w,h,d)=>[['b',w,h,d,0,0,0,0],['b',.016,.07,.1,-.045,0,d/2+.05,1],['b',.016,.07,.1,.045,0,d/2+.05,1],['b',.05,.04,.06,0,-h/2-.02,0,0]],
  com:(w,h,d)=>[['b',w,h,d*.72,0,0,-d*.14,0],['b',w*.62,h*.74,.04,0,0,d/2-.02,1],['b',w*.6,h*.72,.004,0,0,d/2+.002,3],['c',.012,.1,0,h/2-.012,d*.16,1],['c',.012,.1,0,-h/2+.012,d*.16,1],['c',.022,.05,0,h/2-.012,-d*.4,2],['c',.022,.05,0,-h/2+.012,-d*.4,2]],
+ get lpt(){return this.com},
  rj45:(w,h,d)=>[['b',w,h,d,0,0,0,0],['b',.062,.01,.04,0,h/2-.01,d*.24,1],['b',.03,.01,.07,0,-h/2-.006,-.006,0],['b',.04,.038,.05,0,0,-d/2+.005,2]],
  rj11:(w,h,d)=>[['b',w,h,d,0,0,0,0],['b',.04,.01,.04,0,h/2-.01,d*.24,1],['b',.028,.01,.07,0,-h/2-.006,-.006,0],['b',.036,.034,.05,0,0,-d/2+.005,2]],
  atx:(w,h,d)=>[['b',w,h,d,0,0,0,0],['b',.04,.09,.12,w/2+.02,.1,.02,0],['b',.03,.02,.06,w/2+.03,.15,.06,0],['b',w-.02,h-.02,.006,0,0,d/2+.003,3]],
@@ -2986,7 +2998,7 @@ const leftOpen=()=>facing(caseG,V(0,2,0),V(-1,0,0));
 const portVis=p=>p.inside?leftOpen():facing(p.o,p.p,p.n);
 const OBX=(o,c,s,en=()=>true)=>({o,mn:V(c[0]-s[0]/2,c[1]-s[1]/2,c[2]-s[2]/2),mx:V(c[0]+s[0]/2,c[1]+s[1]/2,c[2]+s[2]/2),en});
 const OUT=[OBX(caseG,[0,2.1,0],[1.82,4.24,4.32],()=>!!S.has.case),OBX(monG,[0,.06,0],[1.6,.12,1.3],()=>S.has.monitor),OBX(monG,[0,.245,0],[.7,.25,.6],()=>S.has.monitor),OBX(monG,[0,1.87,.35],[3.6,3.0,.72],()=>S.has.monitor),OBX(monG,[0,1.85,-.8],[2.8,2.3,1.6],()=>S.has.monitor),OBX(monG,[0,1.85,-1.85],[1.8,1.5,.6],()=>S.has.monitor),
- OBX(kbG,[0,.08,0],[3.2,.17,1.0],()=>S.has.kb),OBX(msG,[0,.08,0],[.42,.16,.62],()=>S.has.ms),OBX(stripG,[0,.08,0],[1.4,.2,.42]),OBX(spkG,[-1.75,.77,-.55],[.8,1.5,.7],()=>S.has.spk),OBX(spkG,[2.95,.77,-.55],[.8,1.5,.7],()=>S.has.spk),OBX(modemG,[0,.1,0],[.95,.22,.68],()=>S.has.modem)];
+ OBX(kbG,[0,.08,0],[3.2,.17,1.0],()=>S.has.kb),OBX(msG,[0,.08,0],[.42,.16,.62],()=>S.has.ms),OBX(stripG,[.19,.08,0],[1.78,.2,.42]),OBX(spkG,[-1.75,.77,-.55],[.8,1.5,.7],()=>S.has.spk),OBX(spkG,[2.95,.77,-.55],[.8,1.5,.7],()=>S.has.spk),OBX(modemG,[0,.1,0],[.95,.22,.68],()=>S.has.modem),OBX(printerG,[0,.45,0],[3.2,.9,2.4],()=>!!S.has.printer)];
 const INS=[OBX(caseG,[0,3.78,-1.45],[1.7,.7,1.3],()=>!!S.has.psu),OBX(caseG,[0,3.46,1.2],[1.46,.42,1.9],()=>S.has.cdrom),OBX(caseG,[0,2.55,1.45],[1.0,.25,1.4],()=>S.has.fdd),OBX(caseG,[0,1.2,1.295],[1.0,.25,1.45],()=>S.has.hdd),
  OBX(caseG,[.42,1.88,-1.35],[.7,.1,1.25],()=>S.has.vga),OBX(caseG,[.42,1.58,-1.5],[.62,.08,1.0],()=>S.has.snd),OBX(caseG,[.42,1.28,-1.5],[.62,.08,1.0],()=>S.has.nic),OBX(caseG,[.55,2.7,-1.3],[.36,.62,.62],()=>S.has.fan),OBX(caseG,[.8,1.95,-.9],[.12,2.8,2.4],()=>!!S.has.mb)];
 const _l=V(0,0,0),_inv=new THREE.Matrix4();
@@ -3072,22 +3084,23 @@ const NODES={root:{n:'桌面'},
  monb:{n:'螢幕背面',p:'mon',o:monG,c:[0,1.45,-1.95],s:[2.0,1.4,.6],v:[.35,.25,-1],z:1.1,en:()=>S.has.monitor},
  kb:{n:'鍵盤',p:'root',o:kbG,c:[0,.1,0],s:[3.2,.3,1.0],v:[0,1.1,1],en:()=>S.has.kb},
  ms:{n:'滑鼠',p:'root',o:msG,c:[0,.1,-.1],s:[.5,.3,.7],v:[0,.9,1],z:1.6,en:()=>S.has.ms},
- strip:{n:'延長線',p:'root',o:stripG,c:[0,.1,0],s:[1.5,.3,.5],v:[0,1.1,1]},
+ strip:{n:'延長線',p:'root',o:stripG,c:[.19,.1,0],s:[1.9,.3,.5],v:[0,1.1,1]},
  spkN:{n:'喇叭',p:'root',o:spkG,c:[2.95,.77,-.55],s:[1,1.6,.9],v:[-.15,.25,1],en:()=>S.has.spk},
  phoneN:{n:'電話線孔',p:'root',o:phoneWallG,c:[.375,0,.05],s:[1.3,1.0,.3],v:[.12,.1,1],z:1.1},
  modem:{n:'數據機',p:'root',o:modemG,c:[0,.1,0],s:[1,.3,.75],v:[.3,.55,1],z:1.3,en:()=>!!S.has.modem},
  modB:{n:'數據機背面',p:'modem',o:modemG,c:[0,.1,-.25],s:[1,.3,.4],v:[.2,.6,-1],z:1.45,en:()=>!!S.has.modem},
+ printer:{n:'列表機',p:'root',o:printerG,c:[0,.6,0],s:[2.1,.9,1.6],v:[.25,.6,1],z:1.15,en:()=>!!S.has.printer},
  outlet:{n:'牆上插座',p:'root',o:wallG,c:[0,0,.05],s:[.7,1.0,.3],v:[.45,.12,1],z:1.15},
 };
-const ZO={casez:'root',psuz:'case',mbz:'case',snd:'agp',spkz:'root',spkz2:'root',cpu:'cpu',paste:'cpu',fan:'cpu',ram:'ramN',vga:'agp',ide:'idec',cdrom:'bays',fdd:'bays',hdd:'bays',cdromF:'front',fddF:'front',tray:'front',fslot:'front',monitor:'root',kbz:'root',msz:'root',strip:'root',nicz:'agp',modemz:'root'};
+const ZO={casez:'root',psuz:'case',mbz:'case',snd:'agp',spkz:'root',spkz2:'root',cpu:'cpu',paste:'cpu',fan:'cpu',ram:'ramN',vga:'agp',ide:'idec',cdrom:'bays',fdd:'bays',hdd:'bays',cdromF:'front',fddF:'front',tray:'front',fslot:'front',monitor:'root',kbz:'root',msz:'root',strip:'root',nicz:'agp',modemz:'root',printerz:'root',prpaper:'printer'};
 const pcHere=id=>S.has.pcord&&S.pcEnd!=='case'&&S.pcAt===id;
-const PO={'p-strip0':'strip','p-atx':'idec','p-fan':'cpu','p-hdd':'bays','p-cd':'bays','p-acin':'back','p-kb':'back','p-ms':'back','p-vga':'back','p-strip':'strip','p-strip2':'strip','p-hddpw':'bays','p-cdpw':'bays','p-fdd':'bays','p-fddpw':'bays','p-fp':'mb','p-lineout':'back','p-linein':'back','p-mic':'back','p-mpw':'monb','p-mvga':'monb','p-wall0':'outlet','p-wall1':'outlet','p-com1':'back','p-com2':'back','p-nic-rj45':'back','p-modem-line':'modB','p-modem-phone':'modB','p-phone-wall':'phoneN'};
+const PO={'p-strip0':'strip','p-atx':'idec','p-fan':'cpu','p-hdd':'bays','p-cd':'bays','p-acin':'back','p-kb':'back','p-ms':'back','p-vga':'back','p-strip':'strip','p-strip2':'strip','p-strip3':'strip','p-lpt':'back','p-hddpw':'bays','p-cdpw':'bays','p-fdd':'bays','p-fddpw':'bays','p-fp':'mb','p-lineout':'back','p-linein':'back','p-mic':'back','p-mpw':'monb','p-mvga':'monb','p-wall0':'outlet','p-wall1':'outlet','p-com1':'back','p-com2':'back','p-nic-rj45':'back','p-modem-line':'modB','p-modem-phone':'modB','p-phone-wall':'phoneN'};
 S.fs=['root'];S.fg=new Set();S.cbox=null;S.orb={yaw:0,pitch:Math.atan2(.62,1)};S.hov=null;S.flash=null;
 const curN=()=>S.fs[S.fs.length-1];
 const isDesc=(a,b)=>{while(a){if(a===b)return true;a=NODES[a].p}return false};
 const active=o=>curN()==='root'?o==='root':isDesc(o,curN());
 // 磁碟機架視角也看得到主機板上的 IDE／ATX 插座：視為同時啟用 idec
-const XA={bays:['idec'],phoneN:['outlet']},activeX=o=>active(o)||(XA[curN()]||[]).includes(o);
+const XA={bays:['idec'],phoneN:['outlet'],root:['printer']},activeX=o=>active(o)||(XA[curN()]||[]).includes(o);
 const FULL=['case','front','back'];
 function nodeBox(k){const N=NODES[k];N.o.updateMatrixWorld(true);const c=N.o.localToWorld(V(...N.c)),h=V(...N.s).multiplyScalar(.5);return new THREE.Box3(c.clone().sub(h),c.clone().add(h))}
 function fgCompute(){if(S.introFoc||S.leaving)return;const k=curN(),F=new Set();S.cbox=null;S.obox=null;if(k==='cal'||k==='pen'){(k==='cal'?calG:ZF.o).traverse(m=>{if(m.isMesh)F.add(m)});S.fg=F;S.cbid=(S.cbid||0)+1;return}const sv=anims.map(a=>[a.o,a.o.position.clone()]);anims.forEach(a=>a.o.position.copy(a.to));SEQ.forEach(([o,to])=>{sv.push([o,o.position.clone()]);o.position.copy(to)});scene.updateMatrixWorld(true);
@@ -3135,10 +3148,10 @@ function drawMini(){const x=sx,m=S.mode,F=(c,a,b,w,h)=>box2d(x,c,a,b,w,h);
  scrT.needsUpdate=true}
 
 function render(){const h=S.has;for(const id in PILE)PILE[id].visible=!used(id);settle();
- ['psu','mb','cpu','fan','vga','snd','nic','hdd','cdrom','fdd','ide','monitor','kb','ms','spk','modem'].forEach(k=>PT[k].visible=!!h[k]);if(S.dHide)PT[S.dHide].visible=false;caseG.visible=!!h.case;spkLed.material.color.set(hot(conn('spkp'))?'#7cd36a':'#334433');
+ ['psu','mb','cpu','fan','vga','snd','nic','hdd','cdrom','fdd','ide','monitor','kb','ms','spk','modem','printer'].forEach(k=>PT[k].visible=!!h[k]);prLook();if(S.dHide)PT[S.dHide].visible=false;caseG.visible=!!h.case;spkLed.material.color.set(hot(conn('spkp'))?'#7cd36a':'#334433');
  PT.ram.visible=S.ram>0;ramIn.position.x=S.ram===1?-.1:0;ramIn.rotation.y=S.ram===1?.06:0;clips.forEach((c,i)=>{c.rotation.z=S.ram===2?0:(i?.5:-.5)});
  stripLamp.material.color.set(live()?'#ff4a30':'#5a2a22');paste.visible=!!h.cpu&&!!h.paste;cov1.visible=!h.cdrom;cov3.visible=!h.fdd;DRIVES.forEach(id=>{const m=h[id]?S.mount[id]:0;SCR[id].forEach(q=>{if(!q.anim){q.pv.visible=!!(m&q.bit);q.s.position.x=0;q.s.rotation.x=0}});RINGS[id].forEach((r,zi)=>r.visible=!!h[id]&&S.dAnim!==id&&!(m&(1<<zi))&&!(S.fix&&S.fix.id===id&&S.fix.busy))});strip0.visible=!h.vga;pciCov.visible=!h.snd;nicCov.visible=!h.nic;disc.visible=!!S.disc;disc.material[1]=DTOP;disc.parent.children[3].visible=false;flop.visible=S.fdIn;jcap.position.x=JX[S.jumper];cdjc.position.x=CJX[S.cdj];
- const zv={casez:!h.case,psuz:h.case&&!h.psu,mbz:h.case&&!h.mb,snd:!h.snd,nicz:!h.nic,modemz:!h.modem,spkz:!h.spk,spkz2:!h.spk,cpu:!h.cpu,paste:!!h.cpu&&!h.fan&&!h.paste,fan:!h.fan,ram:!S.ram,vga:!h.vga,ide:!h.ide,cdrom:!h.cdrom,fdd:!h.fdd,hdd:!h.hdd,cdromF:!h.cdrom,fddF:!h.fdd,fslot:mounted('fdd')&&!S.fdIn,monitor:!h.monitor,kbz:!h.kb,msz:!h.ms,strip:!h.pcord};for(const k in Z){const u=Z[k].userData;u.zv=!!zv[k];u.bv=u.zv&&(activeX(ZO[k])||k==='fslot'&&curN()==='root');Z[k].visible=u.bv}
+ const zv={casez:!h.case,psuz:h.case&&!h.psu,mbz:h.case&&!h.mb,snd:!h.snd,nicz:!h.nic,modemz:!h.modem,printerz:!h.printer,prpaper:!!h.printer&&!h.paper,spkz:!h.spk,spkz2:!h.spk,cpu:!h.cpu,paste:!!h.cpu&&!h.fan&&!h.paste,fan:!h.fan,ram:!S.ram,vga:!h.vga,ide:!h.ide,cdrom:!h.cdrom,fdd:!h.fdd,hdd:!h.hdd,cdromF:!h.cdrom,fddF:!h.fdd,fslot:mounted('fdd')&&!S.fdIn,monitor:!h.monitor,kbz:!h.kb,msz:!h.ms,strip:!h.pcord};for(const k in Z){const u=Z[k].userData;u.zv=!!zv[k];u.bv=u.zv&&(activeX(ZO[k])||k==='fslot'&&curN()==='root');Z[k].visible=u.bv}
  ledP.material.color.set(S.on?'#7cd36a':'#334433');ledCD.material.color.set(S.on&&S.cdIn&&!S.tray?'#7cd36a':'#5a5a46');
  ledM.material.color.set(!mOn()?'#334433':screenOK()?'#7cd36a':'#e9a23b');
  drawMini();fgCompute();renderTray()}
@@ -3154,11 +3167,12 @@ function place(id,slot){const want=IT[id][1],h=S.has;
  if(/^fd[1-9A-D]$/.test(id))return W31.insert(id[2]);
  if(SV[slot]==='side'&&S.on)return no('電腦還開著，先關機再拆吧。');
  if(isDrive(id))return installDrive(id);
+ if(id==='paper')prLoad();
  if(id==='ram')S.ram=1;else if(id==='cd')S.disc=id;else if(id==='fd')S.fdIn=true;else h[id]=true;
  S.sel=null;clack();if(id==='pcord')setPcEnd('strip');
  {const cv0={cdrom:[cov1,1],fdd:[cov3,1],vga:[strip0,-1],snd:[pciCov,-1],nic:[nicCov,-1]}[id];if(cv0&&cv0[0].visible)popOff(cv0[0],cv0[1])}
  if(id==='cpu')cpuSeq();if(id==='fan')fanSeq();
- const off={case:V(0,1.4,0),psu:V(-1.6,0,0),mb:V(-1.4,0,0),ram:V(-.9,0,0),vga:V(-1,0,0),snd:V(-1,0,0),nic:V(-1,0,0),modem:V(0,.8,0),spk:V(0,.8,0),ide:V(-.8,0,0),hdd:V(-1.6,0,0),cdrom:V(0,0,2),fdd:V(0,0,1.8),monitor:V(0,1.2,0),kb:V(0,.8,0),ms:V(0,.8,0)}[id];if(off)slideIn(id==='case'?caseG:PT[id],off);
+ const off={case:V(0,1.4,0),psu:V(-1.6,0,0),mb:V(-1.4,0,0),ram:V(-.9,0,0),vga:V(-1,0,0),snd:V(-1,0,0),nic:V(-1,0,0),modem:V(0,.8,0),printer:V(0,.8,0),spk:V(0,.8,0),ide:V(-.8,0,0),hdd:V(-1.6,0,0),cdrom:V(0,0,2),fdd:V(0,0,1.8),monitor:V(0,1.2,0),kb:V(0,.8,0),ms:V(0,.8,0)}[id];if(off)slideIn(id==='case'?caseG:PT[id],off);
  if(id==='fd'){if(S.on){seek(10);say('磁片轉了幾圈，喀、喀、喀…讀不出來。')}else say('磁片插進去了。')}else say(MSG[id]);
  renderTray();render()}
 // ── 磁碟機安裝：蓋板 → 推入 → 對孔 → 左側兩顆手動 → 右側自動（dspec §3） ──
@@ -3247,6 +3261,7 @@ function act(a){
  if(a==='fdeject'){if(!mounted('fdd')||S.fdBusy)return;if(!S.fdIn){tick();return say('磁碟機裡沒有磁片。')}S.fdBusy=1;window.W31&&W31.out();const z0=flop.position.z;
   tw(260,e=>{flop.position.z=z0+.28*e}).then(()=>{flop.position.z=z0;S.fdIn=false;S.fdBusy=0;window.W31&&W31.ejected();save();renderTray();render()});return}
  if(a==='w31box')return W31.box();
+ if(a==='pbox')return paperTake();
  if(a==='takedisc'){if(!S.tray||!S.disc)return;const id=S.disc;S.disc=null;S.dealt.add(id);S.newCards.push(id);tick();save();renderTray();return render()}
  if(a==='zoom'){if(screenOK())zoom(true);else if(S.on&&mOn())say('螢幕只顯示 NO SIGNAL。');return}
  if(a==='ramseat'&&S.ram!==1)return;
@@ -3419,7 +3434,7 @@ const curIt=()=>S.drag||S.sel;
 
 /* ---------- Windoms ---------- */
 let zt=10,wc=0,dw=null;
-function buildDesk(){if(S.zoom)fit();window.W31&&W31.seen();scr.innerHTML=`<div class="dt" id="dt"><div class="ics">${[['comp','我的電腦','comp'],['net','網路上的芳鄰','hood'],['dun','連線到 HiiNet','dial'],['ie','Internet<br>Exploder','ie'],['bin','資源回收筒','bin'],['play',LZ('開始大逃亡.exe','Start Button Panic.exe'),'play']].map(([k,n,o])=>`<button class="ic" data-o="${o}">${ico(k)}<span>${n.replace(/\.(?=[A-Z]{3}$)/i,'<wbr>.')}</span></button>`).join('')}</div><div class="tb"><button class="bv st" data-o="start">${ico('logo')}開始</button><div class="tbw" id="tbw" role="toolbar" aria-label="工作列"></div><button class="ntr" id="ntr" type="button" data-o="netst" hidden>${ico('net')}</button><span class="clk" id="clk"></span></div></div>`;clk();netTray();netLoad();tbo?.disconnect();tbo=new MutationObserver(tbu);tbo.observe($('#dt'),{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});tbu();
+function buildDesk(){if(S.zoom)fit();window.W31&&W31.seen();prGift();scr.innerHTML=`<div class="dt" id="dt"><div class="ics">${[['comp','我的電腦','comp'],['net','網路上的芳鄰','hood'],['dun','連線到 HiiNet','dial'],['ie','Internet<br>Exploder','ie'],['bin','資源回收筒','bin'],['play',LZ('開始大逃亡.exe','Start Button Panic.exe'),'play']].map(([k,n,o])=>`<button class="ic" data-o="${o}">${ico(k)}<span>${n.replace(/\.(?=[A-Z]{3}$)/i,'<wbr>.')}</span></button>`).join('')}</div><div class="tb"><button class="bv st" data-o="start">${ico('logo')}開始</button><div class="tbw" id="tbw" role="toolbar" aria-label="工作列"></div><button class="ntr" id="ntr" type="button" data-o="netst" hidden>${ico('net')}</button><span class="clk" id="clk"></span></div></div>`;clk();netTray();netLoad();tbo?.disconnect();tbo=new MutationObserver(tbu);tbo.observe($('#dt'),{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});tbu();
  if(!S.ms){msg('Windoms','找不到滑鼠。請關閉電腦，檢查滑鼠連接線後再重新開機。',true);say('滑鼠沒反應。…開機前沒接好，Windoms 就認不出來。')}
  else say('Windoms 開機完成。');render();asmDoneChk();if(!S.ms)asmFault('post-mouse')}
 let tbo=null;
@@ -3636,7 +3651,7 @@ function zoneAt(x,y,want){setNdc(x,y);const L=Object.values(Z).filter(z=>z.visib
 function portAt(x,y){let best=null,bd=70;PORTS.forEach(p=>{if(!p.en()||!activeX(PO[p.id])||!portVis(p))return;const[a,b]=scrPos(wp(p.o,p.p)),d=Math.hypot(a-x,b-y);if(d<bd){bd=d;best=p}});return best}
 const portOK=(c,p)=>MTW[c.id]?twOK(c,p)&&!(c.inside&&S.on):p.type===c.type&&!(c.id==='scord'&&/^p-strip/.test(p.id))&&!CAB.some(x=>x!==c&&x.port===p.id)&&!(c.inside&&S.on);
 const cabOf=id=>id&&id.startsWith('c:')?CAB.find(c=>c.id===id.slice(2)):null;
-const REQ={psu:()=>!!S.has.case,mb:()=>!!S.has.case,snd:()=>!!S.has.mb,nic:()=>!!S.has.mb,vga:()=>!!S.has.mb,ram:()=>!!S.has.mb,ide:()=>!!S.has.mb,hdd:()=>!!S.has.case&&!S.dAnim,cdrom:()=>!!S.has.case&&!S.dAnim,fdd:()=>!!S.has.case&&!S.dAnim,paste:()=>S.has.cpu&&!S.has.fan,fan:()=>S.has.cpu&&S.cpuLk,cpu:()=>!!S.has.mb&&!S.has.fan&&S.lev,cd:()=>mounted('cdrom')&&S.tray&&!S.disc,fd:()=>mounted('fdd')};
+const REQ={psu:()=>!!S.has.case,mb:()=>!!S.has.case,snd:()=>!!S.has.mb,nic:()=>!!S.has.mb,vga:()=>!!S.has.mb,ram:()=>!!S.has.mb,ide:()=>!!S.has.mb,hdd:()=>!!S.has.case&&!S.dAnim,cdrom:()=>!!S.has.case&&!S.dAnim,fdd:()=>!!S.has.case&&!S.dAnim,paste:()=>S.has.cpu&&!S.has.fan,fan:()=>S.has.cpu&&S.cpuLk,cpu:()=>!!S.has.mb&&!S.has.fan&&S.lev,cd:()=>mounted('cdrom')&&S.tray&&!S.disc,fd:()=>mounted('fdd'),paper:()=>!!S.has.printer};
 function canPlace(id,slot){return IT[id][1]===slot&&!(SV[slot]==='side'&&S.on)&&(!REQ[id]||!!REQ[id]())}
 const PC=CAB.find(q=>q.id==='pcord');PC.plug2=new THREE.Mesh(new THREE.BufferGeometry(),plugMat('wall','#222'));PC.plug2.userData={noPick:1,p2:PC};PC.plug2.visible=false;scene.add(PC.plug2);
 function setPcEnd(e,at){const c=CAB.find(q=>q.id==='pcord');S.pcEnd=e;if(e==='case'){S.pcAt=null;c.sock=[caseG,V(.35,3.8,-2.21),V(0,0,-1)];c.type='wall';c.inside=0;c.rest=[scene,V(3.75,.07,-.6)]}else{at=at||['p-strip0','p-strip','p-strip2'].find(i=>!CAB.some(q=>q.port===i)&&!twHere(i))||'p-strip0';S.pcAt=at;c.sock=[stripG,PB[at].p.clone(),V(0,1,0)];c.type='acin';c.rest=[scene,V(-2.9,.07,1.75)]}{const t2=c.type==='wall'?'acin':'wall',l2=PLUG[t2][2];c.len2=l2;c.a=[c.sock[0],c.sock[1].clone().addScaledVector(c.sock[2],l2),c.sock[2]];c.plug2.geometry.dispose();c.plug2.geometry=plugGeo(t2);c.plug2.material=plugMat(t2,'#222')}const[w,h,d]=PLUG[c.type];c.plug.geometry.dispose();c.plug.geometry=plugGeo(c.type);c.plug.material=plugMat(c.type,'#222');c.len=d;c.key=''}
@@ -3650,7 +3665,7 @@ function childAt(h){const k=curN(),po=NODES[k].o;let best=null,bv=1e9;for(const 
 function clickAt(x,y){if(window.PEN&&PEN.click(x,y))return;if(driveClick(x,y))return;if(S.sel&&apply(S.sel,hovFor(S.sel,x,y))){S.hov=null;return}
  if(curN()==='root'&&calCan()&&calHit(x,y,calPT==='touch')){calEnter('desk');return}
  const h=hitAt(x,y),k=curN();if(!h){if(k!=='root')popF();return}
- {let o=h.object;while(o){const a=o.userData.act;if(a&&(k!=='root'||a==='eject'||a==='fdeject'||a==='takedisc'||a==='power'||a==='reset'||a==='mpwr'||a==='parcel'||a==='w31box'))return act(a);o=o.parent}}
+ {let o=h.object;while(o){const a=o.userData.act;if(a&&(k!=='root'||a==='eject'||a==='fdeject'||a==='takedisc'||a==='power'||a==='reset'||a==='mpwr'||a==='parcel'||a==='w31box'||a==='pbox'))return act(a);o=o.parent}}
  const ch=childAt(h);if(ch)pushF(ch)}
 function tearEnds(){const a=cbox.localToWorld(V(-BXW/2,TY,0)),b=cbox.localToWorld(V(BXW/2,TY,0));return[scrPos(a),scrPos(b)]}
 function tearStart(e){if(S.intro!==1||S.title||S.torn)return;const[A,B]=tearEnds(),tp=S.tp||0,P=[A[0]+(B[0]-A[0])*tp,A[1]+(B[1]-A[1])*tp];
@@ -3730,7 +3745,7 @@ async function autoBuild(){if(S.building)return;S.building=1;setOpen(false);cons
   if(S.intro){for(const id in PILE)PILE[id].visible=false;cbox.visible=false;tapeG.visible=false;S.torn=1;S.intro=0;S.introFoc=false;S.leaving=true;S.fopen=1;S.fo=1.6;document.body.classList.remove('intro')}
   if(S.zoom)zoom(false);if(S.on)off();while(S.fs.length>1&&popF()!==false);
   const hasD=id=>S.dealt.has(id);
-  ORDER.forEach(i=>{if(i!=='fd'||hasD(i))S.dealt.add(i)});CAB.forEach(c=>{if(c.id!=='scord')S.dealt.add('c:'+c.id)});renderTray();render();await sl(500);
+  ORDER.forEach(i=>{if(!LATE.includes(i)||hasD(i))S.dealt.add(i)});CAB.forEach(c=>{if(c.id!=='scord')S.dealt.add('c:'+c.id)});renderTray();render();await sl(500);
   const h=S.has,P=async(id,ms=380)=>{if(!used(id)){place(id,IT[id][1]);await sl(ms)}},A=async(a,ms=260)=>{act(a);await sl(ms)};
   await P('case',800);if(curN()!=='case'&&NODES.case){pushF('case');await sl(900)}
   for(const id of ['psu','mb'])await P(id,450);
@@ -3745,7 +3760,7 @@ async function autoBuild(){if(S.building)return;S.building=1;setOpen(false);cons
   for(let k=0;k<3&&S.jumper!=='M';k++)await A('jumper',120);for(let k=0;k<3&&S.cdj!=='S';k++)await A('cdjumper',120);
   if(h.pcord&&S.pcEnd!=='case'){h.pcord=false;CAB.find(x=>x.id==='pcord').port=null;S.pcAt=null}if(!h.pcord){apply('pcord',{p:'p-acin',ok:true,item:1});await sl(300)}
   for(const c of CAB)if(MTW[c.id]){if(!S.tw[c.id])setTw(c,'mon',MTW[c.id].mon);if(S.tw[c.id].end==='far'&&c.port!==MTW[c.id].mon){c.port=null;plugIn(c,PB[MTW[c.id].mon])}}
-  const PORTS0={atx:'p-atx',fan:'p-fan',ideA:'p-hdd',ideB:'p-cd',pcord:'p-strip',mpow:'p-strip0',vgac:'p-vga',kbc:'p-kb',msc:'p-ms',hddp:'p-hddpw',cdp:'p-cdpw',fddp:'p-fddpw',fddc:'p-fdd',fp:'p-fp',spka:'p-lineout',spkp:'p-strip2',scord:'p-wall0',mdp:'p-wall1',lan:'p-nic-rj45',mds:'p-com1',phone:'p-phone-wall'};
+  const PORTS0={atx:'p-atx',fan:'p-fan',ideA:'p-hdd',ideB:'p-cd',pcord:'p-strip',mpow:'p-strip0',vgac:'p-vga',kbc:'p-kb',msc:'p-ms',hddp:'p-hddpw',cdp:'p-cdpw',fddp:'p-fddpw',fddc:'p-fdd',fp:'p-fp',spka:'p-lineout',spkp:'p-strip2',scord:'p-wall0',mdp:'p-wall1',lan:'p-nic-rj45',mds:'p-com1',phone:'p-phone-wall',prp:'p-strip3',prc:'p-lpt'};
   for(const[cid,pid]of Object.entries(PORTS0)){const c=CAB.find(x=>x.id===cid);if(!c||!c.ex()||c.port===pid||MTW[c.id]&&S.tw[c.id].end==='far')continue;const o=CAB.find(x=>x!==c&&x.port===pid);if(o)o.port=null;plugIn(c,PB[pid]);await sl(220)}
   if(hasD('fd')&&!S.fdIn)await P('fd');
   S.newCards=[];renderTray();render();save();await sl(500);
@@ -3941,7 +3956,7 @@ const AssemblyHints=(()=>{const H={focus:true,idle:0,fails:[],fault:null,faultMs
    if(it==='cpu')return{key:h.fan?'power-off':!S.lev?'cpu-lever':'cpu-place'};
    if(it==='fan')return{key:!h.cpu?(S.lev?'cpu-place':'cpu-lever'):!S.cpuLk?'cpu-lock':'fan-place'};
    if(it==='paste')return{key:!h.cpu?'cpu-place':'thermal-paste'};
-   const own={case:'case',psu:'psu',mb:'motherboard',ram:'ram-place',vga:'vga-card',snd:'sound-card',nic:'nic-card',modem:'modem-place',mdp:'modem-power',lan:'modem-lan',mds:'modem-serial',phone:'modem-phone',hdd:'hdd-place',cdrom:'cdrom-place',fdd:'fdd-place',ide:'ide-board',monitor:'monitor-place',kb:'keyboard-place',ms:'mouse-place',spk:'speaker-place',pcord:'pc-power',
+   const own={case:'case',psu:'psu',mb:'motherboard',ram:'ram-place',vga:'vga-card',snd:'sound-card',nic:'nic-card',modem:'modem-place',mdp:'modem-power',lan:'modem-lan',mds:'modem-serial',phone:'modem-phone',printer:'printer-place',prp:'printer-power',prc:'printer-cable',paper:'printer-paper',hdd:'hdd-place',cdrom:'cdrom-place',fdd:'fdd-place',ide:'ide-board',monitor:'monitor-place',kb:'keyboard-place',ms:'mouse-place',spk:'speaker-place',pcord:'pc-power',
     fan:'fan-power',atx:'atx-power',ideA:'ide-hdd',ideB:'ide-hdd',hddp:'hdd-power',cdp:'cd-power',fddp:'fdd-power',fddc:'fdd-data',fp:'front-panel',kbc:'keyboard-ps2',msc:'mouse-ps2',vgac:'monitor-vga',mpow:'monitor-power',spka:'speaker-audio',spkp:'speaker-power',scord:'strip-power'}[it];
    if(own)return{key:own};return{key:'how-place'}}
   // 做到一半的動作
@@ -4009,7 +4024,7 @@ async function openBox(){await sl(150);S.box=performance.now();S.fopen=1;S.fo=Ma
  const top=scrPos(cbox.localToWorld(V(0,BXH,0)));burst(top[0],top[1],60,DUST,1.3,3);burst(top[0],top[1],30,GOLD,1.6,4);
  await sl(600);
  for(const id in PILE)PILE[id].visible=false;await sl(300);
- document.body.classList.add('dealing');const ids=sortCards(ORDER.filter(i=>i!=='fd').concat(CAB.filter(c=>c.ex()&&c.id!=='scord').map(c=>'c:'+c.id)));ids.forEach(id=>S.landing.add(id));
+ document.body.classList.add('dealing');const ids=sortCards(ORDER.filter(i=>!LATE.includes(i)).concat(CAB.filter(c=>c.ex()&&c.id!=='scord').map(c=>'c:'+c.id)));ids.forEach(id=>S.landing.add(id));
  for(const id of ids){S.dealt.add(id);renderTray();dealOne(id,top);await sl2(520)}
  await sl(900);document.body.classList.remove('dealing');
  S.box=performance.now()-1500;const t0=performance.now();await new Promise(r=>{const f=()=>{const u=Math.min(1,(performance.now()-t0)/420);cbox.scale.setScalar(1-u);if(u<1)requestAnimationFrame(f);else r()};f()});
@@ -4047,8 +4062,14 @@ function artRig(){const E0=scene.environment,R2=new THREE.WebGLRenderer({antiali
  const shot=(o,id)=>{o.position.set(0,0,0);sc.add(o);o.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(o),c=b.getCenter(V(0,0,0)),r=b.getSize(V(0,0,0)).length()/2||1;o.position.sub(c);ac2.position.set(r*1.6,r*1.55,r*2.6);ac2.lookAt(0,0,0);R2.setClearColor(0,0);R2.render(sc,ac2);ART[id]=R2.domElement.toDataURL();sc.remove(o)};
  return{shot,done(){R2.dispose();if(E0)scene.environment=E0}}}
 function cardShot(L){const{shot,done}=artRig();L.forEach(([o,id])=>shot(o,id));done()}
+const PART={printer:()=>{const o=printerG.clone();o.position.set(0,0,0);o.rotation.set(0,0,0);o.scale.setScalar(1);o.visible=true;return o},paper:()=>PRINTER_DESIGN.buildPaperPack(PDG)};
+const prPow=()=>!!S.has.printer&&hot(conn('prp')),prLink=()=>conn('prc')==='p-lpt';
+function prLook(){const on=prPow();PRN.setPaper(!!S.has.paper);PRN.setPower(on);PRN.setReady(on&&!!S.has.paper);PRN.setPaperOut(on&&!S.has.paper);PBOX.setPaperLevel(S.dealt.has('paper')?.75:1)}
+function prGift(){if(S.dealt.has('printer')||S.intro)return;S.dealt.add('printer');S.newCards.push('printer');renderTray()}
+function prLoad(){nz(.05,3200,1,.2);setTimeout(()=>nz(.08,1400,1,.3),220)}
+function paperTake(){if(!S.dealt.has('printer')){nz(.08,900,.8,.25);return}if(S.dealt.has('paper')){tick();return}S.dealt.add('paper');S.newCards.push('paper');PBOX.setPaperLevel(.75);nz(.14,700,.8,.35);nz(.06,2600,1,.2,.05);save();renderTray();render()}
 function makeArt(){const{shot,done}=artRig();
- ORDER.forEach(id=>{if(!PILE[id]){const g=pgr(mkDisc(.32,.012));g.children[0].material=[mat('#c6ceda'),DXP,DBOT];g.rotation.set(.03,0,0);return shot(g,id)}const o=PILE[id].clone();o.traverse(m=>m.visible=true);o.rotation.copy(PILE[id].rotation);shot(o,id)});
+ ORDER.forEach(id=>{if(PART[id])return shot(PART[id](),id);if(!PILE[id]){const g=pgr(mkDisc(.32,.012));g.children[0].material=[mat('#c6ceda'),DXP,DBOT];g.rotation.set(.03,0,0);return shot(g,id)}const o=PILE[id].clone();o.traverse(m=>m.visible=true);o.rotation.copy(PILE[id].rotation);shot(o,id)});
  [...CAB,{id:'pcord#wall',type:'wall',col:'#2a2a2a',r:.045}].forEach(c=>{const g=new THREE.Group(),k=pkOf(c),[w,h,d,col]=PLUG[k],rj=/^rj/.test(k);const pl=new THREE.Mesh(plugGeo(k),plugMat(k,col||c.pc));g.add(pl);const L0=rj?.16:Math.max(.3,Math.max(w,h)*.9),cur=new THREE.CatmullRomCurve3([V(-.08,-L0*.5,-d/2-L0),V(-.02,-L0*.15,-d/2-L0*.5),V(0,0,-d/2-.04)]);g.add(new THREE.Mesh(new THREE.TubeGeometry(cur,12,rj?.014:Math.max(c.r,.03),6,false),mat(c.col)));g.rotation.set(.15,.15,0);shot(g,'c:'+c.id)});
  done()}
 function fixZ(){scene.updateMatrixWorld(true);const L=[],ax=['x','y','z'];
@@ -4258,7 +4279,7 @@ function restore(d){
  S.disc=null;S.dealt.delete('cd');S.fdIn=false;S.dealt.delete('fd');S.w31=d.w31||null;window.W31&&W31.restored();
  if(d.hideCab&&!S.hideCab)$('#bcab').click();
  if(d.muted){vol=0;const r=$('#vol');if(r)r.value=0;try{localStorage.setItem('1999-vol','0')}catch(_){}}muted=false;if(mg)mg.gain.value=gv();sndLbl();
- for(const id in PILE)PILE[id].visible=false;cbox.visible=false;tapeG.visible=false;S.torn=1;S.intro=0;S.introFoc=false;S.fopen=1;S.fo=1.6;document.body.classList.remove('intro');
+ for(const id in PILE)PILE[id].visible=false;cbox.visible=false;tapeG.visible=false;S.torn=1;S.intro=0;S.introFoc=false;S.fopen=1;S.fo=1.6;document.body.classList.remove('intro');if(S.w31&&S.w31.seen)prGift();
  resize();{const[t,g]=camGoal();cam.position.copy(g);camLook.copy(t);cam.lookAt(t)}fgCompute();renderTray();render();
  if(!d.on)return;
  if(!(pcPow()&&conn('atx')==='p-atx'))return;
