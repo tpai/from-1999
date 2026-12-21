@@ -97,6 +97,8 @@ document.head.insertAdjacentHTML('beforeend', `<style id="w31-css">
 #hand .card.dn:not(#_):not(#__)::after{content:"✓";position:absolute;right:3px;top:1px;font:700 15px/16px "Comic Sans MS","Bradley Hand",cursive;color:#4A4A52;transform:rotate(-8deg);pointer-events:none}
 #kk [data-cmd]{font-family:inherit}
 @media (prefers-reduced-motion:reduce){#scr .w3 pre s{animation:none}}
+#scr .dh-msg{position:absolute;left:170px;top:170px;width:300px;padding:10px 12px;background:#0000AA;color:#FFFFFF;border:2px solid #FFFFFF;box-shadow:6px 6px 0 #000;font:bold 12px/16px "Courier New",monospace;white-space:pre-line;z-index:20}
+#scr .dh-msg b{display:block;color:#FFFF55;margin-bottom:6px}
 </style>`);
 
 const BUF = {}, VOL = { fdread: .45, w3bead: .5, w3right: .5, w3eat: .5, w3miss: .5, w3dragon: .7, fdin: .5, fdout: .5 };
@@ -269,7 +271,7 @@ function restored() { const w = S.w31; if (!w) return; if (!USED.includes(w.fd))
 let P = null;
 const idle = () => ({ run: -1 });
 const live = p => p === P && p.run === S.run && S.on && !S.hung && S.mode === 'w31';
-function begin(run) { read(false); P = { run, wait: null, dos: null, stack: [], f3: 0 }; return P; }
+function begin(run) { read(false); helloEnd(); P = { run, wait: null, dos: null, stack: [], f3: 0 }; return P; }
 const W = async (p, ms) => { await sleep(ms); if (!live(p)) { if (p === P) read(false); throw 0; } };
 const go = (p, f) => { f().catch(e => { if (e !== 0) { read(false); throw e; } }); };
 function screen(cls, html) { scr.innerHTML = `<div class="w3 ${cls}" data-noi18n>${html}</div>`; return scr.firstElementChild; }
@@ -277,7 +279,7 @@ const waitKey = (p, ks) => new Promise(r => { p.wait = { ks, r }; });
 
 const DIRS = {
   C: ['COMMAND  COM', 'CONFIG   SYS', 'AUTOEXEC BAT', 'DOS          <DIR>', 'WINDOMS      <DIR>'],
-  A: { 1: ['COMMAND  COM', 'SETUP    EXE', 'SETUP    INF', 'GDI      EX_'] }
+  A: { 1: ['COMMAND  COM', 'SETUP    EXE', 'SETUP    INF', 'GDI      EX_'], [HELLO]: ['INSTALL  EXE', 'HELLO    EXE', 'HELLO    OVL', 'VGA      DRV', 'EPSOM    PRN', 'README   TXT'] }
 };
 function dosDraw(p) {
   const d = p.dos, L = d.L.slice(-24).map(esc);
@@ -306,17 +308,49 @@ async function dosRun(p) {
   }
   if (d.drv === 'A' && !await access()) return back();
   if (c === 'dir') {
-    const l = w.fd, L = d.drv === 'C' ? DIRS.C.concat(w.inst ? ['WIN31        <DIR>'] : []) : DIRS.A[l] || [`DISK${l}        `, FILES[num(l) - 1].replace('.', '  ')];
-    dosLine(p, '', ` Volume in drive ${d.drv} is ${d.drv === 'C' ? 'WINDOMS95' : 'WIN31 DISK' + l}`, ` Directory of ${d.drv}:\\`, '', ...L, `        ${L.length} file(s)`); return back();
+    const l = w.fd, L = d.drv === 'C' ? DIRS.C.concat(w.inst ? ['WIN31        <DIR>'] : [], w.hello ? ['DRHELLO      <DIR>'] : []) : DIRS.A[l] || [`DISK${l}        `, FILES[num(l) - 1].replace('.', '  ')];
+    dosLine(p, '', ` Volume in drive ${d.drv} is ${d.drv === 'C' ? 'WINDOMS95' : l === HELLO ? 'DR HELLO' : 'WIN31 DISK' + l}`, ` Directory of ${d.drv}:\\`, '', ...L, `        ${L.length} file(s)`); return back();
   }
   if (c === 'setup' && (d.drv === 'A' ? w.fd === '1' : pending())) { p.dos = null; return setup(p); }
   if (c === 'win' && d.drv === 'C' && w.inst) return winStart(p);
+  if (c === 'install' && d.drv === 'A' && w.fd === HELLO) {
+    dosLine(p, '', 'Dr. Hello IV Setup', 'Copyright (C) 1990 Media Cybernetix', '', 'Installing to C:\\DRHELLO ...');
+    for (const f of ['HELLO.EXE', 'HELLO.OVL', 'VGA.DRV', 'EPSOM.PRN']) { read(true); await W(p, 420); read(false); dosLine(p, `  ${f}`); }
+    w.hello = true; G.save(); dosLine(p, '', 'Dr. Hello is installed.', 'Type C: and then HELLO to start painting.'); return back();
+  }
+  if ((c === 'hello' || c === 'drhello') && d.drv === 'C' && w.hello) { dosLine(p, '', 'Loading Dr. Hello IV ...'); await W(p, 700); return helloStart(p); }
   if (c === 'win95' && d.drv === 'C') {
     dosLine(p, '', 'Starting Windoms 95...'); await W(p, 800); P = null; w.at = 'dos'; const run = S.run;
     return G.go95(async ms => { await sleep(ms); if (run !== S.run) throw 0; });
   }
   dosLine(p, 'Bad command or file name'); back();
 }
+
+function helloStart(p) {
+  const w = st(); d0(p); w.at = 'dos'; w.drv = 'C';
+  p.hello = window.DR_HELLO.mount(scr, { onPrint: m => { if (p === P && p.hello) helloPrint(p, m); }, onExit: () => { if (p === P && p.hello) helloExit(p); } });
+  G.updKeys(); G.render(); G.fit();
+}
+function d0(p) { p.dos = null; p.stack = []; p.wait = null; }
+function helloEnd() { if (P && P.hello) { P.hello.destroy(); P.hello = null; } }
+function helloExit(p) { helloEnd(); dosOpen(p, 'C', []); }
+function helloMsg(p, t, s) {
+  const r = p.hello && p.hello.root; if (!r) return;
+  const old = r.querySelector('.dh-msg'); if (old) old.remove();
+  const e = document.createElement('div'); e.className = 'dh-msg'; e.innerHTML = `<b>${esc(t)}</b>${esc(s)}`; r.append(e);
+  const off = () => { e.remove(); removeEventListener('pointerdown', off, true); };
+  setTimeout(() => addEventListener('pointerdown', off, true), 0); setTimeout(off, 3200);
+}
+function helloPrint(p, m) {
+  const r = G.prPrint ? G.prPrint(m) : 'off';
+  G.tone(300, .02, 'square', .02);
+  if (r === true) return helloMsg(p, 'PRINT', 'Sending picture to LPT1 ...');
+  helloMsg(p, 'Printer not ready', r === 'busy' ? 'The printer is still printing.' : r === 'paper' ? 'Out of paper.\nLoad paper and try again.' : 'Check that the printer is plugged in,\nturned on and connected to LPT1.');
+}
+addEventListener('keydown', e => {
+  const p = P; if (e.key !== 'Escape' || !p || !p.hello || !typing() || e.target.tagName === 'INPUT') return;
+  e.preventDefault(); e.stopImmediatePropagation(); helloExit(p);
+}, true);
 
 const COLS = 80, pad = (s, n = COLS) => (s + ' '.repeat(n)).slice(0, n), mid = s => ' '.repeat(Math.max(0, (COLS - s.length) >> 1)) + s;
 function text(body, status, right = '', note = '') {
@@ -580,6 +614,7 @@ function key(k) {
   const p = P; if (!p || !live(p)) return;
   if (p.wait && p.wait.ks.includes(k)) { const r = p.wait.r; p.wait = null; r(k); return; }
   if (p.game) { p.game.key(k); return; }
+  if (p.hello) return;
   if (p.dos) { if (k === 'Enter' && !p.dos.busy) go(p, () => dosRun(p)); return; }
   const top = p.stack[p.stack.length - 1];
   if (top) { if (k === 'Enter') { const d = top.el.querySelector('.def[data-w]'); if (d) choose(p, d.dataset.w); } else if (k === 'F3') { if (top.el.querySelector('[data-w="x"]')) choose(p, 'x'); } return; }
@@ -596,7 +631,7 @@ addEventListener('keydown', e => {
   if (e.key === 'Backspace') { e.preventDefault(); p.dos.buf = p.dos.buf.slice(0, -1); } else if (e.key.length === 1 && e.key >= ' ' && e.key <= '~' && p.dos.buf.length < 60) { e.preventDefault(); p.dos.buf += e.key; } else return;
   G.tone(300, .015, 'square', .012); dosDraw(p);
 });
-kk.insertAdjacentHTML('beforeend', ['F3'].map(k => ` <button class="k" data-w3 data-key3="${k}" hidden>${k}</button>`).join('') + ['setup', 'A:', 'C:', 'win', 'win95'].map(c => ` <button class="k" data-w3 data-cmd="${c}" hidden>${c}</button>`).join(''));
+kk.insertAdjacentHTML('beforeend', ['F3'].map(k => ` <button class="k" data-w3 data-key3="${k}" hidden>${k}</button>`).join('') + ['setup', 'install', 'A:', 'C:', 'win', 'hello', 'win95'].map(c => ` <button class="k" data-w3 data-cmd="${c}" hidden>${c}</button>`).join(''));
 bar.addEventListener('click', e => {
   const b = e.target.closest('button'); if (b && e.detail) b.blur(); if (!b || !typing()) return;
   if (b.dataset.key3) return key(b.dataset.key3);
@@ -604,7 +639,7 @@ bar.addEventListener('click', e => {
 });
 function chips() {
   const on = S.mode === 'w31', w = S.w31, d = on && P && P.dos && !P.dos.busy ? P.dos : null, show = {};
-  if (d) { if (d.drv === 'A') { show['C:'] = 1; if (w.fd === '1') show.setup = 1; } else { show.win95 = 1; show['A:'] = 1; if (w.inst) show.win = 1; if (pending()) show.setup = 1; } }
+  if (d) { if (d.drv === 'A') { show['C:'] = 1; if (w.fd === '1') show.setup = 1; if (w.fd === HELLO) show.install = 1; } else { show.win95 = 1; show['A:'] = 1; if (w.inst) show.win = 1; if (w.hello) show.hello = 1; if (pending()) show.setup = 1; } }
   kk.querySelectorAll('[data-cmd]').forEach(b => { b.hidden = !show[b.dataset.cmd]; });
   kk.querySelector('[data-key3]').hidden = !(on && w && w.at === 'setup');
   kk.querySelectorAll('[data-key]').forEach(b => { b.hidden = on && (['Del', 'F10'].includes(b.dataset.key) || b.dataset.key === 'F1' && !(w && w.at === 'setup' && w.ph === 'none')); });
@@ -625,18 +660,24 @@ function toWin() {
   G.heatReset(); const run = ++S.run;
   setTimeout(() => { if (S.on && run === S.run) enter(run, p => { S.w31.at = 'dos'; S.w31.drv = 'C'; p.dos = { drv: 'C', L: ['C:\\WINDOMS>win'], buf: '', busy: true }; return winStart(p); }); }, 500);
 }
+function toDos(cmd) {
+  G.heatReset(); const run = ++S.run;
+  setTimeout(() => { if (S.on && run === S.run) enter(run, p => { const w = st(); w.at = 'dos'; w.drv = 'C'; dosOpen(p, 'C', []); p.dos.buf = cmd; return dosRun(p); }); }, 500);
+}
+const dosCmd = c => c === 'a:' || (c === 'hello' || c === 'drhello') && !!S.w31 && !!S.w31.hello;
 function resume(run) {
   enter(run, async p => { const w = st(); if (w.at === 'setup') return setup(p); if (w.at === 'win' && w.inst) return progman(p); dosOpen(p, w.drv === 'A' && w.fd === '1' ? 'A' : 'C', []); });
 }
 function mini(F) {
   const w = S.w31, at = w && w.at;
+  if (P && P.hello) { F('#000000', 0, 0, 128, 96); F('#ffffff', 0, 0, 9, 88); F('#ffffff', 9, 0, 1, 88); F('#0000aa', 18, 20, 40, 24); F('#ff5555', 60, 40, 30, 30); F('#ffff55', 30, 54, 26, 12); for (let i = 0; i < 16; i++) F(['#000', '#00a', '#0a0', '#0aa', '#a00', '#a0a', '#a50', '#aaa', '#555', '#55f', '#5f5', '#5ff', '#f55', '#f5f', '#ff5', '#fff'][i], 12 + i * 4, 90, 4, 5); return; }
   if (at === 'win') { F('#c0c0c0', 0, 0, 128, 96); F('#ffffff', 2, 2, 124, 92); F('#000080', 2, 2, 124, 5); F('#000000', 6, 16, 90, 44); F('#ffffff', 7, 17, 88, 42); F('#000080', 7, 17, 88, 4); for (let i = 0; i < 8; i++) F(['#c8b878', '#c0c0c0', '#8a5a2a', '#2878e8'][i % 4], 12 + (i % 4) * 21, 26 + (i >> 2) * 17, 8, 8); for (let i = 0; i < 4; i++) F('#2878e8', 8 + i * 24, 78, 8, 8); return; }
   if (at === 'setup' && ['none', 'text'].includes(w.ph)) { F('#0000aa', 0, 0, 128, 96); F('#ffffff', 4, 5, 26, 2); for (let i = 0; i < 5; i++) F('#cccccc', 8, 16 + i * 6, 60 + (i * 23) % 40, 2); F('#ffff55', 24, 66, 8 + w.dk * 8, 5); F('#aaaaaa', 0, 91, 128, 5); return; }
   if (at === 'setup') { for (let i = 0; i < 12; i++) F(`rgb(0,0,${255 - i * 15})`, 0, i * 8, 128, 8); F('#000000', 21, 25, 86, 44); F('#ffffff', 22, 26, 84, 42); F('#000080', 22, 26, 84, 5); for (let i = 0; i < 3; i++) F('#555555', 28, 36 + i * 5, 60, 2); F('#c0c0c0', 50, 56, 28, 7); return; }
   F('#000000', 0, 0, 128, 96); for (let i = 0; i < 4; i++) F('#c0c0c0', 4, 6 + i * 7, 70 - i * 17, 2);
 }
 load();
-const api = { cards, marks, mesh, insert, box, ejected, restored, seen, snd, out, boots: () => !!S.w31 && S.w31.fd === '1', start: startA, keys, chips, key, mini, resume, toWin, installed: () => !!S.w31 && S.w31.inst, ready };
+const api = { cards, marks, mesh, insert, box, ejected, restored, seen, snd, out, boots: () => !!S.w31 && S.w31.fd === '1', start: startA, keys, chips, key, mini, resume, toWin, toDos, dosCmd, installed: () => !!S.w31 && S.w31.inst, ready };
 if (location.hash === '#dev') api.dbg = () => P;
 return api;
 })();
