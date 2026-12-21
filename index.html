@@ -2873,8 +2873,8 @@ const CAB=[
  {id:'lan',type:'rj45',col:'#4a78a8',r:.018,a:[modemG,V(-.05,.08,-.455),V(0,0,-1)],rest:[scene,V(-4.3,.07,-2.15)],ex:()=>!!S.has.modem&&S.mdm==='adsl'},
  {id:'phone',type:'rj11',col:'#cfc9b8',r:.014,a:[phoneWallG,V(0,0,.12),V(0,0,1)],rest:[scene,V(-3.95,.07,-1.9)],ex:()=>true},
  {id:'mds',type:'com',col:'#dcd6c4',r:.02,a:[modemG,V(-.05,.08,-.355),V(0,0,-1)],rest:[scene,V(-4.3,.07,-2.15)],ex:()=>!!S.has.modem&&S.mdm==='56k'},
- {id:'prp',type:'wall',col:'#2a2a2a',r:.04,a:[printerG,V(-1.2,.3,-1.0),V(-1,0,0)],rest:[scene,V(-6.2,.07,1.3)],ex:()=>!!S.has.printer},
- {id:'prc',type:'lpt',col:'#9a968a',r:.035,a:[printerG,V(-1.2,.3,-.7),V(-1,0,0)],rest:[scene,V(-5.9,.07,1.7)],ex:()=>!!S.has.printer}];
+ {id:'prp',type:'wall',col:'#2a2a2a',r:.04,pk2:'acin',sk:'acin',a:[printerG,V(),V(-1,0,0)],rest:[scene,V(-6.2,.07,1.3)],ex:()=>!!S.has.printer},
+ {id:'prc',type:'lpt',col:'#9a968a',r:.035,pk2:'lpt',rz:PI/2,sk:'lpt',a:[printerG,V(),V(-1,0,0)],rest:[scene,V(-5.9,.07,1.7)],ex:()=>!!S.has.printer}];
 const PRONG=mat('#a9afb6');
 const gridTex=(c,r,bg,ho,pin,cw=5)=>T2(c*cw+2,r*cw+2,x=>{F(x,bg,0,0,c*cw+2,r*cw+2);for(let i=0;i<c;i++)for(let j=0;j<r;j++){F(x,ho,2+i*cw,2+j*cw,cw-2,cw-2);if(pin)F(x,pin,2+i*cw+(cw-2)/2-.5,2+j*cw+(cw-2)/2-.5,1,1)}});
 const FACE={},faceTex=t=>FACE[t]||(FACE[t]=
@@ -2978,6 +2978,7 @@ var MTW={mpow:{mon:'p-mpw',monT:'acin',farT:'wall',far:/^p-(strip|wall)/,rest:{m
  vgac:{mon:'p-mvga',monT:'vga',farT:'vga',far:/^p-vga$/,rest:{mon:V(3.2,.07,.75),far:V(3.6,.07,-.3)},n:['螢幕訊號線（VGA）','螢幕訊號線（接主機端）','螢幕訊號線（接螢幕端）']},
  phone:{mon:'p-modem-line',monT:'rj11',farT:'rj11',far:/^p-phone-wall$/,rest:{mon:V(-3.95,.07,-2.1),far:V(-3.95,.07,-1.9)},n:['RJ-11 電話線','RJ-11 電話線（牆壁端）','RJ-11 電話線（數據機端）']}};
 S.tw={};S.monOff=false;S.bri=.5;S.con=.5;
+CAB.filter(c=>c.pk2).forEach(c=>{const t=c.pk2,{p:sk,n}=PRN.ports[c.sk],s=printerG.scale.x;c.plug2=new THREE.Mesh(plugGeo(t),plugMat(t,PLUG[t][3]||'#222'));c.plug2.userData={noPick:1,p2:c};c.plug2.visible=false;scene.add(c.plug2);c.len2=PLUG[t][2];c.sock=[printerG,sk,n];c.a=[printerG,sk.clone().addScaledVector(n,c.len2/s),n.clone()]});
 for(const id in MTW){const c=CAB.find(q=>q.id===id);c.plug2=new THREE.Mesh(new THREE.BufferGeometry(),plugMat('wall','#222'));c.plug2.userData={noPick:1,p2:c};c.plug2.visible=false;scene.add(c.plug2)}
 function twHere(id){for(const k in S.tw){const t=S.tw[k];if(t&&t.at===id)return true}return false}
 function setTw(c,end,at){const T=MTW[c.id],P=PB[at],t2=end==='mon'?T.monT:T.farT;S.tw[c.id]={end,at};c.type=end==='mon'?T.farT:T.monT;c.inside=0;
@@ -3017,7 +3018,7 @@ function avoid(pts,obs,r){const L=obs.filter(b=>b.en());for(let it=0;it<6;it++){
 function mergeTubes(runs,r){const gs=runs.map(p=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),Math.max(2,Math.round(p.length*1.3)),r,6,false));if(gs.length===1)return gs[0];const g=new THREE.BufferGeometry();if(!gs.length)return g;
  const pos=[],nor=[],uv=[],idx=[];let o=0;gs.forEach(t=>{pos.push(...t.attributes.position.array);nor.push(...t.attributes.normal.array);uv.push(...t.attributes.uv.array);t.index.array.forEach(i=>idx.push(i+o));o+=t.attributes.position.count;t.dispose()});
  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);return g}
-const OKP={atx:/^p-atx$/,fan:/^p-fan$/,ideA:/^p-(hdd|cd)$/,ideB:/^p-(hdd|cd)$/,mpow:/^p-(strip|wall)/,scord:/^p-wall/,vgac:/^p-vga$/,kbc:/^p-kb$/,msc:/^p-ms$/,hddp:/^p-(hdd|cd)pw$/,cdp:/^p-(hdd|cd)pw$/,fddp:/^p-fddpw$/,fddc:/^p-fdd$/,fp:/^p-fp$/,spka:/^p-lineout$/,spkp:/^p-(strip|wall)/,mdp:/^p-(strip|wall)/,lan:/^p-nic-rj45$/,mds:/^p-com[12]$/};
+const OKP={atx:/^p-atx$/,fan:/^p-fan$/,ideA:/^p-(hdd|cd)$/,ideB:/^p-(hdd|cd)$/,mpow:/^p-(strip|wall)/,scord:/^p-wall/,vgac:/^p-vga$/,kbc:/^p-kb$/,msc:/^p-ms$/,hddp:/^p-(hdd|cd)pw$/,cdp:/^p-(hdd|cd)pw$/,fddp:/^p-fddpw$/,fddc:/^p-fdd$/,fp:/^p-fp$/,spka:/^p-lineout$/,spkp:/^p-(strip|wall)/,mdp:/^p-(strip|wall)/,lan:/^p-nic-rj45$/,mds:/^p-com[12]$/,prp:/^p-(strip|wall)/,prc:/^p-lpt$/};
 const okConn=c=>!!c.port&&(MTW[c.id]?twConn(c):c.id==='pcord'?(S.pcEnd==='case'?/^p-(strip|wall)/.test(c.port):c.port==='p-acin'):!!OKP[c.id]&&OKP[c.id].test(c.port));
 const _mb=new THREE.Box3();
 function ribTidy(c,A,T){const Al=caseG.worldToLocal(A.clone()),Tl=caseG.worldToLocal(T.clone()),out=[];let p,d,w;
@@ -3040,12 +3041,12 @@ function tidyPts(c,A,ad,T,pn){const i=CAB.indexOf(c),o=(i%6)*.07,a1=A.clone().ad
  else if(c.id==='atx'){const W=(x,y,z)=>caseG.localToWorld(V(x,y,z)),tl=caseG.worldToLocal(t1.clone());L=[A,a1,W(.36,3.2,-.55),W(.36,tl.y,-.55),W(.36,tl.y,tl.z),t1,T]}else if(c.inside){const lx=a1.x-o*.5;L=[A,a1,V(lx,a1.y,a1.z),V(lx,t1.y,a1.z),V(lx,t1.y,t1.z),t1,T]}
  else{const y=c.r+.01,zW=-2.98-o,bk=-.34,s0=ad.y>.5?V(a1.x,a1.y,a1.z+bk):a1,e0=pn.y>.5?V(t1.x,t1.y,t1.z+bk):t1;L=[A,a1];if(s0!==a1)L.push(s0);L.push(V(s0.x,y,s0.z));
   const mb=S.has.monitor?_mb.setFromObject(monG):null;
-  if(mb&&s0.x>mb.min.x-.15&&s0.x<mb.max.x+.15&&s0.z>mb.max.z){const lane=(t1.x<(mb.min.x+mb.max.x)/2?mb.min.x-.55:mb.max.x+.3)+(t1.x<(mb.min.x+mb.max.x)/2?-o*.5:o*.5);L.push(V(lane,y,s0.z),V(lane,y,zW))}else L.push(V(s0.x,y,zW));
+  if(c.pk2){const lx=-6.25-o*.5,z1=s0.z+.25;L.pop();L.push(V(s0.x,y,z1),V(lx,y,z1),V(lx,y,zW))}else if(mb&&s0.x>mb.min.x-.15&&s0.x<mb.max.x+.15&&s0.z>mb.max.z){const lane=(t1.x<(mb.min.x+mb.max.x)/2?mb.min.x-.55:mb.max.x+.3)+(t1.x<(mb.min.x+mb.max.x)/2?-o*.5:o*.5);L.push(V(lane,y,s0.z),V(lane,y,zW))}else L.push(V(s0.x,y,zW));
   L.push(V(e0.x,y,zW),V(e0.x,y,e0.z));if(e0!==t1)L.push(e0);L.push(t1,T)}
  const out=[];for(let k=0;k<L.length-1;k++){const p=L[k],q=L[k+1],n=Math.max(1,Math.ceil(p.distanceTo(q)/.06));for(let j=0;j<n;j++)out.push(p.clone().lerp(q,j/n))}out.push(T.clone());
- const f=out.filter((v,k)=>k===0||v.distanceTo(out[k-1])>.004);for(let it=0;it<3;it++)for(let k=2;k<f.length-2;k++)f[k]=f[k].clone().lerp(f[k-1].clone().add(f[k+1]).multiplyScalar(.5),.5);return f}
+ const f=out.filter((v,k)=>k===0||v.distanceTo(out[k-1])>.004);for(let it=0;it<(c.pk2?14:3);it++)for(let k=2;k<f.length-2;k++)f[k]=f[k].clone().lerp(f[k-1].clone().add(f[k+1]).multiplyScalar(.5),.5);return f}
 function updCable(c){updCable0(c);if(c.id==='lan')lanEnd.visible=c.ex()&&!S.hideCab;if(MTW[c.id]&&!S.tw[c.id]){c.mesh.visible=c.fm.visible=c.plug.visible=c.plug2.visible=false;c.own=false;c.plugF=false;return}if(S.hideCab&&!c.drag)c.mesh.visible=c.fm.visible=c.plug.visible=false;if(c.mbPlug)c.mbPlug.visible=c.ex()&&!(S.hideCab&&!c.drag);
- if(c.plug2){const on=!!c.sock&&c.ex()&&!(S.hideCab&&!c.drag);c.plug2.visible=on;if(on){const[g,P,n]=c.sock,sp=wp(g,P);c.plug2.position.copy(wp(g,P.clone().addScaledVector(n,c.len2/2)));c.plug2.lookAt(sp)}}}
+ if(c.plug2){const on=!!c.sock&&c.ex()&&!(S.hideCab&&!c.drag);c.plug2.visible=on;if(on){const[g,P,n]=c.sock,sp=wp(g,P);c.plug2.position.copy(wp(g,P.clone().addScaledVector(n,c.len2/2/g.scale.x)));c.plug2.lookAt(sp);if(c.rz)c.plug2.rotateZ(c.rz)}}}
 const AO={scord:'strip',atx:'psu',fan:'cpu',ideA:'idec',ideB:'idec',hddp:'psu',cdp:'psu',fddp:'psu',fddc:'idec',fp:'front',spka:'spkN',spkp:'spkN',mpow:'mon',vgac:'mon',kbc:'kb',msc:'ms',mdp:'modB',lan:'modB',mds:'modB'};
 const cabAO=c=>MTW[c.id]&&S.tw[c.id]?PO[S.tw[c.id].at]:c.id==='pcord'?(S.pcEnd==='case'?'back':'strip'):AO[c.id];
 function inSub(k){const cur=curN();if((XA[cur]||[]).includes(k))return true;while(k){if(k===cur)return true;k=NODES[k]&&NODES[k].p}return false}

@@ -376,7 +376,7 @@ function buildPrinter(G, opts = {}) {
     F(x, '#c8ced4', 23.5, 12, 2.5, 6);
     F(x, '#c8ced4', 16.8, 8, 2.4, 5);
   });
-  bxF(0.32, 0.24, 0.03, BEIGE2, { nz: acT }, -1.06, 0.30, -1.12, root);
+  bxF(0.03, 0.24, 0.32, BEIGE2, { nx: acT }, -1.57, 0.30, -0.78, root);
 
   const lptT = T2(64, 24, x => {
     F(x, '#b8bdc2', 0, 0, 64, 24);
@@ -386,9 +386,9 @@ function buildPrinter(G, opts = {}) {
     F(x, '#868b90', 2, 6, 4, 12);
     F(x, '#868b90', 58, 6, 4, 12);
   });
-  bxF(0.62, 0.22, 0.05, METAL, { nz: lptT }, -0.34, 0.30, -1.13, root);
-  [-0.66, -0.02].forEach(cx0 => {
-    bx(0.022, 0.16, 0.06, '#d0d4d8', cx0, 0.30, -1.16, root);
+  bxF(0.05, 0.22, 0.62, METAL, { nx: lptT }, -1.575, 0.30, -0.16, root);
+  [-0.48, 0.16].forEach(cz0 => {
+    bx(0.06, 0.16, 0.022, '#d0d4d8', -1.6, 0.30, cz0, root);
   });
 
   const paperState = { loaded: opts.paperLoaded !== false, canvas: null, progress: 0 };
@@ -476,8 +476,8 @@ function buildPrinter(G, opts = {}) {
     knobG,
     leds: { power: ledPower, ready: ledReady, paperOut: ledPaper },
     ports: {
-      acin: { p: H.V(-1.06, 0.30, -1.14), n: H.V(0, 0, -1) },
-      lpt: { p: H.V(-0.34, 0.30, -1.15), n: H.V(0, 0, -1) }
+      acin: { p: H.V(-1.59, 0.30, -0.78), n: H.V(-1, 0, 0) },
+      lpt: { p: H.V(-1.6, 0.30, -0.16), n: H.V(-1, 0, 0) }
     },
     setPaper,
     setPower,
