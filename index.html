@@ -1601,10 +1601,10 @@ body.titling .hscr,body.intro:not(.dealing) .hscr{visibility:hidden}
 #pen-tip{position:fixed;z-index:59;pointer-events:none;background:#F5E8C8;color:#352B22;border:1px solid #806746;padding:6px 10px;font-family:var(--ui-font);font-size:max(14px,calc(14px*var(--fs,1)));line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .12s linear;display:flex;flex-direction:column}
 #pen-tip.on{opacity:1}
 #pen-tip b{font-weight:700;color:#604014}
-#pen-ui,#pro-ui{position:fixed;inset:0;z-index:58;opacity:0;transition:opacity .1s linear;touch-action:none;-webkit-user-select:none;user-select:none}
-#pen-ui.on,#pro-ui.on{opacity:1;transition:opacity .15s linear}
-#pen-ui[hidden],#pen-nav[hidden],#pro-ui[hidden]{display:none}
-#pro-nav .game-button:not(#_):not(#__){inline-size:auto;min-inline-size:112px;padding-inline:12px}
+#pen-ui,#pro-ui,#bin-ui{position:fixed;inset:0;z-index:58;opacity:0;transition:opacity .1s linear;touch-action:none;-webkit-user-select:none;user-select:none}
+#pen-ui.on,#pro-ui.on,#bin-ui.on{opacity:1;transition:opacity .15s linear}
+#pen-ui[hidden],#pen-nav[hidden],#pro-ui[hidden],#pro-nav [hidden],#bin-ui[hidden]{display:none}
+#pro-nav .game-button:not(#_):not(#__),#bin-nav .game-button:not(#_):not(#__){inline-size:auto;min-inline-size:112px;padding-inline:12px}
 #pen-nav .game-button:not(#_):not(#__){inline-size:auto;min-inline-size:112px;padding-inline:12px}
 #pen-pad{position:absolute}#pen-pad.sw{cursor:pointer}
 @media (prefers-reduced-motion:reduce){#pen-tip,#pen-ui,#pen-ui.on{transition-duration:.08s}}
@@ -1631,9 +1631,9 @@ body.titling .hscr,body.intro:not(.dealing) .hscr{visibility:hidden}
 #cal-ui{position:fixed;inset:0;z-index:58;opacity:0;transition:opacity .1s linear;touch-action:none;-webkit-user-select:none;user-select:none}
 #cal-ui.on{opacity:1;transition:opacity .15s linear}
 #cal-ui[hidden]{display:none}
-#cal-back:not(#_):not(#__),#pen-back:not(#_):not(#__),#pro-back:not(#_):not(#__){position:absolute;left:calc(env(safe-area-inset-left) + 8px);top:calc(env(safe-area-inset-top) + 8px);min-inline-size:84px;gap:6px}
-#cal-back svg,#pen-back svg,#pro-back svg{width:14px;height:12px;flex:none}
-#cal-nav,#pen-nav,#pro-nav{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 8px);display:flex;gap:8px;white-space:nowrap}
+#cal-back:not(#_):not(#__),#pen-back:not(#_):not(#__),#pro-back:not(#_):not(#__),#bin-back:not(#_):not(#__){position:absolute;left:calc(env(safe-area-inset-left) + 8px);top:calc(env(safe-area-inset-top) + 8px);min-inline-size:84px;gap:6px}
+#cal-back svg,#pen-back svg,#pro-back svg,#bin-back svg{width:14px;height:12px;flex:none}
+#cal-nav,#pen-nav,#pro-nav,#bin-nav{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 8px);display:flex;gap:8px;white-space:nowrap}
 #cal-nav .game-button:not(#_):not(#__){inline-size:auto;min-inline-size:112px;gap:8px;padding-inline:8px}
 #cal-ui.en #cal-prev:not(#_):not(#__),#cal-ui.en #cal-next:not(#_):not(#__){inline-size:auto;min-inline-size:148px}
 #cal-nav svg{width:14px;height:10px;flex:none}
@@ -1651,7 +1651,7 @@ body.calm #bar,body.calm #hand,body.calm #hl,body.calm #hr,body.calm #dhint,body
 body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{transition:opacity .15s linear!important}
 @media (prefers-reduced-motion:reduce){#cal-ui,#cal-ui.on,#cal-tip{transition-duration:.08s}}
 /* 手機橫向：翻頁鈕移到右側直排（前一天在上、後一天在下），讓日曆用滿螢幕高度 */
-@media (orientation:landscape) and (max-height:480px){#cal-nav,#pen-nav,#pro-nav{left:auto;right:calc(env(safe-area-inset-right) + 8px);top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column}#cal-nav .game-button:not(#_):not(#__){min-inline-size:132px}}
+@media (orientation:landscape) and (max-height:480px){#cal-nav,#pen-nav,#pro-nav,#bin-nav{left:auto;right:calc(env(safe-area-inset-right) + 8px);top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column}#cal-nav .game-button:not(#_):not(#__){min-inline-size:132px}}
 </style>
 </head>
 <body class="intro">
@@ -1853,7 +1853,7 @@ const EN={
 '書桌上的舊電腦（3D）':'An old computer on the desk (3D)','手牌':'Hand','電腦組裝手冊':'PC building manual',
 '主機殼':'Case','電源供應器 300W':'Power Supply 300W','主機板':'Motherboard','音效卡':'Sound Card','喇叭（一對）':'Speakers (pair)','散熱膏':'Thermal Paste','CPU 散熱風扇':'CPU Cooling Fan','記憶體 32MB':'RAM 32MB','AGP 顯示卡':'AGP Graphics Card','硬碟 4.3GB':'Hard Drive 4.3GB','光碟機 24X':'CD-ROM Drive 24X','軟碟機 1.44MB':'Floppy Drive 1.44MB','IDE 排線':'IDE Ribbon Cable','15 吋 CRT 螢幕':'15" CRT Monitor','光碟':'CD','3.5 吋磁片':'3.5" Floppy Disk',
 'ATX 電源接頭':'ATX Power Connector','CPU 風扇的線':'CPU Fan Wire','IDE 排線（中段接頭）':'IDE Cable (middle plug)','IDE 排線（末端接頭）':'IDE Cable (end plug)','主機電源線（另一頭）':'PC Power Cord (other end)','大 4P 電源線':'Large 4-pin Power Cable','軟碟機電源線（小 4P）':'Floppy Power Cable (small 4-pin)','軟碟排線':'Floppy Ribbon Cable','前面板線（電源開關、燈號）':'Front Panel Cable (switch, LEDs)','喇叭音源線（綠色）':'Speaker Audio Cable (green)','喇叭電源線':'Speaker Power Cord','延長線插頭':'Power Strip Plug','螢幕電源線':'Monitor Power Cord','螢幕訊號線（VGA）':'Monitor Signal Cable (VGA)','鍵盤線':'Keyboard Cable','滑鼠線':'Mouse Cable','主機電源線（插頭端）':'PC Power Cord (plug end)','主機電源線（主機端）':'PC Power Cord (case end)',
-'我的電腦':'My Computer','我的文件':'My Documents','資源回收筒':'Recycle Bin','開始':'Start','關閉':'Close','確定':'OK','錯誤':'Error','找不到檔案。':'File not found.','程式集':'Programs','設定':'Settings','說明':'Help','執行…':'Run…','關機…':'Shut Down…',
+'我的電腦':'My Computer','我的文件':'My Documents','資源回收筒':'Recycle Bin','開始':'Start','關閉':'Close','確定':'OK','錯誤':'Error','找不到檔案。':'File not found.','程式集':'Programs','設定':'Settings','印表機':'Printers','新增印表機':'Add Printer','找不到可以新增的印表機。這台電腦只能接一台印表機。':'No printer to add was found. This computer can only have one printer.','說明':'Help','執行…':'Run…','關機…':'Shut Down…',
 '3.5 磁碟 (A:)':'3½ Floppy (A:)','本機磁碟 (C:)':'Local Disk (C:)','光碟機 (D:)':'CD-ROM Drive (D:)','裝置未就緒。請放入磁碟片。':'The device is not ready. Please insert a disk.','裝置未就緒。請放入光碟片後再試一次。':'The device is not ready. Insert a CD and try again.',
 '關閉 Windoms':'Shut Down Windoms','確定要關閉電腦嗎？':'Are you sure you want to shut down the computer?','是':'Yes','否':'No','正在結束 Windoms…':'Windoms is shutting down…','現在可以安全地關閉電腦了。':'It is now safe to turn off your computer.',
 '找不到滑鼠。請關閉電腦，檢查滑鼠連接線後再重新開機。':'Mouse not found. Turn off the computer, check the mouse cable, then restart.',
@@ -2598,10 +2598,10 @@ const modemG=grp(-4.3,0,-.85,scene);PT.modem=modemG;{const D=modemG,C='#e3dcc8';
 const stT=T2(71,17,x=>{F(x,'#e8e4da',0,0,71,17);bevel(x,71,17,'#f8f4ea','#c8c4ba');[20,34,48,62].forEach(a=>{F(x,'#c8c4ba',a-4,4,8,9);F(x,'#2a2a2a',a-2,6,1,3);F(x,'#2a2a2a',a+1,6,1,3);F(x,'#2a2a2a',a-1,10,2,1)});TX(x,'4',6,15,3,'#999')},false);
 const stripG=grp(-2.6,0,.8,scene);bxF(1.78,.16,.42,'#e8e4da',{py:stT},.19,.08,0,stripG);const stripLamp=bx(.18,.08,.14,linSet(new THREE.MeshStandardMaterial({color:0x5a2a22,roughness:.35})),-.55,.18,0,stripG);bx(.12,.1,.1,'#e8e4da',-.72,.08,0,stripG);
 const PDG={THREE,bx,bxF,cy,grp,sm,mat,tmat,T2},PRN=PRINTER_DESIGN.buildPrinter(PDG,{paperLoaded:false}),printerG=PRN.group;printerG.scale.setScalar(.6);printerG.position.set(-7.3,0,.3);printerG.rotation.y=PI/2;scene.add(printerG);PT.printer=printerG;
-const PBOX=PRINTER_DESIGN.buildPaperBox(PDG,{act:'pbox'});PBOX.group.position.set(-8.65,FY,.3);scene.add(PBOX.group);
-const feedM=(()=>{const t=T2(64,64,x=>{F(x,'#f4f2ea',0,0,64,64);[0,32].forEach(y=>F(x,'rgba(176,204,182,.35)',8,y+4,48,12));[3.5,60.5].forEach(a=>{for(let y=2;y<64;y+=5.5){x.fillStyle='#47443e';x.beginPath();x.arc(a,y,1.3,0,PI*2);x.fill()}});F(x,'rgba(150,145,134,.5)',0,63,64,.6)});t.wrapT=THREE.RepeatWrapping;return sm({map:t,roughness:.9,metalness:0,envMapIntensity:.15,side:THREE.DoubleSide})})();
-const feed=(()=>{const P=[V(-8.08,.47,0),V(-8.2,.24,0),V(-8.3,.03,0),V(-8.36,-.12,0),V(-8.4,-.6,0),V(-8.43,-3,0),V(-8.45,-5.78,0)],c=new THREE.CatmullRomCurve3(P),n=60,L=c.getLength(),w=1.21,pos=[],uv=[],idx=[];
- for(let i=0;i<=n;i++){const q=c.getPointAt(i/n);pos.push(q.x,q.y,.3-w/2,q.x,q.y,.3+w/2);uv.push(0,i/n*L/w,1,i/n*L/w);if(i)idx.push(2*i-2,2*i,2*i-1,2*i-1,2*i,2*i+1)}
+const PBOX=PRINTER_DESIGN.buildPaperBox(PDG,{act:'pbox'});PBOX.group.position.set(-8.65,FY,.348);scene.add(PBOX.group);
+const feedM=sm({map:PRINTER_DESIGN.makeFeedTexture(PDG),roughness:.9,metalness:0,envMapIntensity:.15,side:THREE.DoubleSide});
+const feed=(()=>{printerG.updateMatrixWorld(true);const ex=printerG.localToWorld(PRN.paperExit.p.clone()),et=PRN.paperExit.t.clone().transformDirection(printerG.matrixWorld),w=PRN.paperExit.width*printerG.scale.x,sheetL=w*PRINTER_DESIGN.PAPER_RATIO,ty=FY+PBOX.getPaperTopY(.75),P=[V(ex.x,ex.y,0),V(ex.x+et.x*.18,ex.y+et.y*.18,0),V(-8.24,.09,0),V(-8.38,-.22,0),V(-8.43,-1.6,0),V(-8.45,-4.6,0),V(-8.48,ty+.52,0),V(-8.68,ty+.14,0),V(-9.02,ty+.014,0),V(-9.34,ty+.005,0)],c=new THREE.CatmullRomCurve3(P),n=96,L=c.getLength(),pos=[],uv=[],idx=[];
+ for(let i=0;i<=n;i++){const q=c.getPointAt(i/n),v=i/n*L/sheetL;pos.push(q.x,q.y,ex.z-w/2,q.x,q.y,ex.z+w/2);uv.push(0,v,1,v);if(i)idx.push(2*i-2,2*i,2*i-1,2*i-1,2*i,2*i+1)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,feedM);m.visible=false;m.receiveShadow=true;scene.add(m);return m})();
 // 牆上的插座（雙孔，台灣常見的有接地款）
 const wallG=grp(-3.4,.72,-3.2,scene);
@@ -4099,24 +4099,32 @@ function prRun(img){const W=img.width,H=img.height,bh=H/PRBANDS,dn=DR_HELLO.rowD
   for(const st of steps){if(n<st.t)break;const u=n-st.t;if(u>=st.dur){done=sh=st.i+1;continue}
    sh=st.i+Math.min(1,u/st.feed);if(st.dir&&u>=st.feed){cur=st.i;dir=st.dir;hx=Math.min(1,(u-st.feed)/(st.dur-st.feed));PRN.setHeadX(dir>0?hx:1-hx)}break}
   if(n>=t)sh=PRBANDS+Math.min(1,(n-t)/prDur('end'))*.6;
-  PRN.knobG.rotation.x=sh*.9;
+  PRN.knobG.rotation.x=sh*.9;feedM.map.offset.y=PRJ.f0+sh/PRBANDS;render();
   if(n-lastDraw>.06||n>=tEnd){lastDraw=n;draw(sh,done,cur,hx,dir);PRN.setPrintCanvas(cv,1)}
   if(n>=tEnd){PRJ.on=false;PRJ.src=[];S.prPg=img.toDataURL();save();render();return}
   PRJ.raf=requestAnimationFrame(frame)};
  PRJ.raf=requestAnimationFrame(frame)}
-const prSheetTex=img=>T2(128,148,(g,w,h)=>{g.fillStyle='#f4f2ea';g.fillRect(0,0,w,h);g.fillStyle='rgba(176,204,182,.22)';for(let y=2;y<h;y+=8)g.fillRect(9,y,w-18,4);g.fillStyle='#b9b4a8';for(let y=3;y<h;y+=5.5)[3.75,w-3.75].forEach(x=>{g.beginPath();g.arc(x,y,1.3,0,7);g.fill()});g.strokeStyle='rgba(150,145,134,.45)';g.lineWidth=.25;g.setLineDash([1,1]);[7.5,w-7.5].forEach(x=>{g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()});g.setLineDash([]);if(img){const dw=w-24,dh=dw*img.height/img.width;g.drawImage(img,12,10,dw,dh)}});
-const prSheet=grp(-5.5,.004,.3,scene);prSheet.rotation.y=.07;const prSheetM=new THREE.Mesh(new THREE.PlaneGeometry(1.21,1.4),sm({roughness:.9,metalness:0,envMapIntensity:.15,side:THREE.DoubleSide}));prSheetM.rotation.x=-PI/2;prSheetM.userData.act='prout';prSheet.add(prSheetM);prSheet.visible=false;
+const prSheetTex=(img,c,b)=>T2(128,148,(g,w,h)=>{PRINTER_DESIGN.drawContinuousPaper(g,w,h,{sheetPx:h,back:!!b,holeFill:'#b9b4a8',rimFill:'#d0cbc0',hPerf:false,grain:false});if(img){const dw=w-24,dh=dw*img.height/img.width;g.globalAlpha=b?.1:1;g.drawImage(img,12,10,dw,dh);g.globalAlpha=1}
+ if(c)TRASH_DESIGN.crumpleSheet(PDG,{seed:c,w:1.21,h:1.4}).paint(g,w,h)});
+const prGeo=new THREE.PlaneGeometry(1.21,1.4),prStk=grp(-5.5,0,.3,scene),prTx=new Map();
+function prCrGeo(c){return TRASH_DESIGN.crumpleSheet(PDG,{seed:c,w:1.21,h:1.4}).geometry}
+function prPaint(M,p,b){const k=p.u+'|'+(p.c||0)+(b?'|b':''),t=prTx.get(k),put=t=>{M.material.map=t;M.material.needsUpdate=true};if(t)return put(t);prImg(p.u,m=>{if(!m)return;const t=prTx.get(k)||prSheetTex(m,p.c,b);prTx.set(k,t);put(t);render()})}
+function prForm(P,p){const[M,B]=P.children;if(M.geometry!==prGeo)M.geometry.dispose();M.geometry=B.geometry=p.c?prCrGeo(p.c):prGeo;prPaint(M,p);prPaint(B,p,1);prFlipPose(P,(p.f&1)*PI,(p.f>>1&1)*PI)}
+function prFlipPose(P,az,ax){const h=P.children[0].geometry.userData.h||0;P.rotation.set(ax,0,az);P.position.y=h*(1-Math.cos(az)*Math.cos(ax))/2+Math.abs(Math.sin(az))*.65+Math.abs(Math.sin(ax))*.75}
+let prBusy=0;
+function prFly(b,p0,p1,rev,done){const dy=p1.y-p0.y,B=13,A=B+dy,t0=performance.now(),D=1000;scene.add(b);const f=()=>{const s=Math.min(1,(performance.now()-t0)/D),u=rev?1-s:s,h=1-(1-u)*(1-u);b.position.lerpVectors(p0,p1,h);b.position.y=p0.y+A*u-B*u*u;b.rotation.set(u*7,u*4,0);render();if(s<1)return requestAnimationFrame(f);scene.remove(b);done()};f()}
+const prO=()=>S.prOut||(S.prOut=[]),prTop=()=>prStk.children[prStk.children.length-1];
 PRN.paperG.traverse(m=>{if(m.isMesh)m.userData.act='prtear'});feed.userData.act='prtear';
 const BIN=TRASH_DESIGN.buildTrashBin(PDG,{act:'bin'});BIN.group.position.set(-8.9,FY,4.5);scene.add(BIN.group);
 function binLook(){BIN.setCount((S.trash||[]).length)}
-function prToss(){if(!S.prOut)return;const T=S.trash=S.trash||[];T.push(S.prOut);if(T.length>5)T.shift();S.prOut=null;prSheet.visible=false;paperS('turn',1.6);setTimeout(()=>paperS('turn',1.1),160);
- const b=TRASH_DESIGN.buildPaperBall(PDG,{radius:.42,seed:T.length*7919}),p0=prSheet.position.clone().setY(.3),p1=BIN.group.position.clone().setY(FY+2.6),t0=performance.now(),D=900;scene.add(b);b.position.copy(p0);
- const f=()=>{const u=Math.min(1,(performance.now()-t0)/D);b.position.lerpVectors(p0,p1,u);b.position.y+=Math.sin(u*PI)*1.6;b.rotation.set(u*7,u*4,0);if(u<1)return requestAnimationFrame(f);scene.remove(b);binLook();paperS('land',.8)};requestAnimationFrame(f);save();render()}
-function binTake(){const T=S.trash||[];if(!T.length){tick();return}const u=T.pop();if(S.prOut)T.push(S.prOut);S.prOut=u;paperS('turn',1.3);setTimeout(()=>paperS('land',.6),300);binLook();prSheetSet();save();render()}
+function prToss(i){const O=prO();if(!O[i]||prBusy)return;const T=S.trash=S.trash||[],G=prTop(),p0=G.getWorldPosition(V()).setY(G.position.y+.45),q=O.splice(i,1)[0];q.f=0;T.push(q);if(T.length>5)T.shift();prSheetSet();paperS('turn',1.6);setTimeout(()=>paperS('turn',1.1),160);
+ prFly(TRASH_DESIGN.buildPaperBall(PDG,{radius:.42,seed:T.length*7919}),p0,BIN.group.position.clone().setY(FY+2.6),0,()=>{binLook();paperS('land',.8)});save();render()}
+function binTake(){const T=S.trash||[];if(!T.length||prBusy){tick();return}prBusy=1;const b=TRASH_DESIGN.buildPaperBall(PDG,{radius:.42,seed:T.length*7919}),u=T.pop(),G=prTop(),y=G?G.position.y+(G.children[0].children[0].geometry.userData.h||0)+.01:0;u.c=u.c||1+(Math.random()*2e9|0);prO().push(u);binLook();save();paperS('turn',1.3);
+ prFly(b,prStk.getWorldPosition(V()).setY(y+.45),BIN.group.position.clone().setY(FY+2.6),1,()=>{prSheetSet();const N=prTop(),t0=performance.now(),D=calRM()?1:280;paperS('turn',1.1);const f=()=>{const e=Math.min(1,(performance.now()-t0)/D),k=.3+.7*(1-(1-e)**3);N.scale.set(k,1,k);render();if(e<1)return requestAnimationFrame(f);prBusy=0;paperS('land',.6)};f()})}
 const prImg=(u,f)=>{if(!u)return f(null);const m=new Image();m.onload=()=>f(m);m.src=u};
-function prSheetSet(){prImg(S.prOut,m=>{if(!m){prSheet.visible=false;return}const t=prSheetTex(m),M=prSheetM.material;if(M.map)M.map.dispose();M.map=t;M.needsUpdate=true;prSheet.visible=true})}
-function prTear(){if(!S.prPg||PRJ.on){tick();return}S.prOut=S.prPg;S.prPg=null;PRN.setPrintCanvas(null,0);paperS('turn',1.2);setTimeout(()=>paperS('land',.7),380);prSheetSet();save();render()}
-function prOutOpen(){if(!S.prOut)return;if(S.zoom)zoom(false);while(S.fs.length>1&&popF()!==false);const t0=performance.now(),go=()=>{if(proEnter()||performance.now()-t0>2000)return;setTimeout(go,60)};go()}
+function prSheetSet(){prStk.children.slice().forEach(G=>{const P=G.children[0];if(P.children[0].geometry!==prGeo)P.children[0].geometry.dispose();P.children.forEach(M=>M.material.dispose());prStk.remove(G)});const O=prO(),n0=Math.max(0,O.length-12);let y=.004;O.slice(n0).forEach((p,k)=>{const R=srng((n0+k+1)*2654435761),G=grp((R()-.5)*.12,y,(R()-.5)*.12,prStk),P=grp(0,0,0,G);G.rotation.y=.07+(R()-.5)*.18;[THREE.FrontSide,THREE.BackSide].forEach(sd=>{const M=new THREE.Mesh(prGeo,sm({roughness:.9,metalness:0,envMapIntensity:.15,side:sd}));M.rotation.x=-PI/2;M.userData.act='prout';P.add(M)});prForm(P,p);y+=(P.children[0].geometry.userData.h||0)*.6+.006});const K=new Set();O.forEach(p=>{const k=p.u+'|'+(p.c||0);K.add(k);K.add(k+'|b')});prTx.forEach((t,k)=>{if(!K.has(k)){t.dispose();prTx.delete(k)}});render()}
+function prTear(){if(!S.prPg||PRJ.on){tick();return}prO().push({u:S.prPg});S.prPg=null;PRN.setPrintCanvas(null,0);paperS('turn',1.2);setTimeout(()=>paperS('land',.7),380);prSheetSet();save();render()}
+function prOutOpen(){if(!prO().length||prBusy)return;if(S.zoom)zoom(false);while(S.fs.length>1&&popF()!==false);const t0=performance.now(),go=()=>{if(proEnter()||performance.now()-t0>2000)return;setTimeout(go,60)};go()}
 function prStop(){PRJ.on=false;cancelAnimationFrame(PRJ.raf);PRJ.src.forEach(n=>{try{n.stop()}catch(_){}});PRJ.src=[]}
 function paperTake(){if(!S.dealt.has('printer')){nz(.08,900,.8,.25);return}if(S.dealt.has('paper')){tick();return}S.dealt.add('paper');S.newCards.push('paper');PBOX.setPaperLevel(.75);nz(.14,700,.8,.35);nz(.06,2600,1,.2,.05);save();renderTray();render()}
 function makeArt(){const{shot,done}=artRig();
@@ -4219,12 +4227,26 @@ function calExit(){if(!CAL.on)return;const rm=calRM();calStopRep();if(calD)calDr
 function zfEnter(o,camF){if(!calCan()||!o)return false;calTipHide();const rm=calRM();ZF.on=true;ZF.o=o;ZF.cam=camF;
  document.body.classList.remove('calr');document.body.classList.add('calm');
  startTr();if(rm)S.tr.d=1;S.rootV={orb:{...S.orb},zk:S.zk,pan:S.pan.clone()};S.fs.push('pen');S.sel=null;S.rot=null;resetView();fgCompute();hiPR(true);nz(.12,1800,.7,.25);return true}
-document.body.insertAdjacentHTML('beforeend','<div id="pro-ui" role="dialog" aria-modal="true" hidden><button id="pro-back" class="game-button" type="button"><svg viewBox="0 0 14 12" aria-hidden="true"><path d="M13 6H2M6.5 1.5 2 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg><span class="lb"></span></button><div id="pro-nav"><button id="pro-toss" class="game-button" type="button"></button></div></div>');
-const PU=$('#pro-ui');let proOn=false,proM=null,proBG=null;
-function proEnter(){if(!zfEnter(prSheet,()=>{const[t,p]=zfCam(prSheet,[0,0,0],1.21,1.4),d=p.z-t.z;return[t,t.clone().add(V(0,d,d*.012))]}))return false;proOn=true;PU.setAttribute('aria-label',LZ('報表紙','Printout'));PU.querySelector('.lb').textContent=LZ('返回','Back');$('#pro-toss').textContent=LZ('揉掉','Crumple');PU.classList.remove('on');PU.hidden=false;
+document.body.insertAdjacentHTML('beforeend','<div id="pro-ui" role="dialog" aria-modal="true" hidden><button id="pro-back" class="game-button" type="button"><svg viewBox="0 0 14 12" aria-hidden="true"><path d="M13 6H2M6.5 1.5 2 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg><span class="lb"></span></button><div id="pro-nav"><button id="pro-prev" class="game-button" type="button"></button><button id="pro-toss" class="game-button" type="button"></button><button id="pro-next" class="game-button" type="button"></button></div></div>');
+const PU=$('#pro-ui');let proOn=false,proM=null,proBG=null,proI=0;
+let proD=null;
+function proSnap(P,p){prBusy=1;const z0=P.rotation.z,x0=P.rotation.x,z1=Math.round(z0/PI)*PI,x1=Math.round(x0/PI)*PI,t0=performance.now(),D=calRM()?1:260;p.f=(Math.abs(Math.round(z1/PI))%2)|(Math.abs(Math.round(x1/PI))%2)<<1;save();const f=()=>{if(!proOn){prBusy=0;return}const u=Math.min(1,(performance.now()-t0)/D),e=1-(1-u)**3;prFlipPose(P,z0+(z1-z0)*e,x0+(x1-x0)*e);render();if(u<1)return requestAnimationFrame(f);prFlipPose(P,(p.f&1)*PI,(p.f>>1&1)*PI);prBusy=0;paperS('land',.4)};f()}
+function proShow(i){const O=prO(),G=prTop();if(!G||!O[i])return;proI=i;prForm(G.children[0],O[i]);const n=O.length;$('#pro-prev').hidden=$('#pro-next').hidden=n<2;$('#pro-prev').disabled=i>=n-1;$('#pro-next').disabled=i<=0;render()}
+function proEnter(){const G=prTop();if(!G||!zfEnter(G,()=>{const[t,p]=zfCam(G,[0,0,0],1.21,1.4),d=p.z-t.z;return[t,t.clone().add(V(0,d,d*.012))]}))return false;proOn=true;PU.setAttribute('aria-label',LZ('報表紙','Printout'));PU.querySelector('.lb').textContent=LZ('返回','Back');$('#pro-toss').textContent=LZ('揉掉','Crumple');$('#pro-prev').textContent=LZ('上一張','Previous');$('#pro-next').textContent=LZ('下一張','Next');proShow(prO().length-1);PU.classList.remove('on');PU.hidden=false;
  proM=uiModal(PU,{ret:()=>$('#bset'),first:$('#pro-back'),onEsc:proExit});setTimeout(()=>{if(proOn)PU.classList.add('on')},calRM()?0:500);return true}
-function proExit(){if(!proOn)return;proOn=false;PU.classList.remove('on');if(proM){const m=proM;proM=null;m.close()}setTimeout(()=>{if(!proOn)PU.hidden=true},calRM()?0:100);zfExit()}
-$('#pro-back').onclick=proExit;$('#pro-toss').onclick=()=>{if(!proOn)return;proExit();setTimeout(prToss,calRM()?0:450)};PU.addEventListener('pointerdown',e=>{proBG=e.target===PU?e.pointerId:null});PU.addEventListener('pointerup',e=>{if(proBG!==null&&e.pointerId===proBG&&e.target===PU)proExit();proBG=null});PU.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+function proExit(){if(!proOn)return;proOn=false;proShow(prO().length-1);PU.classList.remove('on');if(proM){const m=proM;proM=null;m.close()}setTimeout(()=>{if(!proOn)PU.hidden=true},calRM()?0:100);zfExit()}
+$('#pro-back').onclick=proExit;$('#pro-toss').onclick=()=>{if(!proOn||prBusy)return;const i=proI;proExit();setTimeout(()=>prToss(i),calRM()?0:450)};$('#pro-prev').onclick=()=>{if(!prBusy)proShow(proI+1)};$('#pro-next').onclick=()=>{if(!prBusy)proShow(proI-1)};PU.addEventListener('pointerdown',e=>{proBG=e.target===PU?e.pointerId:null;const G=prTop();proD=proBG!==null&&!prBusy&&G?{id:e.pointerId,x:e.clientX,y:e.clientY,P:G.children[0],z:G.children[0].rotation.z,a:G.children[0].rotation.x,m:false}:null;if(proD)PU.setPointerCapture(e.pointerId)});
+document.body.insertAdjacentHTML('beforeend','<div id="bin-ui" role="dialog" aria-modal="true" hidden><button id="bin-back" class="game-button" type="button"><svg viewBox="0 0 14 12" aria-hidden="true"><path d="M13 6H2M6.5 1.5 2 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg><span class="lb"></span></button><div id="bin-nav"><button id="bin-take" class="game-button" type="button"></button><button id="bin-dump" class="game-button" type="button"></button></div></div>');
+const BU=$('#bin-ui');let binOn=false,binM=null,binBG=null;
+function binEnter(){const G=BIN.group;if(!zfEnter(G,()=>{const[t,p]=zfCam(G,[0,1.9,0],2.9,2.9),d=p.z-t.z;return[t,t.clone().add(V(0,d,d*.35))]}))return false;binOn=true;BU.setAttribute('aria-label',LZ('垃圾桶','Trash can'));BU.querySelector('.lb').textContent=LZ('返回','Back');$('#bin-take').textContent=LZ('撿回來','Pick out');$('#bin-dump').textContent=LZ('倒掉','Empty');BU.classList.remove('on');BU.hidden=false;
+ binM=uiModal(BU,{ret:()=>$('#bset'),first:$('#bin-back'),onEsc:binExit});setTimeout(()=>{if(binOn)BU.classList.add('on')},calRM()?0:500);return true}
+function binExit(){if(!binOn)return;binOn=false;BU.classList.remove('on');if(binM){const m=binM;binM=null;m.close()}setTimeout(()=>{if(!binOn)BU.hidden=true},calRM()?0:100);zfExit()}
+function binOpen(){if(!(S.trash||[]).length||prBusy){tick();return}if(S.zoom)zoom(false);while(S.fs.length>1&&popF()!==false);const t0=performance.now(),go=()=>{if(binEnter()||performance.now()-t0>2000)return;setTimeout(go,60)};go()}
+function binDump(){if(!binOn||prBusy)return;prBusy=1;const G=BIN.group,t0=performance.now(),D=calRM()?1:900;let gone=false;paperS('turn',1.5);setTimeout(()=>paperS('turn',1.2),180);
+ const f=()=>{const u=Math.min(1,(performance.now()-t0)/D),a=Math.sin(Math.min(1,u*1.25)*PI)*.9;G.rotation.z=a;G.position.y=FY+Math.sin(Math.min(1,u*1.25)*PI)*.35;if(!gone&&u>.4){gone=true;S.trash=[];binLook();save();paperS('land',.9)}render();if(u<1)return requestAnimationFrame(f);G.rotation.z=0;G.position.y=FY;prBusy=0;render();setTimeout(binExit,calRM()?0:250)};f()}
+$('#bin-back').onclick=binExit;$('#bin-take').onclick=()=>{if(!binOn||prBusy)return;binExit();setTimeout(binTake,calRM()?0:450)};$('#bin-dump').onclick=binDump;BU.addEventListener('pointerdown',e=>{binBG=e.target===BU?e.pointerId:null});BU.addEventListener('pointerup',e=>{if(binBG!==null&&e.pointerId===binBG&&e.target===BU)binExit();binBG=null});BU.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+PU.addEventListener('pointermove',e=>{const d=proD;if(!d||e.pointerId!==d.id)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.m&&Math.hypot(dx,dy)<6)return;if(!d.m){d.m=true;paperS('turn',1.2)}const k=PI/Math.max(240,Math.min(innerWidth,innerHeight)*.5);prFlipPose(d.P,d.z-dx*k,d.a+dy*k);render()});
+PU.addEventListener('pointerup',e=>{const d=proD;proD=null;if(d&&d.m&&e.pointerId===d.id){proBG=null;const p=prO()[proI];if(p)proSnap(d.P,p);return}if(proBG!==null&&e.pointerId===proBG&&e.target===PU)proExit();proBG=null});PU.addEventListener('pointercancel',e=>{const d=proD;proD=null;proBG=null;if(d&&d.m){const p=prO()[proI];if(p)proSnap(d.P,p)}});PU.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
 function zfExit(){if(!ZF.on)return;const rm=calRM();ZF.on=false;ZF.out=true;
  startTr();if(rm)S.tr.d=1;S.fs.pop();S.leaving=true;resetView();hiPR(false);nz(.12,1200,.7,.2);
  setTimeout(()=>{if(ZF.on||CAL.on)return;document.body.classList.add('calr');document.body.classList.remove('calm');setTimeout(()=>document.body.classList.remove('calr'),200)},rm?0:500);
@@ -4315,7 +4337,7 @@ if(location.hash==='#dev')Object.assign(window,{__calE:calEnter,__calX:calExit,_
 /* ---------- 自動存檔 ---------- */
 function snap(){if(S.intro||S.title)return null;const wins=S.on&&['desk','dos'].includes(S.mode)?[...document.querySelectorAll('#dt .w[data-o]')].map(w=>[w.dataset.o,w.style.left,w.style.top,w.classList.contains('min')?1:0]):[];
  return JSON.stringify({v:1,asm:1,has:S.has,ram:S.ram,jumper:S.jumper,cdj:S.cdj,seq:S.seq,lev:S.lev,cpuLk:S.cpuLk,clip:S.clip,tray:S.tray,disc:S.disc,fdIn:S.fdIn,pcEnd:S.pcEnd||null,pcAt:S.pcAt||null,dealt:[...S.dealt],ports:Object.fromEntries(CAB.map(c=>[c.id,c.port||null])),tw:S.tw,mount:{...S.mount},
-  on:S.on,mode:S.mode==='bsod'?'desk':S.mode,zoom:S.zoom,ms:!!S.ms,cdOK:!!S.cdOK,wins,muted,hideCab:!!S.hideCab,mdm:S.mdm,net:{on:NET.st==='on'},w31:S.w31||null,prPg:S.prPg||null,prOut:S.prOut||null,trash:S.trash||[]})}
+  on:S.on,mode:S.mode==='bsod'?'desk':S.mode,zoom:S.zoom,ms:!!S.ms,cdOK:!!S.cdOK,wins,muted,hideCab:!!S.hideCab,mdm:S.mdm,net:{on:NET.st==='on'},w31:S.w31||null,prPg:S.prPg||null,prOut:prO(),trash:S.trash||[]})}
 function save(){if(noSave)return;const j=snap();if(j&&j!==lastSave){try{localStorage.setItem(SK,j);lastSave=j}catch(_){}}}
 setInterval(save,700);// 另一個分頁拆了電腦／清除存檔（存檔被刪除）：這個分頁也停止存檔並重新載入，免得把舊進度寫回去
 addEventListener('storage',e=>{if(e.key!==SK)return;if(e.newValue===null){noSave=true;location.reload()}else lastSave=e.newValue});addEventListener('pagehide',save);addEventListener('visibilitychange',()=>{if(document.hidden)save()});
@@ -4333,7 +4355,7 @@ function restore(d){
    if(!d.tw&&pt&&PB[pt]){if(pt===T.mon){const f=Object.keys(PB).find(k=>T.far.test(k)&&PB[k].type===T.farT&&!Object.values(d.ports).includes(k));if(f)t={end:'far',at:f}}else if(T.far.test(pt))t={end:'mon',at:T.mon}}}
   if(t)setTw(c,t.end,t.at)}
  CAB.forEach(c=>{c.port=d.ports&&d.ports[c.id]||null;if(c.port&&(!PB[c.port]||PB[c.port].type!==c.type))c.port=null;c.drag=null;c.key=''});
- S.disc=null;S.dealt.delete('cd');S.fdIn=false;S.dealt.delete('fd');S.w31=d.w31||null;window.W31&&W31.restored();S.prPg=d.prPg||null;S.prOut=d.prOut||null;S.trash=Array.isArray(d.trash)?d.trash.slice(-5):[];binLook();prSheetSet();prImg(S.prPg,m=>{if(!m)return;const c=document.createElement('canvas');c.width=m.width;c.height=m.height;c.getContext('2d').drawImage(m,0,-m.height*.06);PRN.setPrintCanvas(c,1)});
+ S.disc=null;S.dealt.delete('cd');S.fdIn=false;S.dealt.delete('fd');S.w31=d.w31||null;window.W31&&W31.restored();S.prPg=d.prPg||null;const pg=x=>typeof x==='string'?{u:x}:x&&x.u?{u:x.u,c:x.c|0,f:(x.f===true?1:x.f|0)&3}:null,pa=x=>(Array.isArray(x)?x:[x]).map(pg).filter(Boolean);S.prOut=pa(d.prOut);S.trash=pa(d.trash).slice(-5);binLook();prSheetSet();prImg(S.prPg,m=>{if(!m)return;const c=document.createElement('canvas');c.width=m.width;c.height=m.height;c.getContext('2d').drawImage(m,0,-m.height*.06);PRN.setPrintCanvas(c,1)});
  if(d.hideCab&&!S.hideCab)$('#bcab').click();
  if(d.muted){vol=0;const r=$('#vol');if(r)r.value=0;try{localStorage.setItem('1999-vol','0')}catch(_){}}muted=false;if(mg)mg.gain.value=gv();sndLbl();
  for(const id in PILE)PILE[id].visible=false;cbox.visible=false;tapeG.visible=false;S.torn=1;S.intro=0;S.introFoc=false;S.fopen=1;S.fo=1.6;document.body.classList.remove('intro');if(S.w31&&S.w31.seen)prGift();

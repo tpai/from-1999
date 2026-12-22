@@ -484,8 +484,397 @@ function buildTrashBin(G, opts = {}) {
   };
 }
 
+const crumpleCache = new Map();
+
+function makeCrumpleModel(seed, w, h) {
+  const s = (seed | 0) || 1;
+  const key = s + '|' + w + '|' + h;
+  const cached = crumpleCache.get(key);
+  if (cached) return cached;
+
+  const R = srng((s ^ 0x9E3779B9) >>> 0);
+  const cols = 8, rows = 9;
+  const nxCount = cols + 1, nyCount = rows + 1;
+  const verts = [];
+
+  const folds = [];
+  const foldCount = 5;
+  for (let i = 0; i < foldCount; i++) {
+    const ang = (i / foldCount) * PI + (R() - 0.5) * 0.55;
+    const fx = Math.cos(ang), fy = Math.sin(ang);
+    const ox = (R() - 0.5) * 0.68, oy = (R() - 0.5) * 0.68;
+    folds.push({
+      fx, fy,
+      off: ox * fx + oy * fy,
+      sign: i % 2 === 0 ? 1 : -1,
+      amp: 0.28 + R() * 0.24,
+      width: 0.24 + R() * 0.22
+    });
+  }
+
+  const pockets = [];
+  for (let i = 0; i < 9; i++) {
+    pockets.push({
+      x: (R() - 0.5) * 0.94,
+      y: (R() - 0.5) * 0.94,
+      r: 0.14 + R() * 0.20,
+      amp: (i % 2 === 0 ? 1 : -1) * (0.20 + R() * 0.22)
+    });
+  }
+
+  const corners = [
+    { x: -0.5, y: -0.5, lift: R() < 0.78 ? 0.16 + R() * 0.24 : 0.02, rad: 0.26 + R() * 0.16 },
+    { x: 0.5, y: -0.5, lift: R() < 0.78 ? 0.16 + R() * 0.24 : 0.02, rad: 0.26 + R() * 0.16 },
+    { x: -0.5, y: 0.5, lift: R() < 0.78 ? 0.16 + R() * 0.24 : 0.02, rad: 0.26 + R() * 0.16 },
+    { x: 0.5, y: 0.5, lift: R() < 0.78 ? 0.16 + R() * 0.24 : 0.02, rad: 0.26 + R() * 0.16 }
+  ];
+
+  const targetH = 0.072 + R() * 0.018;
+  const edgePhase = R() * PI * 2;
+  const noiseSeed = (s ^ 0x5BD1E995) >>> 0;
+
+  for (let iy = 0; iy < nyCount; iy++) {
+    for (let ix = 0; ix < nxCount; ix++) {
+      let u = ix / cols - 0.5;
+      let v = iy / rows - 0.5;
+      const onX = ix === 0 || ix === cols;
+      const onY = iy === 0 || iy === rows;
+      if (!onX) u += (R() - 0.5) * (0.82 / cols);
+      if (!onY) v += (R() - 0.5) * (0.82 / rows);
+
+      let z = 0;
+      for (let k = 0; k < folds.length; k++) {
+        const f = folds[k];
+        const d = Math.abs(u * f.fx + v * f.fy - f.off);
+        if (d < f.width) {
+          z += f.sign * f.amp * (1 - d / f.width);
+        }
+      }
+      for (let k = 0; k < pockets.length; k++) {
+        const p = pockets[k];
+        const d = Math.hypot(u - p.x, v - p.y);
+        if (d < p.r) {
+          const t = 1 - d / p.r;
+          z += p.amp * t * t;
+        }
+      }
+      z += (R() - 0.5) * 0.22;
+
+      for (let k = 0; k < 4; k++) {
+        const c = corners[k];
+        const d = Math.hypot(u - c.x, v - c.y);
+        if (d < c.rad) {
+          const t = 1 - d / c.rad;
+          z += c.lift * t * t;
+        }
+      }
+
+      verts.push({ u, v, z, x: 0, y: 0, zn: 0 });
+    }
+  }
+
+  let lo = 1e9, hi = -1e9;
+  for (let i = 0; i < verts.length; i++) {
+    if (verts[i].z < lo) lo = verts[i].z;
+    if (verts[i].z > hi) hi = verts[i].z;
+  }
+  const span = Math.max(0.05, hi - lo);
+  const scaleZ = targetH / span;
+
+  for (let i = 0; i < verts.length; i++) {
+    const vt = verts[i];
+    const zn = (vt.z - lo) / span;
+    vt.zn = zn;
+    vt.z = (vt.z - lo) * scaleZ;
+    const ex = Math.abs(vt.u) * 2;
+    const ey = Math.abs(vt.v) * 2;
+    const waveX = Math.sin(vt.v * 11 + edgePhase) * 0.0055 * ex * ex;
+    const waveY = Math.cos(vt.u * 10 - edgePhase) * 0.0055 * ey * ey;
+    const shrink = 0.978 - 0.012 * (1 - zn);
+    vt.x = (vt.u * shrink + waveX) * w;
+    vt.y = (vt.v * shrink + waveY) * h;
+  }
+
+  const tris = [];
+  for (let iy = 0; iy < rows; iy++) {
+    for (let ix = 0; ix < cols; ix++) {
+      const a = iy * nxCount + ix;
+      const b = a + 1;
+      const c = a + nxCount;
+      const d = c + 1;
+      if (R() < 0.5) {
+        tris.push([a, b, d]);
+        tris.push([a, d, c]);
+      } else {
+        tris.push([a, b, c]);
+        tris.push([b, d, c]);
+      }
+    }
+  }
+
+  const faceNormals = [];
+  const vertTris = Array.from({ length: verts.length }, () => []);
+  const edgeMap = new Map();
+
+  for (let ti = 0; ti < tris.length; ti++) {
+    const [i0, i1, i2] = tris[ti];
+    const v0 = verts[i0], v1 = verts[i1], v2 = verts[i2];
+    const e1x = v1.x - v0.x, e1y = v1.y - v0.y, e1z = v1.z - v0.z;
+    const e2x = v2.x - v0.x, e2y = v2.y - v0.y, e2z = v2.z - v0.z;
+    let nx = e1y * e2z - e1z * e2y;
+    let ny = e1z * e2x - e1x * e2z;
+    let nz = e1x * e2y - e1y * e2x;
+    const len = Math.hypot(nx, ny, nz) || 1;
+    nx /= len; ny /= len; nz /= len;
+    faceNormals.push([nx, ny, nz]);
+    vertTris[i0].push(ti);
+    vertTris[i1].push(ti);
+    vertTris[i2].push(ti);
+
+    const pairs = [[i0, i1, i2], [i1, i2, i0], [i2, i0, i1]];
+    for (let k = 0; k < 3; k++) {
+      const p0 = pairs[k][0], p1 = pairs[k][1], opp = pairs[k][2];
+      const ek = p0 < p1 ? p0 + ',' + p1 : p1 + ',' + p0;
+      const entry = edgeMap.get(ek);
+      if (!entry) {
+        edgeMap.set(ek, { a: p0, b: p1, t0: ti, o0: opp, t1: -1, o1: -1 });
+      } else {
+        entry.t1 = ti;
+        entry.o1 = opp;
+      }
+    }
+  }
+
+  const edges = [];
+  edgeMap.forEach(e => {
+    if (e.t1 < 0) return;
+    const n0 = faceNormals[e.t0];
+    const n1 = faceNormals[e.t1];
+    const dot = Math.max(-1, Math.min(1, n0[0] * n1[0] + n0[1] * n1[1] + n0[2] * n1[2]));
+    const sharp = Math.sqrt(Math.max(0, 1 - dot));
+    if (sharp < 0.13) return;
+    const va = verts[e.a], vb = verts[e.b], vo0 = verts[e.o0], vo1 = verts[e.o1];
+    const midZ = 0.5 * (va.z + vb.z);
+    const oppZ = 0.5 * (vo0.z + vo1.z);
+    const sign = midZ >= oppZ ? 1 : -1;
+    edges.push({ a: e.a, b: e.b, sharp, sign });
+  });
+
+  const model = { w, h, maxH: (hi - lo) * scaleZ, verts, tris, faceNormals, vertTris, edges, noiseSeed };
+  if (crumpleCache.size >= 24) {
+    crumpleCache.delete(crumpleCache.keys().next().value);
+  }
+  crumpleCache.set(key, model);
+  return model;
+}
+
+function crumpleSheet(G, opts = {}) {
+  const H = mkHelpers(G);
+  const { T3 } = H;
+  const seed = opts.seed != null ? opts.seed : 1;
+  const w = opts.w || 1.21;
+  const h = opts.h || 1.4;
+  const model = makeCrumpleModel(seed, w, h);
+
+  function buildGeometry() {
+    const { verts, tris, faceNormals, vertTris, maxH } = model;
+    const triCount = tris.length;
+    const posArr = new Float32Array(triCount * 9);
+    const normArr = new Float32Array(triCount * 9);
+    const uvArr = new Float32Array(triCount * 6);
+    const smoothCos = 0.965;
+
+    for (let ti = 0; ti < triCount; ti++) {
+      const tri = tris[ti];
+      const fn = faceNormals[ti];
+      for (let k = 0; k < 3; k++) {
+        const vi = tri[k];
+        const vt = verts[vi];
+        const pi = ti * 9 + k * 3;
+        posArr[pi] = vt.x;
+        posArr[pi + 1] = vt.y;
+        posArr[pi + 2] = vt.z;
+
+        let nx = fn[0], ny = fn[1], nz = fn[2];
+        const adj = vertTris[vi];
+        for (let j = 0; j < adj.length; j++) {
+          const ati = adj[j];
+          if (ati === ti) continue;
+          const an = faceNormals[ati];
+          const d = fn[0] * an[0] + fn[1] * an[1] + fn[2] * an[2];
+          if (d > smoothCos) {
+            const wt = (d - smoothCos) / (1 - smoothCos);
+            nx += an[0] * wt;
+            ny += an[1] * wt;
+            nz += an[2] * wt;
+          }
+        }
+        const nl = Math.hypot(nx, ny, nz) || 1;
+        normArr[pi] = nx / nl;
+        normArr[pi + 1] = ny / nl;
+        normArr[pi + 2] = nz / nl;
+
+        const ui = ti * 6 + k * 2;
+        uvArr[ui] = vt.u + 0.5;
+        uvArr[ui + 1] = vt.v + 0.5;
+      }
+    }
+
+    const geo = new T3.BufferGeometry();
+    geo.setAttribute('position', new T3.BufferAttribute(posArr, 3));
+    geo.setAttribute('normal', new T3.BufferAttribute(normArr, 3));
+    geo.setAttribute('uv', new T3.BufferAttribute(uvArr, 2));
+    geo.userData.h = maxH;
+    return geo;
+  }
+
+  function paint(ctx, cw, ch) {
+    const { verts, tris, faceNormals, edges, noiseSeed } = model;
+    const lx = 0.52, ly = -0.44, lz = 0.73;
+    const toX = u => (u + 0.5) * cw;
+    const toY = v => (0.5 - v) * ch;
+
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+
+    ctx.globalCompositeOperation = 'multiply';
+    for (let ti = 0; ti < tris.length; ti++) {
+      const [i0, i1, i2] = tris[ti];
+      const v0 = verts[i0], v1 = verts[i1], v2 = verts[i2];
+      const fn = faceNormals[ti];
+
+      const sx = fn[0] * 2.35, sy = fn[1] * 2.35, sz = fn[2];
+      const sl = Math.hypot(sx, sy, sz) || 1;
+      const ndl = (sx * lx + sy * ly + sz * lz) / sl;
+
+      const shade = Math.max(0, Math.min(1, (0.90 - ndl) * 1.45));
+      const baseDark = shade * 0.24;
+
+      const pts = [v0, v1, v2].sort((a, b) => b.zn - a.zn);
+      const hiV = pts[0], loV = pts[2];
+      const dHi = Math.max(0, Math.min(0.32, baseDark + (1 - hiV.zn) * (1 - hiV.zn) * 0.095));
+      const dLo = Math.max(0, Math.min(0.32, baseDark + (1 - loV.zn) * (1 - loV.zn) * 0.095));
+
+      const toRgb = d => `rgb(${Math.round(255 * (1 - d * 0.85))},${Math.round(255 * (1 - d * 0.94))},${Math.round(255 * (1 - d * 1.12))})`;
+      const hx = toX(hiV.u), hy = toY(hiV.v);
+      const lox = toX(loV.u), loy = toY(loV.v);
+      const midCol = toRgb((dHi + dLo) * 0.5);
+
+      let fill = midCol;
+      if (Math.hypot(hx - lox, hy - loy) > 0.5) {
+        const grd = ctx.createLinearGradient(hx, hy, lox, loy);
+        grd.addColorStop(0, toRgb(dHi));
+        grd.addColorStop(1, toRgb(dLo));
+        fill = grd;
+      }
+
+      const x0 = toX(v0.u), y0 = toY(v0.v);
+      const x1 = toX(v1.u), y1 = toY(v1.v);
+      const x2 = toX(v2.u), y2 = toY(v2.v);
+
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = midCol;
+      ctx.lineWidth = 0.24;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    ctx.globalCompositeOperation = 'source-over';
+    for (let ti = 0; ti < tris.length; ti++) {
+      const [i0, i1, i2] = tris[ti];
+      const v0 = verts[i0], v1 = verts[i1], v2 = verts[i2];
+      const fn = faceNormals[ti];
+      const sx = fn[0] * 2.35, sy = fn[1] * 2.35, sz = fn[2];
+      const sl = Math.hypot(sx, sy, sz) || 1;
+      const ndl = (sx * lx + sy * ly + sz * lz) / sl;
+      if (ndl <= 0.84) continue;
+
+      const lift = Math.min(0.18, (ndl - 0.84) * 1.05);
+      ctx.fillStyle = `rgba(255,253,246,${lift.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.moveTo(toX(v0.u), toY(v0.v));
+      ctx.lineTo(toX(v1.u), toY(v1.v));
+      ctx.lineTo(toX(v2.u), toY(v2.v));
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    for (let i = 0; i < edges.length; i++) {
+      const e = edges[i];
+      const va = verts[e.a], vb = verts[e.b];
+      const x0 = toX(va.u), y0 = toY(va.v);
+      const x1 = toX(vb.u), y1 = toY(vb.v);
+      const k = Math.min(1, (e.sharp - 0.13) / 0.28);
+      if (k <= 0) continue;
+
+      const dx = x1 - x0, dy = y1 - y0;
+      const el = Math.hypot(dx, dy) || 1;
+      let ox = -dy / el, oy = dx / el;
+
+      if (e.sign > 0) {
+        const aHi = 0.12 + k * 0.24;
+        ctx.strokeStyle = `rgba(255,254,248,${aHi.toFixed(3)})`;
+        ctx.lineWidth = 0.24 + k * 0.20;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.stroke();
+
+        if (ox * lx - oy * ly > 0) { ox = -ox; oy = -oy; }
+        const aSh = 0.03 + k * 0.075;
+        ctx.strokeStyle = `rgba(88,78,62,${aSh.toFixed(3)})`;
+        ctx.lineWidth = 0.75 + k * 0.65;
+        ctx.beginPath();
+        ctx.moveTo(x0 + ox * 0.55, y0 + oy * 0.55);
+        ctx.lineTo(x1 + ox * 0.55, y1 + oy * 0.55);
+        ctx.stroke();
+      } else {
+        const aSh = 0.045 + k * 0.11;
+        ctx.strokeStyle = `rgba(82,73,58,${aSh.toFixed(3)})`;
+        ctx.lineWidth = 0.70 + k * 0.60;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.stroke();
+
+        if (ox * lx - oy * ly < 0) { ox = -ox; oy = -oy; }
+        const aHi = 0.05 + k * 0.10;
+        ctx.strokeStyle = `rgba(255,253,246,${aHi.toFixed(3)})`;
+        ctx.lineWidth = 0.24 + k * 0.16;
+        ctx.beginPath();
+        ctx.moveTo(x0 + ox * 0.45, y0 + oy * 0.45);
+        ctx.lineTo(x1 + ox * 0.45, y1 + oy * 0.45);
+        ctx.stroke();
+      }
+    }
+
+    const R = srng(noiseSeed);
+    for (let i = 0; i < 240; i++) {
+      const gx = R() * cw, gy = R() * ch;
+      ctx.fillStyle = R() < 0.5 ? 'rgba(110,100,82,0.035)' : 'rgba(255,253,246,0.045)';
+      ctx.fillRect(gx, gy, 0.9, 0.9);
+    }
+
+    ctx.restore();
+  }
+
+  return {
+    get geometry() {
+      return buildGeometry();
+    },
+    paint
+  };
+}
+
 return {
   buildTrashBin,
-  buildPaperBall
+  buildPaperBall,
+  crumpleSheet
 };
 })();
