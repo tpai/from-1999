@@ -75,60 +75,128 @@ function srng(seed) {
   };
 }
 
-function makePaperTexture(H, printCanvas, progress) {
-  const W = 512, HT = 640;
-  const c = document.createElement('canvas');
-  c.width = W;
-  c.height = HT;
-  const x = c.getContext('2d');
+const PAPER_RATIO = 11 / 9.5;
+const PAPER_BARS = 11;
+const PAPER_HOLES = 22;
+
+function drawContinuousPaper(x, W, HT, opts = {}) {
+  const sheetPx = opts.sheetPx || W * PAPER_RATIO;
+  const barStep = sheetPx / PAPER_BARS;
+  const barH = barStep * 0.5;
+  const holeStep = sheetPx / PAPER_HOLES;
+  const phase = opts.phase || 0;
+  const holeFill = opts.holeFill || '#47443e';
+  const rimFill = opts.rimFill || '#b9b4a8';
+  const barColor = opts.barColor || 'rgba(176,204,182,0.25)';
+
   x.fillStyle = '#f4f2ea';
   x.fillRect(0, 0, W, HT);
 
-  const R = srng(0x19998001);
-  for (let i = 0; i < 900; i++) {
-    x.fillStyle = R() < 0.5 ? 'rgba(180,175,160,0.08)' : 'rgba(255,255,252,0.12)';
-    x.fillRect(R() * W, R() * HT, 2, 2);
+  if (opts.grain !== false) {
+    const R = srng(opts.seed || 0x19998001);
+    const n = Math.min(900, Math.round((W * HT) / 360));
+    const gsz = Math.max(1, W / 256);
+    for (let i = 0; i < n; i++) {
+      x.fillStyle = R() < 0.5 ? 'rgba(180,175,160,0.08)' : 'rgba(255,255,252,0.12)';
+      x.fillRect(R() * W, R() * HT, gsz, gsz);
+    }
   }
 
-  for (let y = 0; y < HT; y += 32) {
-    x.fillStyle = 'rgba(176,204,182,0.22)';
-    x.fillRect(36, y, W - 72, 16);
+  if (!opts.back) {
+    const bx0 = W * 0.072;
+    const bw = W - bx0 * 2;
+    x.fillStyle = barColor;
+    const k0 = Math.floor(-phase / barStep) - 1;
+    const k1 = Math.ceil((HT - phase) / barStep) + 1;
+    for (let k = k0; k <= k1; k++) {
+      const y = phase + k * barStep;
+      if (y + barH > 0 && y < HT) x.fillRect(bx0, y, bw, barH);
+    }
   }
 
-  x.strokeStyle = 'rgba(150,145,134,0.45)';
-  x.lineWidth = 1;
-  x.setLineDash([4, 4]);
-  [30, W - 30].forEach(px => {
+  x.strokeStyle = 'rgba(150,145,134,0.48)';
+  x.lineWidth = Math.max(0.35, W * 0.0022);
+  x.setLineDash([Math.max(1, W * 0.008), Math.max(1, W * 0.008)]);
+  [W * 0.06, W * 0.94].forEach(px => {
     x.beginPath();
     x.moveTo(px, 0);
     x.lineTo(px, HT);
     x.stroke();
   });
-  x.beginPath();
-  x.moveTo(0, HT * 0.48);
-  x.lineTo(W, HT * 0.48);
-  x.stroke();
+
+  if (opts.hPerf !== false) {
+    x.strokeStyle = 'rgba(150,145,134,0.52)';
+    x.lineWidth = Math.max(0.4, W * 0.0026);
+    x.setLineDash([Math.max(1.2, W * 0.012), Math.max(1, W * 0.01)]);
+    const p0 = Math.floor(-phase / sheetPx) - 1;
+    const p1 = Math.ceil((HT - phase) / sheetPx) + 1;
+    for (let k = p0; k <= p1; k++) {
+      const py = phase + k * sheetPx;
+      if (py >= -1 && py <= HT + 1) {
+        const yy = Math.max(0.5, Math.min(HT - 0.5, py));
+        x.beginPath();
+        x.moveTo(0, yy);
+        x.lineTo(W, yy);
+        x.stroke();
+      }
+    }
+  }
   x.setLineDash([]);
 
-  for (let y = 12; y < HT; y += 22) {
-    [15, W - 15].forEach(px => {
-      x.fillStyle = '#b9b4a8';
+  const hxL = W * 0.03;
+  const hxR = W * 0.97;
+  const rRim = W * 0.0115;
+  const rHole = W * 0.0085;
+  const h0 = Math.floor((-phase - holeStep) / holeStep);
+  const h1 = Math.ceil((HT - phase + holeStep) / holeStep);
+  for (let k = h0; k <= h1; k++) {
+    const y = phase + (k + 0.5) * holeStep;
+    if (y < -rRim || y > HT + rRim) continue;
+    [hxL, hxR].forEach(px => {
+      x.fillStyle = rimFill;
       x.beginPath();
-      x.arc(px, y, 5.2, 0, PI * 2);
+      x.arc(px, y, rRim, 0, PI * 2);
       x.fill();
-      x.fillStyle = '#47443e';
+      x.fillStyle = holeFill;
       x.beginPath();
-      x.arc(px, y, 3.8, 0, PI * 2);
+      x.arc(px, y, rHole, 0, PI * 2);
       x.fill();
     });
   }
+}
+
+function makeFeedTexture(G) {
+  const H = mkHelpers(G);
+  const W = 512;
+  const HT = Math.round(W * PAPER_RATIO);
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = HT;
+  const x = c.getContext('2d');
+  drawContinuousPaper(x, W, HT, { sheetPx: HT, phase: 0, seed: 0x19998002 });
+  const t = new H.T3.CanvasTexture(c);
+  t.encoding = H.T3.sRGBEncoding;
+  t.wrapT = H.T3.RepeatWrapping;
+  t.anisotropy = 8;
+  return t;
+}
+
+function makePaperTexture(H, printCanvas, progress, archLen) {
+  const W = 512;
+  const sheetPx = Math.round(W * PAPER_RATIO);
+  const HT = Math.round(W * ((archLen || 2.64) / 2.02));
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = HT;
+  const x = c.getContext('2d');
+  drawContinuousPaper(x, W, HT, { sheetPx, phase: 0, seed: 0x19998001 });
 
   if (printCanvas) {
     const p = Math.max(0, Math.min(1, progress == null ? 1 : progress));
     const drawW = W - 96;
     const drawH = Math.min(Math.round(HT * 0.40), Math.round(drawW * (printCanvas.height / printCanvas.width)));
     const visH = Math.round(drawH * p);
-    const destY = Math.round(HT * 0.06);
+    const destY = Math.round(HT * 0.56);
     if (visH > 0) {
       x.save();
       x.imageSmoothingEnabled = false;
@@ -145,36 +213,25 @@ function makePaperTexture(H, printCanvas, progress) {
 }
 
 function makeCurvedPaperMesh(H, paperMat) {
-  const segs = 28;
+  const segs = 40;
   const width = 2.02;
-  const pts = [];
-  for (let i = 0; i <= segs; i++) {
-    const t = i / segs;
-    let y, z;
-    if (t < 0.28) {
-      const u = t / 0.28;
-      y = 0.72 + u * 0.98;
-      z = -0.34 - u * 0.42;
-    } else if (t < 0.54) {
-      const u = (t - 0.28) / 0.26;
-      const ang = PI * (1 - u);
-      y = 1.7 + Math.sin(ang) * 0.26;
-      z = -0.76 - (1 - Math.cos(ang)) * 0.16;
-    } else {
-      const u = (t - 0.54) / 0.46;
-      y = 1.7 - u * 0.92;
-      z = -1.08 - u * 0.22;
-    }
-    pts.push([y, z]);
-  }
-
+  const curve = new H.T3.CatmullRomCurve3([
+    H.V(0, 0.93, -0.275),
+    H.V(0, 1.22, -0.58),
+    H.V(0, 1.58, -0.74),
+    H.V(0, 1.94, -0.88),
+    H.V(0, 2.04, -0.99),
+    H.V(0, 1.90, -1.11),
+    H.V(0, 1.42, -1.21),
+    H.V(0, 0.80, -1.28)
+  ]);
+  const length = curve.getLength();
   const pos = [], uv = [], idx = [];
   for (let i = 0; i <= segs; i++) {
-    const [y, z] = pts[i];
-    const t = i / segs;
-    const v = t <= 0.48 ? 0.52 + (t / 0.48) * 0.48 : 0.48 * (1 - (t - 0.48) / 0.52);
-    pos.push(-width / 2, y, z, width / 2, y, z);
-    uv.push(0, v, 1, v);
+    const u = i / segs;
+    const q = curve.getPointAt(u);
+    pos.push(-width / 2, q.y, q.z, width / 2, q.y, q.z);
+    uv.push(0, u, 1, u);
     if (i) {
       const b = 2 * (i - 1), a = 2 * i;
       idx.push(b, a, b + 1, b + 1, a, a + 1);
@@ -188,7 +245,9 @@ function makeCurvedPaperMesh(H, paperMat) {
   const m = new H.T3.Mesh(g, paperMat);
   m.castShadow = true;
   m.receiveShadow = true;
-  return m;
+  const endP = curve.getPointAt(1);
+  const endT = curve.getTangentAt(1);
+  return { mesh: m, length, endP, endT };
 }
 
 function buildPrinter(G, opts = {}) {
@@ -392,24 +451,32 @@ function buildPrinter(G, opts = {}) {
   });
 
   const paperState = { loaded: opts.paperLoaded !== false, canvas: null, progress: 0 };
-  let paperData = makePaperTexture(H, null, 0);
-  const paperMat = sm({ map: paperData.tex, roughness: 0.9, metalness: 0, envMapIntensity: 0.15, side: T3.DoubleSide });
+  const paperMat = sm({ roughness: 0.9, metalness: 0, envMapIntensity: 0.15, side: T3.DoubleSide });
   const paperG = grp(-0.08, 0, 0, root);
 
-  const platenSheet = new T3.Mesh(
-    new T3.CylinderGeometry(0.145, 0.145, 2.02, 20, 1, true, -PI * 0.35, PI * 1.15),
-    paperMat
-  );
+  const archInfo = makeCurvedPaperMesh(H, paperMat);
+  let paperData = makePaperTexture(H, null, 0, archInfo.length);
+  paperMat.map = paperData.tex;
+  paperMat.needsUpdate = true;
+
+  const platenTex = makeFeedTexture(G);
+  const platenMat = sm({ map: platenTex, roughness: 0.9, metalness: 0, envMapIntensity: 0.15, side: T3.DoubleSide });
+  const platenGeo = new T3.CylinderGeometry(0.145, 0.145, 2.02, 20, 1, true, -PI * 0.35, PI * 1.15);
+  const puv = platenGeo.attributes.uv;
+  for (let i = 0; i < puv.count; i++) {
+    const u0 = puv.getX(i), v0 = puv.getY(i);
+    puv.setXY(i, v0, u0 * 0.25);
+  }
+  const platenSheet = new T3.Mesh(platenGeo, platenMat);
   platenSheet.rotation.z = PI / 2;
   platenSheet.position.set(0, 0.88, -0.14);
   paperG.add(platenSheet);
 
-  const archSheet = makeCurvedPaperMesh(H, paperMat);
-  paperG.add(archSheet);
+  paperG.add(archInfo.mesh);
   paperG.visible = paperState.loaded;
 
   function redrawPaper() {
-    const next = makePaperTexture(H, paperState.canvas, paperState.progress);
+    const next = makePaperTexture(H, paperState.canvas, paperState.progress, archInfo.length);
     paperMat.map.dispose();
     paperMat.map = next.tex;
     paperMat.needsUpdate = true;
@@ -478,6 +545,11 @@ function buildPrinter(G, opts = {}) {
     ports: {
       acin: { p: H.V(-1.59, 0.30, -0.78), n: H.V(-1, 0, 0) },
       lpt: { p: H.V(-1.6, 0.30, -0.16), n: H.V(-1, 0, 0) }
+    },
+    paperExit: {
+      p: H.V(-0.08, archInfo.endP.y, archInfo.endP.z),
+      t: archInfo.endT.clone(),
+      width: 2.02
     },
     setPaper,
     setPower,
@@ -794,10 +866,10 @@ function makeKraftTex(H, w, h, drawFn, seed = 0x1999C001) {
 
 function buildPaperPack(G, opts = {}) {
   const H = mkHelpers(G);
-  const { T3, tmat, T2, bxF, F } = H;
-  const W = opts.width || 2.15;
-  const HT = opts.height || 0.72;
-  const D = opts.depth || 2.35;
+  const { T3, T2, bxF, F } = H;
+  const W = opts.width || 1.212;
+  const HT = opts.height || 0.45;
+  const D = opts.depth || 1.403;
 
   const sideT = T2(96, 36, x => {
     F(x, '#efece2', 0, 0, 96, 36);
@@ -806,30 +878,20 @@ function buildPaperPack(G, opts = {}) {
     }
   });
 
-  const topT = T2(128, 136, x => {
-    F(x, '#f5f3eb', 0, 0, 128, 136);
-    for (let y = 8; y < 136; y += 16) {
-      F(x, 'rgba(176,204,182,0.28)', 14, y, 100, 8);
-    }
-    x.strokeStyle = 'rgba(155,150,138,0.5)';
-    x.setLineDash([2, 2]);
-    x.lineWidth = 0.6;
-    [11, 117].forEach(px => {
-      x.beginPath();
-      x.moveTo(px, 0);
-      x.lineTo(px, 136);
-      x.stroke();
-    });
-    x.setLineDash([]);
-    for (let y = 6; y < 136; y += 10) {
-      [5.5, 122.5].forEach(px => {
-        x.fillStyle = '#8b877d';
-        x.beginPath();
-        x.arc(px, y, 1.9, 0, PI * 2);
-        x.fill();
-      });
-    }
+  const topC = document.createElement('canvas');
+  topC.width = 512;
+  topC.height = Math.round(512 * (D / W));
+  drawContinuousPaper(topC.getContext('2d'), topC.width, topC.height, {
+    sheetPx: 512 * PAPER_RATIO,
+    phase: 0,
+    holeFill: '#848076',
+    rimFill: '#c2bdb0',
+    hPerf: false,
+    seed: 0x19998003
   });
+  const topT = new T3.CanvasTexture(topC);
+  topT.encoding = T3.sRGBEncoding;
+  topT.anisotropy = 8;
 
   const g = new T3.Group();
   bxF(W, HT, D, '#efece2', { px: sideT, nx: sideT, pz: sideT, nz: sideT, py: topT, ny: topT }, 0, HT / 2, 0, g);
@@ -844,45 +906,47 @@ function buildPaperPack(G, opts = {}) {
 
 function buildPaperBox(G, opts = {}) {
   const H = mkHelpers(G);
-  const { T3, grp, tmat, bxF, F, TX } = H;
+  const { T3, grp, bxF, F, TX } = H;
   const root = new T3.Group();
   root.name = 'paperBox';
 
-  const W = 2.55, HT = 1.68, D = 2.75, T = 0.06;
+  const W = 1.56, HT = 1.28, D = 1.37, T = 0.05;
+  const STACK_H = 1.14;
+  const STACK_Y0 = T + 0.006;
   const INK = 'rgba(34,34,58,0.9)';
   const RED = 'rgba(172,44,36,0.82)';
   const TC = '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
 
   const drawFront = (x, w, h) => {
-    F(x, INK, 10, 10, w - 20, 2.2);
-    F(x, INK, 10, h - 12, w - 20, 2.2);
+    F(x, INK, 10, 12, w - 20, 2.2);
+    F(x, INK, 10, h - 14, w - 20, 2.2);
 
     x.save();
     x.fillStyle = INK;
-    x.font = `900 12.5px ${TC}`;
+    x.font = `900 13px ${TC}`;
     x.textAlign = 'center';
-    x.fillText('電腦報表紙', w / 2, 29);
+    x.fillText('電腦報表紙', w / 2, 34);
     x.font = 'bold 5.2px monospace';
-    x.fillText('CONTINUOUS COMPUTER PAPER', w / 2, 38.5);
+    x.fillText('CONTINUOUS COMPUTER PAPER', w / 2, 44.5);
     x.restore();
 
-    F(x, RED, 20, 44, w - 40, 11);
+    F(x, RED, 18, 52, w - 36, 12);
     x.save();
     x.fillStyle = '#f2d9b4';
     x.font = `700 5.8px ${TC}`;
     x.textAlign = 'center';
-    x.fillText('9½" × 11"  1P 中一刀  2000張', w / 2, 51.8);
+    x.fillText('9½" × 11"  1P 中一刀  2000張', w / 2, 60.4);
     x.restore();
 
     for (let i = 0; i < 6; i++) {
       x.fillStyle = INK;
       x.beginPath();
-      x.arc(13.5, 18 + i * 9, 1.7, 0, PI * 2);
-      x.arc(w - 13.5, 18 + i * 9, 1.7, 0, PI * 2);
+      x.arc(13.5, 22 + i * 10.5, 1.7, 0, PI * 2);
+      x.arc(w - 13.5, 22 + i * 10.5, 1.7, 0, PI * 2);
       x.fill();
     }
 
-    TX(x, 'OIL PAPER CO., LTD.  TAIWAN', w / 2, h - 16, 4.4, INK, 'center');
+    TX(x, 'OIL PAPER CO., LTD.  TAIWAN', w / 2, h - 19, 4.4, INK, 'center');
   };
 
   const drawSide = (x, w, h) => {
@@ -890,19 +954,19 @@ function buildPaperBox(G, opts = {}) {
     x.fillStyle = INK;
     x.font = `900 10px ${TC}`;
     x.textAlign = 'center';
-    x.fillText('油記紙業・報表紙', w / 2, 32);
-    x.font = 'bold 6px monospace';
-    x.fillText('80 COL  1-PLY  WHITE', w / 2, 43);
+    x.fillText('油記紙業・報表紙', w / 2, 38);
+    x.font = 'bold 5.8px monospace';
+    x.fillText('80 COL  1-PLY  WHITE', w / 2, 50);
     x.strokeStyle = INK;
     x.lineWidth = 1;
-    x.strokeRect(18, 50, w - 36, 14);
-    x.font = 'bold 5.5px monospace';
-    x.fillText('KEEP DRY  HANDLE WITH CARE', w / 2, 59);
+    x.strokeRect(12, 58, w - 24, 15);
+    x.font = 'bold 4.8px monospace';
+    x.fillText('KEEP DRY  HANDLE WITH CARE', w / 2, 67.8);
     x.restore();
   };
 
-  const frontT = makeKraftTex(H, 118, 78, drawFront, 0x1999D001);
-  const sideT = makeKraftTex(H, 126, 78, drawSide, 0x1999D002);
+  const frontT = makeKraftTex(H, 118, 96, drawFront, 0x1999D001);
+  const sideT = makeKraftTex(H, 104, 96, drawSide, 0x1999D002);
   const plainT = makeKraftTex(H, 64, 64, null, 0x1999D003);
   const innerT = makeKraftTex(H, 64, 64, x => { F(x, 'rgba(70,45,20,0.12)', 0, 0, 64, 64); }, 0x1999D004);
 
@@ -912,8 +976,9 @@ function buildPaperBox(G, opts = {}) {
   bxF(T, HT, D - T * 2, '#c49a64', { px: sideT, nx: innerT, py: plainT }, W / 2 - T / 2, HT / 2, 0, root);
   bxF(T, HT, D - T * 2, '#c49a64', { nx: sideT, px: innerT, py: plainT }, -W / 2 + T / 2, HT / 2, 0, root);
 
-  const paperStack = buildPaperPack(G, { width: W - 0.24, height: HT - 0.16, depth: D - 0.24 });
-  paperStack.position.set(0, T + 0.01, 0);
+  const paperStack = buildPaperPack(G, { width: 1.212, height: STACK_H, depth: 1.403 });
+  paperStack.rotation.y = PI / 2;
+  paperStack.position.set(0, STACK_Y0, 0);
   root.add(paperStack);
 
   const flapL = grp(-W / 2 + T / 2, HT, 0, root);
@@ -921,10 +986,10 @@ function buildPaperBox(G, opts = {}) {
   const flapF = grp(0, HT, D / 2 - T / 2, root);
   const flapB = grp(0, HT, -D / 2 + T / 2, root);
 
-  bxF(W * 0.48, 0.04, D - 0.08, '#c49a64', { py: plainT, ny: innerT }, W * 0.24, 0, 0, flapL);
-  bxF(W * 0.48, 0.04, D - 0.08, '#c49a64', { py: plainT, ny: innerT }, -W * 0.24, 0, 0, flapR);
-  bxF(W - 0.08, 0.04, D * 0.46, '#c49a64', { py: plainT, ny: innerT }, 0, 0, -D * 0.23, flapF);
-  bxF(W - 0.08, 0.04, D * 0.46, '#c49a64', { py: plainT, ny: innerT }, 0, 0, D * 0.23, flapB);
+  bxF(W * 0.48, 0.035, D - 0.08, '#c49a64', { py: plainT, ny: innerT }, W * 0.24, 0, 0, flapL);
+  bxF(W * 0.48, 0.035, D - 0.08, '#c49a64', { py: plainT, ny: innerT }, -W * 0.24, 0, 0, flapR);
+  bxF(W - 0.08, 0.035, D * 0.46, '#c49a64', { py: plainT, ny: innerT }, 0, 0, -D * 0.23, flapF);
+  bxF(W - 0.08, 0.035, D * 0.46, '#c49a64', { py: plainT, ny: innerT }, 0, 0, D * 0.23, flapB);
 
   function setOpen(open) {
     const k = open ? 1 : 0;
@@ -934,10 +999,17 @@ function buildPaperBox(G, opts = {}) {
     flapB.rotation.x = -k * 1.95;
   }
 
+  let curLevel = 1;
   function setPaperLevel(level) {
     const lv = Math.max(0, Math.min(1, level));
+    curLevel = lv;
     paperStack.visible = lv > 0.02;
     paperStack.scale.y = Math.max(0.05, lv);
+  }
+
+  function getPaperTopY(level) {
+    const lv = level == null ? curLevel : Math.max(0.05, Math.min(1, level));
+    return STACK_Y0 + STACK_H * lv;
   }
 
   setOpen(opts.open !== false);
@@ -955,7 +1027,8 @@ function buildPaperBox(G, opts = {}) {
     paperStack,
     flaps: { left: flapL, right: flapR, front: flapF, back: flapB },
     setOpen,
-    setPaperLevel
+    setPaperLevel,
+    getPaperTopY
   };
 }
 
@@ -1203,6 +1276,9 @@ return {
   buildPaperPack,
   buildStrip4,
   drHelloLabelTex,
-  createPrinterSfx
+  createPrinterSfx,
+  drawContinuousPaper,
+  makeFeedTexture,
+  PAPER_RATIO
 };
 })();
