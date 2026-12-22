@@ -3713,7 +3713,7 @@ function dragUpd(){const d=S.cd;if(!d)return;const p=dragPos(d.x,d.y),oh=overHan
  S.hov=oh?null:hovFor(d.id,d.x,d.y);}
 const DHT=$('#dhint');function dHint(h,x,y){const DH=DHT;if(!h){DH.classList.remove('on');return}DH.textContent=h.ok?LZ('✓ 放開安裝','✓ Release to install'):LZ('× 無法安裝','× Can\'t install here');DH.classList.toggle('bad',!h.ok);DH.classList.add('on');const w=DH.offsetWidth,hh=DH.offsetHeight;DH.style.left=Math.max(8+w/2,Math.min(innerWidth-8-w/2,x))+'px';DH.style.top=Math.max(8+hh,y-20)+'px'}
 function startCardDrag(){const d=S.cd;d.drag=true;S.sel=null;modFlip(d.id);const c=cabOf(d.id);
- if(!c){const src=PILE[d.id]||W31.mesh(d.id);gObj=src.clone();gObj.position.set(0,0,0);gObj.scale.setScalar(1);gObj.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(gObj),z=b.getSize(V(0,0,0));gSize=Math.max(z.x,z.y,z.z)||1;
+ if(!c){gObj=PART[d.id]?PART[d.id]():(PILE[d.id]||W31.mesh(d.id)).clone();gObj.position.set(0,0,0);gObj.scale.setScalar(1);gObj.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(gObj),z=b.getSize(V(0,0,0));gSize=Math.max(z.x,z.y,z.z)||1;
   const ctr=b.getCenter(V(0,0,0));const wrap=new THREE.Group();gObj.position.sub(ctr);wrap.add(gObj);gObj=wrap;gObj.traverse(o=>{o.visible=true;o.userData={drag:1,noPick:1}});scene.add(gObj)}
  nz(.08,1800,.8,.3);layoutHand();dragUpd()}
 function endCardDrag(x,y){const d=S.cd;S.cd=null;dHint(null);const c=cabOf(d.id),h=overHand(y)?null:S.hov;S.hov=null;if(gObj){scene.remove(gObj);gObj=null}if(c)c.drag=null;
