@@ -14,6 +14,7 @@
 - `night-assets.js`：材質貼圖（塑膠、金屬、紙箱、環境反射）與「連線到 HiiNet」、瀏覽器首頁的圖片。
 - `net-sfx.js`：56K 撥接音效（ElevenLabs 生成後剪接成一段 mp3，以 base64 內嵌，按鍵音為 20806449）。在 index.html 搜尋 `NET=`、`D56=`。
 - `printer-design.js`：agy 設計的 3D 模型：上鎖的磁片收納盒、撞針式列表機、報表紙箱、四孔延長線。
+- `trash-design.js`：agy 設計的紅色垃圾桶與揉皺的報表紙團。
 - `printer-sfx.js`：撞針式列表機音效（剪自參考影片的錄音，mp3 以 base64 內嵌），第一次裝紙或列印時才載入。在 index.html 搜尋 `prRun`。
 - `dr-hello.js`：agy 設計的 M-DOS 繪圖程式 Dr. Hello（VGA 16 色），由 w31.js 在 C:\> 輸入 `hello` 啟動，PRINT 會轉成單色交給列表機。
 - `w31.js`：「Windoms 3.1 中文版」12 片磁片安裝支線（磁片收納盒、M-DOS、安裝程式、程式管理員），收納盒另有一張 Dr. Hello 安裝片（#D），進度存在存檔的 `w31` 欄位；`w31-games.js`：3.1 的小算盤（一四珠算盤 30 秒測驗）與接龍（貪食蛇）；`w31-assets.js`：支線的字型子集、圖片與音效。w31.js、w31-games.js 加了新的中文字時，要重新產生字型子集。
