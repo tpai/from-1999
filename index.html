@@ -1985,6 +1985,7 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{tran
 <script src="printer-design.js"></script>
 <script src="trash-design.js"></script>
 <script src="monitor.js"></script>
+<script src="vga-plug.js"></script>
 <script src="keyboard.js"></script>
 <script src="mouse.js"></script>
 <script>
@@ -2978,7 +2979,7 @@ const PORTS=[
  {id:'p-modem-phone',type:'rj11x',o:modemG,p:V(.34,.08,-.33),n:V(0,0,-1),en:()=>!!S.has.modem},
  {id:'p-phone-wall',type:'rj11',o:phoneWallG,p:V(0,0,.03),n:V(0,0,1),en:()=>true}];
 const PB={};PORTS.forEach(p=>{PB[p.id]=p;{const e0=p.en;p.en=()=>e0()&&!twHere(p.id)}const r=new THREE.Mesh(new THREE.RingGeometry(.09,.15,16),new THREE.MeshBasicMaterial({color:0xffe38a,transparent:true,side:THREE.DoubleSide,depthWrite:false}));r.visible=false;r.userData.noPick=1;r.userData.ring=1;scene.add(r);p.ring=r});
-const PLUG={atx:[.15,.45,.22,'#f4f4f4'],fan:[.15,.07,.1,'#f4f4f4'],ide:[.45,.1,.12,'#3a3a3a'],acin:[.2,.15,.26,'#222'],wall:[.2,.15,.22,'#222'],vga:[.28,.12,.2,'#2547a8'],ps2:[.13,.13,.2,null],molex:[.26,.1,.12,'#f4f4f4'],berg:[.13,.06,.1,'#f4f4f4'],fdd:[.32,.08,.1,'#3a3a3a'],fp:[.24,.09,.12,'#222'],mini:[.07,.07,.24,null],adp:[.26,.3,.22,'#1e1e20'],com:[.09,.17,.16,'#d8d2c0'],lpt:[.1,.34,.16,'#d8d2c0'],rj45:[.09,.06,.1,'#dde8ee'],rj11:[.065,.055,.09,'#dde8ee']},pkOf=c=>c.pk||c.type;
+const PLUG={atx:[.15,.45,.22,'#f4f4f4'],fan:[.15,.07,.1,'#f4f4f4'],ide:[.45,.1,.12,'#3a3a3a'],acin:[.2,.15,.26,'#222'],wall:[.2,.15,.22,'#222'],vga:[...VGA_PLUG.SIZE,VGA_PLUG.BLUE],ps2:[.13,.13,.2,null],molex:[.26,.1,.12,'#f4f4f4'],berg:[.13,.06,.1,'#f4f4f4'],fdd:[.32,.08,.1,'#3a3a3a'],fp:[.24,.09,.12,'#222'],mini:[.07,.07,.24,null],adp:[.26,.3,.22,'#1e1e20'],com:[.09,.17,.16,'#d8d2c0'],lpt:[.1,.34,.16,'#d8d2c0'],rj45:[.09,.06,.1,'#dde8ee'],rj11:[.065,.055,.09,'#dde8ee']},pkOf=c=>c.pk||c.type;
 const CAB=[
  {id:'atx',type:'atx',col:'#e8c030',r:.06,a:[caseG,V(.2,3.42,-1.0),V(0,-1,0)],rest:[caseG,V(-.3,.14,-1.3)],inside:1,ex:()=>!!S.has.psu},
  {id:'fan',type:'fan',col:'#222222',r:.02,a:[caseG,V(.42,2.9,-.98),V(0,0,1)],rest:[caseG,V(.1,2.0,-.8)],inside:1,ex:()=>!!S.has.fan},
@@ -3010,7 +3011,6 @@ const FACE={},faceTex=t=>FACE[t]||(FACE[t]=
  t==='molex'?T2(26,10,x=>{F(x,'#f4f4f4',0,0,26,10);[3,9,15,21].forEach(a=>{F(x,'#555',a,3,3,4);F(x,'#555',a+1,2,1,6);F(x,'#c9a640',a+1,4,1,2)})}):t==='berg'?gridTex(4,1,'#f4f4f4','#555','#c9a640',4):
  t==='fp'?gridTex(4,1,'#222','#000','#c9a640',6):
  t==='acin'?T2(20,15,x=>{F(x,'#222',0,0,20,15);F(x,'#111',2,2,16,11);F(x,'#222',2,2,3,3);F(x,'#222',15,2,3,3);F(x,'#6a6a6a',5,8,3,1);F(x,'#6a6a6a',12,8,3,1);F(x,'#6a6a6a',9,4,2,1)}):
- t==='vga'?T2(17,6,x=>{F(x,'#c8ccd0',0,0,17,6);for(let i=0;i<5;i++){F(x,'#222',2+i*3,1,1,1);F(x,'#222',3+i*2.6,3,1,1)}for(let i=0;i<5;i++)F(x,'#222',2+i*3,5,1,1)}):
  t==='ps2'?T2(16,16,x=>{F(x,'#c8ccd0',0,0,16,16);F(x,'#1a1a1a',3,3,10,10);F(x,'#c8ccd0',7,3,2,3);[[5,6],[10,6],[4,9],[11,9],[6,11],[9,11]].forEach(([a,b])=>F(x,'#d4b24a',a,b,1,1))}):
  t==='adp'?T2(52,60,x=>{F(x,'#1e1e20',0,0,52,60);F(x,'#c8c8c0',5,10,42,36);TX(x,'AC ADAPTER',26,18,6,'#222','center');TX(x,'INPUT 110V~60Hz',26,27,4.4,'#222','center');TX(x,'OUTPUT 9V~1000mA',26,35,4.2,'#222','center');TX(x,'USRoboticz',26,43,5,'#222','center')}):
  t==='lpt'?T2(8,32,x=>{F(x,'#c8ccd0',0,0,8,32);for(let i=0;i<13;i++)F(x,'#222',2,1.6+i*2.3,1.2,1.2);for(let i=0;i<12;i++)F(x,'#222',4.8,2.8+i*2.3,1.2,1.2)}):
@@ -3032,17 +3032,18 @@ const PARTS={
  fp:(w,h,d)=>[...[0,1,2,3].map(i=>['b',w/4-.008,h,d,-w*3/8+i*w/4,0,0,2]),['b',w-.01,h-.01,.006,0,0,d/2+.003,3],...[[0,6],[1,8],[2,7],[3,9]].map(([i,m])=>['b',w/4-.02,.004,d*.4,-w*3/8+i*w/4,h/2+.002,-d*.2,m]),...[[0,6],[1,8],[2,4],[3,9]].map(([i,m])=>['c',.008,.05,-w*3/8+i*w/4,0,-d/2-.025,m])],
  acin:(w,h,d)=>[['b',w,h,d*.68,0,0,d*.16,0],['b',w*.7,h*.75,d*.24,0,0,-d*.3,0],['c',.034,d*.1,0,0,-d*.46,0],['b',w-.01,h-.01,.006,0,0,d/2+.003,3]],
  wall:(w,h,d)=>[['b',w,h,d,0,0,0,0],['b',.11,.06,.04,0,0,d/2+.02,0],['b',.016,.07,.13,-.045,0,d/2+.065,1],['b',.016,.07,.13,.045,0,d/2+.065,1],['c',.04,.05,0,0,-d/2-.02,0]],
- vga:(w,h,d)=>[['b',w,h,d*.68,0,0,-d*.14,0],['b',w+.03,h*.95,.01,0,0,d*.2+.005,1],['b',.17,.034,.05,0,.014,d*.2+.035,1],['b',.135,.03,.05,0,-.016,d*.2+.035,1],['b',.16,.055,.004,0,0,d*.2+.062,3],
-  ['c',.014,.1,-w/2+.012,0,d*.2,1],['c',.014,.1,w/2-.012,0,d*.2,1],['c',.026,.04,-w/2+.012,0,-d*.05,0],['c',.026,.04,w/2-.012,0,-d*.05,0]],
+ vga:()=>VGA_PLUG.parts(THREE),
+ vgascrew:()=>VGA_PLUG.screwParts(THREE),
  ps2:(w,h,d)=>[['b',w*.9,h*.9,d*.62,0,0,-d*.12,0],['c',w*.5,d*.62,0,0,-d*.12,0],['c',.048,d*.3,0,0,d*.33,1],['c',.042,.004,0,0,d*.48+.002,3],['c',.03,.04,0,0,-d*.45-.02,0]]};
-function plugGeo(type){const[w,h,d]=PLUG[type],parts=PARTS[type](w,h,d);
+function plugGeo(type){const[w,h,d]=PLUG[type]||[],parts=PARTS[type](w,h,d);
  const g=new THREE.BufferGeometry(),pos=[],nor=[],uv=[],idx=[];let o=0;
- parts.forEach(([k,a,b,c,x,y,z,m])=>{const q=k==='c'?new THREE.CylinderGeometry(a,a,b,14).rotateX(PI/2):new THREE.BoxGeometry(a,b,c);if(k==='c'){m=z;z=y;y=x;x=c}q.translate(x,y,z);const st=idx.length;pos.push(...q.attributes.position.array);nor.push(...q.attributes.normal.array);uv.push(...q.attributes.uv.array);q.index.array.forEach(i=>idx.push(i+o));o+=q.attributes.position.count;g.addGroup(st,q.index.count,m);q.dispose()});
+ parts.forEach(([k,a,b,c,x,y,z,m])=>{const q=k==='g'?a:k==='c'?new THREE.CylinderGeometry(a,a,b,14).rotateX(PI/2):new THREE.BoxGeometry(a,b,c);if(k==='g')m=b;else{if(k==='c'){m=z;z=y;y=x;x=c}q.translate(x,y,z)}const ix=q.index?q.index.array:[...Array(q.attributes.position.count).keys()];const st=idx.length;pos.push(...q.attributes.position.array);nor.push(...q.attributes.normal.array);uv.push(...q.attributes.uv.array);ix.forEach(i=>idx.push(i+o));o+=q.attributes.position.count;g.addGroup(st,ix.length,m);q.dispose()});
  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);return g}
 const WIRE=['#e8c030','#1a1a1a','#c8302a','#eeeeee','#3a9a4a','#3050b0'].map(c=>mat(c)),DARK=mat('#1a1a1a');
 const RJC=[new THREE.MeshStandardMaterial({color:LIN('#dde8ee'),transparent:true,opacity:.72,roughness:.2}),mat('#d4af37'),mat('#888888')];
 const lanEnd=new THREE.Mesh(plugGeo('rj45'),RJC);lanEnd.position.set(-.05,.08,-.405);modemG.add(lanEnd);
-const plugMat=(type,col)=>/^rj/.test(type)?RJC:[mat(col),PRONG,DARK,tmat(faceTex(type)),...WIRE];
+const VGX=VGA_PLUG.EXTRA.map(c=>mat(c));
+const plugMat=(type,col)=>/^rj/.test(type)?RJC:[mat(col),PRONG,DARK,tmat(faceTex(type)),...WIRE,...VGX];
 const RIB=(()=>{const m=tmat(T2(40,2,x=>{F(x,'#c9c9c4',0,0,40,2);for(let i=0;i<40;i+=2)F(x,'#a9a9a4',i,0,1,2);F(x,'#c8302a',0,0,2,2)}));m.side=THREE.DoubleSide;return m})();
 // 硬碟進場時，掃掠範圍內的鬆線暫時讓開
 // 已接上的內部排線：落在硬碟掃掠帶（機殼座標）內的點推到帶外
@@ -3108,6 +3109,11 @@ var MTW={mpow:{mon:'p-mpw',monT:'acin',farT:'wall',far:/^p-(strip|wall)/,rest:{m
 S.tw={};S.monOff=false;S.bri=.5;S.con=.5;
 CAB.filter(c=>c.pk2).forEach(c=>{const t=c.pk2,{p:sk,n}=PRN.ports[c.sk],s=printerG.scale.x;c.plug2=new THREE.Mesh(plugGeo(t),plugMat(t,PLUG[t][3]||'#222'));c.plug2.userData={noPick:1,p2:c};c.plug2.visible=false;scene.add(c.plug2);c.len2=PLUG[t][2];c.sock=[printerG,sk,n];c.a=[printerG,sk.clone().addScaledVector(n,c.len2/s),n.clone()]});
 for(const id in MTW){const c=CAB.find(q=>q.id===id);c.plug2=new THREE.Mesh(new THREE.BufferGeometry(),plugMat('wall','#222'));c.plug2.userData={noPick:1,p2:c};c.plug2.visible=false;scene.add(c.plug2)}
+const VGS=(()=>{const c=CAB.find(q=>q.id==='vgac'),g=plugGeo('vgascrew');c.plug2.material=plugMat('vga',PLUG.vga[3]);
+ return[[c.plug,{noPick:1,plug:1,of:c.plug},()=>!!c.port],[c.plug2,{noPick:1,p2:c,at:c.plug2},()=>!!S.tw.vgac]].map(([m,tag,on])=>({m,on,sc:VGA_PLUG.mount(THREE,m,g,tag),was:null,t0:0,tw:-1}))})();
+function vgaArm(m){const q=VGS.find(q=>q.m===m);if(q&&!calRM()){q.was=true;q.t0=performance.now()+260;q.tw=-1}}
+function vgaStep(){let busy=false;for(const q of VGS){const on=q.on();if(on!==q.was){q.was=on;q.t0=0;q.sc.forEach((_,i)=>VGA_PLUG.pose(q.sc,i,on?1:0))}
+ if(!on||!q.t0)continue;const r=VGA_PLUG.tighten(q.sc,performance.now()-q.t0,end=>{[0,.045,.09,.13].forEach(w=>nz(.018,2600,3,.13,w));if(end)nz(.06,900,1.5,.3,.17)},q.tw);q.tw=r.twist;if(r.done)q.t0=0;else busy=true}return busy}
 function twHere(id){for(const k in S.tw){const t=S.tw[k];if(t&&t.at===id)return true}return false}
 function setTw(c,end,at){const T=MTW[c.id],P=PB[at],t2=end==='mon'?T.monT:T.farT;S.tw[c.id]={end,at};c.type=end==='mon'?T.farT:T.monT;c.inside=0;
  c.sock=[P.o,P.p.clone(),P.n.clone()];c.len2=PLUG[t2][2];c.a=[P.o,P.p.clone().addScaledVector(P.n,c.len2),P.n.clone()];c.rest=[scene,T.rest[end].clone()];
@@ -3180,7 +3186,7 @@ const cabAO=c=>MTW[c.id]&&S.tw[c.id]?PO[S.tw[c.id].at]:c.id==='pcord'?(S.pcEnd==
 function inSub(k){const cur=curN();if((XA[cur]||[]).includes(k))return true;while(k){if(k===cur)return true;k=NODES[k]&&NODES[k].p}return false}
 function updCable0(c){const ex=c.ex();c.mesh.visible=c.plug.visible=ex;c.fm.visible=false;if(!ex){c.port=null;c.own=false;return}
  const P0=c.chain&&CAB.find(q=>q.id===c.chain),A=P0&&P0.tailW?P0.tailW.clone():wp(c.a[0],c.a[1]),ad=P0&&P0.pnW?P0.pnW.clone():wd(c.a[0],c.a[2]);let P,tail,pn;
- c.lr=null;if(c.port){const pt=PB[c.port],pw=wp(pt.o,pt.p),nw=wd(pt.o,pt.n);P=pw.clone().addScaledVector(nw,c.len/2);c.plug.position.copy(P);c.plug.lookAt(pw);tail=pw.clone().addScaledVector(nw,c.len);pn=nw;if(['kbc','msc','vgac','spka'].includes(c.id)&&pt.o===caseG)pn=nw.clone().addScaledVector(wd(caseG,V(1,0,0)),c.id==='spka'?-1.3:c.id==='vgac'?1.3:.9).normalize()}
+ c.lr=null;if(c.port){const pt=PB[c.port],pw=wp(pt.o,pt.p),nw=wd(pt.o,pt.n);P=pw.clone().addScaledVector(nw,c.len/2);c.plug.position.copy(P);c.plug.lookAt(pw);tail=pw.clone().addScaledVector(nw,c.len);pn=nw;if(['kbc','msc','vgac','spka'].includes(c.id)&&pt.o===caseG)pn=nw.clone().addScaledVector(wd(caseG,V(1,0,0)),c.id==='spka'?-1.3:c.id==='vgac'?.3:.9).normalize()}
  else if(c.drag){const up=V(0,1,0).applyQuaternion(cam.quaternion),rt=V(1,0,0).applyQuaternion(cam.quaternion),z=up.clone().negate(),y=z.clone().cross(rt),u=2*Math.tan(cam.fov*PI/360)*cam.position.distanceTo(c.drag)/Math.max(1,cv.clientHeight);P=c.drag.clone().addScaledVector(rt,-(c.len/2+(lastPT==='mouse'?8:20)*u)).addScaledVector(up,(lastPT==='mouse'?0:40)*u);c.plug.position.copy(P);c.plug.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(up,rt.clone().cross(up),rt));tail=P.clone().addScaledVector(rt,-c.len/2);pn=rt.clone().negate()}
  else if(c.rib&&c.inside&&(c.lr=ribLoose(c,A))){const e=c.lr.e;tail=c.lr.tail;P=tail.clone().addScaledVector(e,c.len/2);c.plug.position.copy(P);c.plug.rotation.set(0,Math.atan2(e.x,e.z),0);pn=e.clone().negate()}
  else{c.lr=null;const[w,h,d]=PLUG[pkOf(c)],lie=h>w*1.2||c.pk==='adp',lp=(S.tuck&&c.rest[0]===caseG&&TUCK[c.id]||c.rest[1]).clone();lp.y=(c.rest[0]===scene?0:.06)+(lie?w:h)/2+.004;P=wp(c.rest[0],lp);c.plug.position.copy(P);const ry=(c.rest[0]===caseG?caseG.rotation.y:0)+.3;c.plug.rotation.set(0,ry,lie?PI/2:0);const fw=V(Math.sin(ry),0,Math.cos(ry));tail=P.clone().addScaledVector(fw,-d/2);pn=fw.negate()}
@@ -3411,7 +3417,7 @@ function act(a){if(a==='mouse')return MOUSE.enter();
  if(a==='clip'){if(!S.has.fan)return;S.clip=!S.clip}
  if(a==='fanout')return fanOut();
  clack();render()}
-function plugIn(c,p){if(MTW[c.id]&&!S.tw[c.id]){setTw(c,p.id===MTW[c.id].mon?'mon':'far',p.id);c.drag=null;clack();renderTray();render();return}c.port=p.id;c.drag=null;clack();if(wrongPort(c))asmFail(c.id,{p:p.id,func:1});say(c.id==='kbc'&&p.id==='p-ms'||c.id==='msc'&&p.id==='p-kb'?'插進去了。…顏色好像不太對？':CMSG[p.id]);if(S.on&&screenOK()&&(c.id==='vgac'||c.id==='mpow'))crtOn();render()}
+function plugIn(c,p){if(MTW[c.id]&&!S.tw[c.id]){setTw(c,p.id===MTW[c.id].mon?'mon':'far',p.id);c.drag=null;clack();vgaArm(c.plug2);renderTray();render();return}c.port=p.id;c.drag=null;clack();vgaArm(c.plug);if(wrongPort(c))asmFail(c.id,{p:p.id,func:1});say(c.id==='kbc'&&p.id==='p-ms'||c.id==='msc'&&p.id==='p-kb'?'插進去了。…顏色好像不太對？':CMSG[p.id]);if(S.on&&screenOK()&&(c.id==='vgac'||c.id==='mpow'))crtOn();render()}
 function unplug(c){const was=c.port;c.port=null;if(was&&S.on&&!pcPow()){off();say('插頭拔掉了，電腦也斷電了。')}render()}
 
 /* ---------- 開機 ---------- */
@@ -3536,7 +3542,7 @@ function frame(now){requestAnimationFrame(frame);const el=now-FC.t;if(el<FC.ms-2
  if(!(S.rot&&S.rot.on&&S.rot.t==='mon'))monAng+=(monTgt-monAng)*Math.min(1,dt*8);monG.rotation.y=monAng;
  if(S.fo<1.6&&S.fopen){S.fo=Math.min(1.6,S.fo+dt*1.3)}flaps.forEach(f=>{const u=Math.max(0,Math.min(1,S.fo-(f.late?.45:0))),e=u*u*(3-2*u);f.pv.rotation[f.ax]=f.sg*e*2.15});
  cdTray.position.z+=((S.tray?2.55:1.6)-cdTray.position.z)*Math.min(1,dt*6);
- for(let i=anims.length-1;i>=0;i--){const a=anims[i];a.t=Math.min(1,a.t+dt*3);const e=1-Math.pow(1-a.t,3);a.o.position.lerpVectors(a.from,a.to,e);if(a.t>=1)anims.splice(i,1)}
+ const vgaB=vgaStep();for(let i=anims.length-1;i>=0;i--){const a=anims[i];a.t=Math.min(1,a.t+dt*3);const e=1-Math.pow(1-a.t,3);a.o.position.lerpVectors(a.from,a.to,e);if(a.t>=1)anims.splice(i,1)}
  stepPops(dt);stepRings(now);knob.rotation.z=-(-135+270*S.spkVol)*PI/180;{const lt=S.lev?PI/2:0;lever.rotation.z+=(lt-lever.rotation.z)*Math.min(1,dt*10);const ct=S.clip?0:-.09;clipG.position.x+=(ct-clipG.position.x)*Math.min(1,dt*12);clipG.rotation.x=0}{const tg=S.on&&conn('fan')==='p-fan'?((S.boostU||0)>performance.now()?24:13):0,tp=S.on?11:0;S.fw=(S.fw||0)+(tg-(S.fw||0))*Math.min(1,dt*(tg?.9:.5));if(Math.abs(tg-S.fw)<.05)S.fw=tg;S.pw=(S.pw||0)+(tp-(S.pw||0))*Math.min(1,dt*(tp?.8:.45));if(Math.abs(tp-S.pw)<.05)S.pw=tp;blades.rotation.x-=S.fw*dt;psuBl.rotation.z+=S.pw*dt}
  ledH.material.color.set(S.on&&(S.mode==='bios'||S.mode==='splash')&&now%300<150?'#ffb02e':'#4a3a20');
  {const W=cv.clientWidth,H=cv.clientHeight,tg=handH(),o=S.off<0?tg:S.off+(tg-S.off)*Math.min(1,dt*4);const zo=CAL.on||ZF.on,vx=zo?calVX():0,vy=zo?calVY():0;if(o!==S.off||S.off<0||vx!==S.vx||vy!==S.vy){S.vx=vx;S.vy=vy;S.off=Math.abs(o-tg)<.5?tg:o;cam.setViewOffset(W,H,-vx,S.off/2-vy,W,H);cam.updateProjectionMatrix()}}
@@ -3549,12 +3555,12 @@ function frame(now){requestAnimationFrame(frame);const el=now-FC.t;if(el<FC.ms-2
  for(const id in Z){const z=Z[id],u=z.userData,sl=u.slot;const hv=H&&H.z===sl,fl=FL&&FL.z===sl,dg=!!dz&&sl===dz&&!!u.zv&&canPlace(did,sl);if(u.bv!==undefined)z.visible=u.bv||dg;if(z.material.depthTest===dg){z.material.depthTest=!dg;z.renderOrder=dg?999:0;z.material.needsUpdate=true}z.material.opacity=fl?.35+.3*pul:hv?.5:dg?.28+.3*pul:0;z.material.color.set(fl||(hv&&!H.ok)?0xff4a3a:dg&&!hv?0x5cff7a:0xffe38a)}
  PORTS.forEach(p=>{const hv=H&&H.p===p.id,fl=FL&&FL.p===p.id,dg=!!did&&p.en()&&(dc?portOK(dc,p):did==='pcord'&&(p.id==='p-acin'||/^p-strip/.test(p.id))&&!CAB.some(q=>q.port===p.id)),show=hv||fl||dg;p.ring.visible=!!show;if(show){const pw=wp(p.o,p.p),nw=wd(p.o,p.n);p.ring.position.copy(pw.addScaledVector(nw,.03));p.ring.lookAt(p.ring.position.clone().add(nw));p.ring.material.color.set(fl||hv&&!H.ok?0xff4a3a:hv?0xffe38a:0x5cff7a);p.ring.material.opacity=fl?.5+.5*pul:hv?1:.55+.45*pul}});
  if(S.cd&&S.cd.drag)dragUpd();if(S.box)boxAnim(now);
- const foc=S.fs.length>1||!!S.introFoc||!!S.leaving,vin=S.fs.length>1||!!S.introFoc;const cmL=CAL.on||CAL.out||ZF.on||ZF.out;if(foc||!FC.lay0)scene.traverse(o=>{if(!o.isMesh)return;o.layers.set(!foc?0:cmL?(S.fg.has(o)?1:0):o.userData.cabB?(CAB.some(c=>c.mesh===o&&c.drag)?1:0):o.userData.cabF?(CAB.some(c=>c.fm===o&&c.drag)?2:1):o.userData.p2?(o.userData.p2.own&&S.cbox&&S.cbox.containsPoint(o.position)?1:0):o.userData.plug?(CAB.find(c=>c.plug===(o.userData.of||o)).plugF?1:0):(o.userData.drag||(S.introFoc?S.fg.has(o):(o.userData.ring||o.userData.slot||S.fg.has(o))))?1:0)});FC.lay0=!foc;
+ const foc=S.fs.length>1||!!S.introFoc||!!S.leaving,vin=S.fs.length>1||!!S.introFoc;const cmL=CAL.on||CAL.out||ZF.on||ZF.out;if(foc||!FC.lay0)scene.traverse(o=>{if(!o.isMesh)return;o.layers.set(!foc?0:cmL?(S.fg.has(o)?1:0):o.userData.cabB?(CAB.some(c=>c.mesh===o&&c.drag)?1:0):o.userData.cabF?(CAB.some(c=>c.fm===o&&c.drag)?2:1):o.userData.p2?(o.userData.p2.own&&S.cbox&&S.cbox.containsPoint((o.userData.at||o).position)?1:0):o.userData.plug?(CAB.find(c=>c.plug===(o.userData.of||o)).plugF?1:0):(o.userData.drag||(S.introFoc?S.fg.has(o):(o.userData.ring||o.userData.slot||S.fg.has(o))))?1:0)});FC.lay0=!foc;
  {const pu=.035+.105*(.5-.5*Math.cos(now*2*PI/1550));tabM.emissiveIntensity=S.intro===1&&!S.title&&!S.tp?pu:0}
  $('#veil').classList.toggle('on',vin);if(!foc){bcam.copy(cam)}bcam.layers.set(0);cam.layers.set(0);{const lit=S.on&&S.has.monitor&&screenOK()&&S.mode!=='black';scrL.intensity+=((lit?.75:0)-scrL.intensity)*Math.min(1,dt*6)}workL.intensity=0;ambL.intensity=.42;dl.intensity=.85;tubeL.intensity=1.6;if(foc!==S.focW){S.focW=foc;S.focT=now}const hid3=S.zoom&&crt.style.display!=='none';let shg=0;if(!hid3){sceneSig();shg=SG[0]}renB.shadowMap.autoUpdate=false;if(!hid3&&shg!==S.shB&&(!foc||now-S.focT<900)){S.shB=shg;renB.shadowMap.needsUpdate=true}scene.environment=ENVB.tex;BACKD.visible=bcam.position.z>WZ+.02;LEFTD.visible=bcam.position.x>WB+.02;RIGHTD.visible=bcam.position.x<WR-.02;if(!hid3&&!(FC.fk=(FC.fk+1)%2)&&SG[2]!==FC.fs&&fanSeen(bcam)){FC.fs=SG[2];FC.fan=SG[2]}if(hid3){S.rsB=S.rsF=null}else{const rs=shg+SG[1]+(FC.fan||0)+camSig(bcam,bgc);if(rs!==S.rsB&&!(foc&&now-S.focT>900&&(S.bgN=((S.bgN||0)+1)%3))){S.rsB=rs;renB.render(scene,bcam)}}
  if(foc&&!hid3){S.fgClr=0;ren.shadowMap.autoUpdate=false;if(shg!==S.shF){S.shF=shg;ren.shadowMap.needsUpdate=true}cam.layers.set(1);workL.intensity=.5;ambL.intensity=.62;dl.intensity=.4;tubeL.intensity=.5;scene.environment=ENVF.tex;const rs=shg+SG[1]+(fanFg()?FC.fan||0:0)+camSig(cam,cv);if(rs!==S.rsF){S.rsF=rs;const bk=scene.background;scene.background=null;ren.render(scene,cam);scene.background=bk}cam.layers.set(0)}else if(!foc){S.rsF=null;if(!S.fgClr){ren.setClearColor(0,0);ren.clear();S.fgClr=1}}
  fxStep();adaptPR(now);
- const busy=S.rsB!==FC.rb||S.rsF!==FC.rf||PT2.length||anims.length||pops.length||S.tr||S.cd||S.box||S.leaving||now-FC.inp<800;FC.rb=S.rsB;FC.rf=S.rsF;FC.q=busy?0:FC.q+1;FC.idle=FC.q>20}
+ const busy=S.rsB!==FC.rb||S.rsF!==FC.rf||PT2.length||vgaB||anims.length||pops.length||S.tr||S.cd||S.box||S.leaving||now-FC.inp<800;FC.rb=S.rsB;FC.rf=S.rsF;FC.q=busy?0:FC.q+1;FC.idle=FC.q>20}
 // 陰影只在場景物件移動、顯示、圖層或幾何改變時重算（鏡頭與持續轉動的風扇葉不算）
 // 畫面只在上述任一改變，或材質狀態、貼圖與頂點版本、燈光、鏡頭、畫布尺寸改變時重畫
 let SHX=null;const SG=[0,0,0];
@@ -4259,7 +4265,7 @@ function prStop(){PRJ.on=false;cancelAnimationFrame(PRJ.raf);PRJ.src.forEach(n=>
 function paperTake(){if(!S.dealt.has('printer')){nz(.08,900,.8,.25);return}if(S.dealt.has('paper')){tick();return}S.dealt.add('paper');S.newCards.push('paper');PBOX.setPaperLevel(.75);nz(.14,700,.8,.35);nz(.06,2600,1,.2,.05);save();renderTray();render()}
 function makeArt(){const{shot,done}=artRig();
  ORDER.forEach(id=>{if(PART[id])return shot(PART[id](),id);if(!PILE[id]){const g=pgr(mkDisc(.32,.012));g.children[0].material=[mat('#c6ceda'),DXP,DBOT];g.rotation.set(.03,0,0);return shot(g,id)}const o=PILE[id].clone();o.traverse(m=>m.visible=true);o.rotation.copy(PILE[id].rotation);shot(o,id)});
- [...CAB,{id:'pcord#wall',type:'wall',col:'#2a2a2a',r:.045}].forEach(c=>{const g=new THREE.Group(),k=pkOf(c),[w,h,d,col]=PLUG[k],rj=/^rj/.test(k);const pl=new THREE.Mesh(plugGeo(k),plugMat(k,col||c.pc));g.add(pl);const L0=rj?.16:Math.max(.3,Math.max(w,h)*.9),cur=new THREE.CatmullRomCurve3([V(-.08,-L0*.5,-d/2-L0),V(-.02,-L0*.15,-d/2-L0*.5),V(0,0,-d/2-.04)]);g.add(new THREE.Mesh(new THREE.TubeGeometry(cur,12,rj?.014:Math.max(c.r,.03),6,false),mat(c.col)));g.rotation.set(.15,.15,0);shot(g,'c:'+c.id)});
+ [...CAB,{id:'pcord#wall',type:'wall',col:'#2a2a2a',r:.045}].forEach(c=>{const g=new THREE.Group(),k=pkOf(c),[w,h,d,col]=PLUG[k],rj=/^rj/.test(k);const pl=new THREE.Mesh(plugGeo(k),plugMat(k,col||c.pc));if(k==='vga')VGA_PLUG.mount(THREE,pl,plugGeo('vgascrew'),{});g.add(pl);const L0=rj?.16:Math.max(.3,Math.max(w,h)*.9),cur=new THREE.CatmullRomCurve3([V(-.08,-L0*.5,-d/2-L0),V(-.02,-L0*.15,-d/2-L0*.5),V(0,0,-d/2-.04)]);g.add(new THREE.Mesh(new THREE.TubeGeometry(cur,12,rj?.014:Math.max(c.r,.03),6,false),mat(c.col)));g.rotation.set(.15,.15,0);shot(g,'c:'+c.id)});
  done()}
 function fixZ(){scene.updateMatrixWorld(true);const L=[],ax=['x','y','z'];
  scene.traverse(o=>{if(!o.isMesh||o.userData.noFix||o.userData.slot||o.userData.plug||o.userData.cabB||o.userData.cabF||o.userData.ring||!o.geometry||o.geometry.type!=='BoxGeometry')return;const e=o.matrixWorld.elements,al=[0,1,2].every(c=>[0,1,2].filter(r=>Math.abs(e[c*4+r])>1e-4).length===1);if(!al)return;L.push(o)});
