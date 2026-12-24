@@ -757,7 +757,9 @@ body.crtfull #bfull[aria-pressed="true"] {
   box-shadow: inset 1px 1px #808080;
 }
 #scr .tbw { gap: 3px; padding: 0 2px; }
-#scr .tbw .bv { padding: 2px 7px; }
+#scr .tbw .bv { display: flex; align-items: center; justify-content: flex-start; gap: 5px; padding: 2px 6px; }
+#scr .tbw .bv > i, #scr .tbw .bv > .i { flex: none; width: 18px; height: 18px; image-rendering: auto; background-size: 400% 400%; }
+#scr .tbw .bv > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #scr .tbw .bv.on {
   background: repeating-conic-gradient(#fff 0 25%, #c0c0c0 0 50%) 0 / 2px 2px;
   font-weight: 700;
@@ -3558,9 +3560,11 @@ function fitWin(w){const dt=$('#dt');if(!w||!dt||!w.isConnected||w.classList.con
  const W=dt.clientWidth,H=dt.clientHeight-($('#dt .tb')?.offsetHeight||28),x=w.offsetLeft,y=w.offsetTop,th=w.querySelector('.wt')?.offsetHeight||20,um=w.dataset.mv==='1',nx=um?Math.max(-w.offsetWidth+60,Math.min(x,W-60)):Math.max(0,Math.min(x,W-w.offsetWidth)),ny=um?Math.max(0,Math.min(y,H-th)):Math.max(0,Math.min(y,H-w.offsetHeight));
  if(Math.abs(nx-x)<.5&&Math.abs(ny-y)<.5)return;w.style.transform='none';w.style.right='auto';w.style.left=nx+'px';w.style.top=ny+'px'}
 const wro=new ResizeObserver(es=>es.forEach(e=>fitWin(e.target)));new ResizeObserver(()=>document.querySelectorAll('#dt > .w.max').forEach(fitMax)).observe(document.getElementById('dt')||document.body);
+const TBI={comp:'comp',hood:'net',ie:'ie',bin:'bin',dial:'dun',dialing:'dun',dprop:'dun',netst:'dun',prn:'prt',docs:'fold',nsm:'nsm'};
+function tbIco(w){const id=w.id.slice(2);if(id==='paint')return smi('paint',1);if(id==='mdos')return smi(9,1);if(/^nsc\d/.test(id))return ico('nsm');const d=/^f([A-Z]):$/.exec(id),k=d?d[1]:/^f[A-Z]:/.test(id)?'fold':TBI[id]||'txt';return ico(WI[k]?k:'fold')}
 function tbu(){const b=$('#tbw');if(!b)return;const ws=[...document.querySelectorAll('#dt > .w:not(.dlg)')];let top=null,z=-1;ws.forEach(w=>{const k=+w.style.zIndex||0;if(!w.classList.contains('min')&&k>z){z=k;top=w}});if(top&&top.classList.contains('fl'))top.classList.remove('fl');
  const tt=w=>w.querySelector('.wt b')?.textContent||'',sig=ws.map(w=>w.id+(w.classList.contains('min')?'_':'')+(w===top?'*':'')+(w.classList.contains('fl')?'!':'')+tt(w)).join('|');if(b.dataset.sig===sig)return;b.dataset.sig=sig;
- b.innerHTML=ws.map(w=>`<button class="bv${w===top?' on':''}${w.classList.contains('min')?' mn':''}${w.classList.contains('fl')?' fl':''}" data-tw="${w.id}" aria-pressed="${w===top}" title="${esc(tt(w))}">${esc(tt(w))}</button>`).join('')}
+ b.innerHTML=ws.map(w=>`<button class="bv${w===top?' on':''}${w.classList.contains('min')?' mn':''}${w.classList.contains('fl')?' fl':''}" data-tw="${w.id}" aria-pressed="${w===top}" title="${esc(tt(w))}">${tbIco(w)}<span>${esc(tt(w))}</span></button>`).join('')}
 function clk(){const c=$('#clk');if(c){const d=new Date();c.textContent=`${d.getHours()<12?'上午':'下午'} ${String(d.getHours()%12||12).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}}
 function maxClr(b){b.style.zoom='';b.style.width='';b.style.height='';const c=b.firstElementChild;if(c&&b.closest('.barw')){c.style.width='';c.style.margin=''}}
 function fitMax(w){if(!w||!w.classList.contains('max'))return;const b=w.querySelector('.wb');if(b)maxClr(b)}
