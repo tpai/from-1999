@@ -15,6 +15,7 @@
 - `net-sfx.js`：56K 撥接音效（ElevenLabs 生成後剪接成一段 mp3，以 base64 內嵌，按鍵音為 20806449）。在 index.html 搜尋 `NET=`、`D56=`。
 - `printer-design.js`：agy 設計的 3D 模型：上鎖的磁片收納盒、撞針式列表機、報表紙箱、四孔延長線。
 - `trash-design.js`：agy 設計的紅色垃圾桶與揉皺的報表紙團。
+- `mouse.js`：滾珠滑鼠的 3D 模型與專注模式（點桌上的滑鼠：翻面、轉開底蓋、取出滾珠、擦滾珠、刮滾軸、裝回）；髒污程度存在存檔的 `msd` 欄位，用 Windoms 桌面會慢慢變髒。
 - `printer-sfx.js`：撞針式列表機音效（剪自參考影片的錄音，mp3 以 base64 內嵌），第一次裝紙或列印時才載入。在 index.html 搜尋 `prRun`。
 - `dr-hello.js`：agy 設計的 M-DOS 繪圖程式 Dr. Hello（VGA 16 色），由 w31.js 在 C:\> 輸入 `hello` 啟動，PRINT 會轉成單色交給列表機。
 - `desk95.js`：Windoms 95 的桌面圖示（固定格位，拖曳只調整排序）、桌面圖片檔案與資源回收筒，存在 localStorage `1999-desk-v1`（上限約 2 MB，重裝電腦與清除存檔會一起清掉）；`desk95-assets.js`：agy 設計、Codex 生成的圖示。
