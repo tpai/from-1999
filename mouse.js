@@ -1,6 +1,6 @@
 window.MOUSE = (() => {
 const PI = Math.PI;
-const HW = 0.23, HL = 0.38, RIM = 0.06, FLOOR = 0.006;
+const HW = 0.23, HL = 0.375, RIM = 0.06, FLOOR = 0.006;
 const HOLE_Z = 0.13, BALL_R = 0.075, BALL_Y = 0.068, SLOT_R = 0.118, WELL_R = 0.092, CAP_R = 0.115, CAP_IN = 0.047;
 const TW = 250, TL = 400, PX = 500;
 const BLOBS = 240, WEAR = 1 / 250000;
@@ -8,12 +8,13 @@ let D = null;
 
 const rng = seed => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 const outline = a => {
-  const c = Math.cos(a), s = Math.sin(a), e = 2 / 2.35;
-  const z = Math.sign(s) * Math.abs(s) ** e * HL;
-  const x = Math.sign(c) * Math.abs(c) ** e * HW * (0.97 + 0.05 * z / HL - 0.05 * (z / HL) ** 2);
-  return [x, z];
+  const c = Math.cos(a), s = Math.sin(a), e = s < 0 ? 2 / 5.5 : 2 / 2.2;
+  const t = Math.sign(s) * Math.abs(s) ** e;
+  return [Math.sign(c) * Math.abs(c) ** e * HW * (t < 0 ? 1 - 0.13 * t * t : 1 - 0.1 * t), t * HL];
 };
-const crest = z => 0.205 - 0.55 * (z - 0.07) ** 2;
+const SEAM = -0.2, FINGERS = [-0.135, 0, 0.135];
+const crest = z => 0.2 - 0.62 * (z - 0.06) ** 2;
+const scoop = (x, z) => FINGERS.reduce((d, f) => d + 0.015 * Math.exp(-(((x - f) / 0.042) ** 2) - ((z + 0.29) / 0.05) ** 2), 0);
 
 function skin(T, rows, seg, at) {
   const pos = [], uv = [], idx = [];
@@ -36,30 +37,31 @@ function skin(T, rows, seg, at) {
 function paintTop(x) {
   const X = v => TW / 2 + v * PX, Z = v => TL / 2 + v * PX;
   x.imageSmoothingEnabled = true;
-  x.fillStyle = '#d9d5ca';
+  x.fillStyle = '#c4bca2';
   x.fillRect(0, 0, TW, TL);
-  const split = o => {
-    x.beginPath();
-    x.moveTo(X(-0.26), Z(0.03) + o);
-    x.bezierCurveTo(X(-0.17), Z(-0.02) + o, X(-0.09), Z(-0.09) + o, X(0), Z(-0.09) + o);
-    x.bezierCurveTo(X(0.09), Z(-0.09) + o, X(0.17), Z(-0.02) + o, X(0.26), Z(0.03) + o);
-    x.stroke();
-  };
-  x.lineWidth = 1.5; x.strokeStyle = '#ffffff'; split(1.4);
-  x.lineWidth = 1.7; x.strokeStyle = '#5f5c55'; split(0);
-  x.fillStyle = '#ffffff'; x.fillRect(X(0) + 0.8, 0, 1, Z(-0.09));
-  x.fillStyle = '#5f5c55'; x.fillRect(X(0) - 0.8, 0, 1.6, Z(-0.09));
-  const oval = (rx, rz, c) => { x.fillStyle = c; x.beginPath(); x.ellipse(X(0), Z(-0.2), rx * PX, rz * PX, 0, 0, PI * 2); x.fill(); };
-  oval(0.05, 0.088, '#c9c5ba'); oval(0.047, 0.085, '#f4f2ea'); oval(0.036, 0.071, '#8f8c84'); oval(0.033, 0.068, '#35363a');
-  x.font = '600 14px "Helvetica Neue",Arial,sans-serif';
-  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#7d8087';
-  x.save(); x.translate(X(0), Z(0.035)); x.scale(0.92, 1); x.fillText('FUJISAN', 0, 0); x.restore();
+  FINGERS.forEach(f => {
+    const cx = X(f), cz = Z(-0.265), g = x.createRadialGradient(cx, cz, 2, cx, cz, 34);
+    g.addColorStop(0, 'rgba(112,105,88,.2)'); g.addColorStop(1, 'rgba(112,105,88,0)');
+    x.fillStyle = g; x.fillRect(cx - 34, cz - 34, 68, 68);
+  });
+  const seam = o => { x.beginPath(); x.moveTo(X(-0.25), Z(SEAM + 0.022) + o); x.quadraticCurveTo(X(0), Z(SEAM - 0.022) + o, X(0.25), Z(SEAM + 0.022) + o); x.stroke(); };
+  const gap = (s, o) => { x.beginPath(); x.moveTo(X(s * 0.052) + o, 0); x.lineTo(X(s * 0.068) + o, Z(SEAM + 0.001)); x.stroke(); };
+  x.strokeStyle = '#f7f4ea'; x.lineWidth = 1.4; seam(1.7); [-1, 1].forEach(s => gap(s, 2));
+  x.strokeStyle = '#3d3b35'; x.lineWidth = 2; seam(0); x.lineWidth = 2.7; [-1, 1].forEach(s => gap(s, 0));
+  const ink = '#24262c', mx = X(0), my = Z(-0.115);
+  x.fillStyle = ink; x.strokeStyle = ink; x.lineCap = 'round';
+  x.beginPath(); x.ellipse(mx - 3, my, 10, 11, 0, 0, PI * 2); x.fill();
+  x.fillStyle = '#c4bca2'; x.beginPath(); x.ellipse(mx + 3.5, my - 0.5, 7.5, 6.5, 0, 0, PI * 2); x.fill();
+  x.lineWidth = 2; x.beginPath(); x.moveTo(mx - 1, my + 1); x.quadraticCurveTo(mx + 3, my - 3.5, mx + 7, my + 1); x.stroke();
+  [[-6, -9, 0, -13], [12, -5, 17, -8], [13, 1, 19, 1], [12, 6, 17, 9]].slice(1).forEach(([a, b, c, d]) => { x.beginPath(); x.moveTo(mx + a, my + b); x.lineTo(mx + c, my + d); x.stroke(); });
+  x.fillStyle = ink; x.font = '600 14.5px "Gill Sans","Trebuchet MS",Arial,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText('Lagitech', X(0), Z(-0.069));
 }
 
 function paintBase(x) {
   const X = v => TW / 2 + v * PX, Z = v => TL / 2 + v * PX;
   x.imageSmoothingEnabled = true;
-  x.fillStyle = '#c4c0b5';
+  x.fillStyle = '#b3ab93';
   x.fillRect(0, 0, TW, TL);
   const panel = (o, c) => {
     x.strokeStyle = c; x.lineWidth = 1.2; x.beginPath();
@@ -71,10 +73,10 @@ function paintBase(x) {
   x.fillStyle = '#f7f6f1'; x.fillRect(X(-0.095), Z(-0.225), 95, 37);
   x.strokeStyle = '#c4c0b4'; x.lineWidth = 0.6; x.strokeRect(X(-0.095), Z(-0.225), 95, 37);
   x.fillStyle = '#26282c'; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
-  x.font = 'bold 8.2px monospace'; x.fillText('MOUSEP218000-01', X(-0.087), Z(-0.203), 80);
+  x.font = 'bold 8.2px monospace'; x.fillText('MODEL M-LAG48', X(-0.087), Z(-0.203), 80);
   x.font = 'bold 7px monospace'; x.fillText('S/N 19990999', X(-0.087), Z(-0.185), 62);
   x.fillRect(X(-0.087), Z(-0.178), 79, 10);
-  x.fillStyle = '#f7f6f1'; x.textAlign = 'center'; x.font = 'bold 7px monospace'; x.fillText('FUJISAN LIMITED', X(-0.008), Z(-0.163), 72);
+  x.fillStyle = '#f7f6f1'; x.textAlign = 'center'; x.font = 'bold 7px monospace'; x.fillText('LAGITECH INC.', X(-0.008), Z(-0.163), 72);
   x.fillStyle = '#a5a196'; x.font = 'bold 8px monospace';
   ['DC5V  100mA', 'PS/2 COMPATIBLE', 'MADE IN 1999'].forEach((t, i) => x.fillText(t, X(0), Z(-0.105 + i * 0.027)));
   x.strokeStyle = '#918d82'; x.lineWidth = 2; x.beginPath(); x.arc(X(0), Z(HOLE_Z), (SLOT_R + 0.012) * PX, 0, PI * 2); x.stroke();
@@ -83,7 +85,7 @@ function paintBase(x) {
 
 function paintCap(x) {
   x.imageSmoothingEnabled = true;
-  x.fillStyle = '#bfbbb0'; x.fillRect(0, 0, 100, 100);
+  x.fillStyle = '#b8b29f'; x.fillRect(0, 0, 100, 100);
   x.save(); x.translate(50, 50);
   [0, PI].forEach(r => {
     x.save(); x.rotate(r); x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, 47, -PI * 0.75, -PI * 0.25); x.closePath(); x.clip();
@@ -106,10 +108,11 @@ function build(P) {
   const pl = (c, o) => sm({ color: lin(c), roughness: 0.55, envMapIntensity: 0.5, ...o });
   const add = (g, m, p, x = 0, y = 0, z = 0) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.userData.noFix = 1; p.add(o); return o; };
   const group = new T.Group(), rig = grp(0, 0.1, 0, group), body = grp(0, -0.1, 0, rig);
-  const shell = tmat(T2(TW, TL, paintTop)), low = pl('#c4c0b5');
-  add(skin(T, 26, 72, (a, k) => {
+  const shell = tmat(T2(TW, TL, paintTop)), low = pl('#b3ab93');
+  add(skin(T, 48, 120, (a, k) => {
     const s = Math.sin(k * PI / 2), [ox, oz] = outline(-a), z = oz * s;
-    return [ox * s, RIM + (crest(z) - RIM) * (1 - s ** 2.7) ** 0.56, z];
+    const x = ox * s, k2 = (1 - s ** 3.4) ** 0.5;
+    return [x, RIM + (crest(z) - RIM - scoop(x, z)) * k2, z];
   }), shell, body);
   add(skin(T, 6, 72, (a, k) => {
     const [ox, oz] = outline(-a), f = 0.992 - 0.08 * k * k;
@@ -125,7 +128,7 @@ function build(P) {
   plate.rotateX(PI / 2);
   add(plate, tmat(T2(TW, TL, paintBase)), body, 0, FLOOR, 0);
   const foot = pl('#d8d2b8', { roughness: 0.35 });
-  [[-0.115, -0.265], [0.115, -0.265], [-0.105, 0.285], [0.105, 0.285]].forEach(([x, z]) => add(new T.CylinderGeometry(0.029, 0.027, 0.008, 24), foot, body, x, 0.003, z));
+  [[-0.135, -0.28], [0.135, -0.28], [-0.095, 0.283], [0.095, 0.283]].forEach(([x, z]) => add(new T.CylinderGeometry(0.029, 0.027, 0.008, 24), foot, body, x, 0.003, z));
   const steel = pl('#a9adb2', { roughness: 0.3, metalness: 0.75, envMapIntensity: 1.1 }), dark = pl('#3a3b3e');
   add(new T.CylinderGeometry(0.021, 0.021, 0.003, 20), dark, body, 0, 0.0055, 0.305);
   add(new T.CylinderGeometry(0.016, 0.016, 0.003, 20), steel, body, 0, 0.004, 0.305);
@@ -156,7 +159,7 @@ function build(P) {
     return add(lintG(97 + i * 31).rotateX(PI / 2), fluff, g);
   });
 
-  const cap = grp(0, FLOOR, HOLE_Z, body), capM = pl('#bfbbb0');
+  const cap = grp(0, FLOOR, HOLE_Z, body), capM = pl('#b8b29f');
   const face = new T.RingGeometry(CAP_IN, CAP_R, 56, 1), fu = face.attributes.uv;
   for (let i = 0; i < fu.count; i++) fu.setXY(i, 1 - fu.getX(i), 1 - fu.getY(i));
   add(face.rotateX(PI / 2), tmat(T2(100, 100, paintCap)), cap);
@@ -172,9 +175,7 @@ function build(P) {
   dirtT.encoding = T.sRGBEncoding;
   const dirt = add(new T.SphereGeometry(BALL_R * 1.004, 40, 28), sm({ map: dirtT, transparent: true, roughness: 1, envMapIntensity: 0.1 }), ball);
 
-  const wheel = add(new T.SphereGeometry(1, 28, 24), pl('#2d2e32', { roughness: 0.75 }), body, 0, 0.138, -0.2);
-  wheel.scale.set(0.029, 0.057, 0.06);
-  const wire = pl('#d8d5cb');
+  const wire = pl('#c2baa0');
   add(new T.CylinderGeometry(0.03, 0.038, 0.06, 18).rotateX(-PI / 2), wire, body, 0, 0.055, -0.385);
   const tail = add(new T.TubeGeometry(new T.CatmullRomCurve3([[0, 0.055, -0.38], [0.005, 0.055, -0.6], [0.04, 0.055, -0.85], [0.02, 0.055, -1.2], [-0.05, 0.055, -1.7]].map(p => new T.Vector3(...p))), 40, 0.026, 12), wire, body);
   tail.visible = false;

@@ -1954,6 +1954,7 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{tran
 <script src="net-sfx.js"></script>
 <script src="printer-design.js"></script>
 <script src="trash-design.js"></script>
+<script src="keyboard.js"></script>
 <script src="mouse.js"></script>
 <script>
 /* ---------- 多國語系（繁體中文／English）---------- */
@@ -2688,19 +2689,6 @@ bxF(.32,.25,.01,'#cfc49c',{nz:iecT},.7,1.42,-2.155,monG);bxF(.44,.22,.01,'#cfc49
 [-.848,-.472].forEach(x0=>cy(.02,.03,'#8a8e92',x0,1.42,-2.17,monG,'z',.02,6));
 function applyPic(){scrM.material.color.setScalar(Math.min(1.6,(.5+S.bri)*(.75+.5*S.con)));scr.style.filter=`brightness(${(.55+.9*S.bri).toFixed(2)}) contrast(${(.6+.8*S.con).toFixed(2)})`}
 // 鍵盤、滑鼠、延長線
-const kbT=T2(248,72,x=>{F(x,'#bfb48c',0,0,248,72);bevel(x,248,72,'#d9cfa8','#9c916c');const ux=10.5,uy=9.9,M=4,A='#efe6c6',D='#d6cca4';
- const key=(a,b,w=1,h=1,c=A)=>{const px=Math.round(M+a*ux),py=Math.round(M+b*uy),pw=Math.round(M+(a+w)*ux)-px-1,ph=Math.round(M+(b+h)*uy)-py-1;F(x,'#7f764f',px,py,pw,ph);F(x,c,px,py,pw,ph-2);F(x,'#fffaf0',px+1,py,pw-2,1);F(x,c===A?'#d8cfa8':'#bfb48c',px+1,py+ph-3,pw-2,1);if(c===A&&w<2)F(x,'#8f855f',px+2,py+2,2,2)};
- key(0,0,1,1,D);for(let i=0;i<4;i++){key(2+i,0,1,1,D);key(6.5+i,0,1,1,D);key(11+i,0,1,1,D)}[15.5,16.5,17.5].forEach(a=>key(a,0,1,1,D));
- const r=y=>1.4+y;
- for(let i=0;i<13;i++)key(i,r(0));key(13,r(0),2,1,D);
- key(0,r(1),1.5,1,D);for(let i=0;i<12;i++)key(1.5+i,r(1));key(13.5,r(1),1.5,1);
- key(0,r(2),1.75,1,D);for(let i=0;i<11;i++)key(1.75+i,r(2));key(12.75,r(2),2.25,1,D);
- key(0,r(3),2.25,1,D);for(let i=0;i<10;i++)key(2.25+i,r(3));key(12.25,r(3),2.75,1,D);
- [[0,1.25],[1.25,1.25],[2.5,1.25]].forEach(([a,w])=>key(a,r(4),w,1,D));key(3.75,r(4),6.25,1);[[10,1.25],[11.25,1.25],[12.5,1.25],[13.75,1.25]].forEach(([a,w])=>key(a,r(4),w,1,D));
- for(let c=0;c<3;c++){key(15.5+c,r(0),1,1,D);key(15.5+c,r(1),1,1,D)}key(16.5,r(3),1,1,D);for(let c=0;c<3;c++)key(15.5+c,r(4),1,1,D);
- for(let c=0;c<4;c++)key(19+c,r(0),1,1,D);for(let rr=1;rr<4;rr++)for(let c=0;c<3;c++)key(19+c,r(rr));key(22,r(1),1,2,D);key(22,r(3),1,2,D);key(19,r(4),2,1);key(21,r(4));
- F(x,'#3a3a3a',Math.round(M+19*ux),M+1,Math.round(4*ux)-1,7);[0,1,2].forEach(i=>F(x,i===0?'#7fdc6a':'#4a6a42',Math.round(M+19.5*ux+i*ux*1.2),M+3,4,2))});
-const kbG=grp(.5,0,1.95,scene);PT.kb=kbG;bx(3.2,.14,1.0,B2,0,.07,0,kbG);bx(3.0,.02,.85,tmat(kbT),0,.15,0,kbG);
 const mdLed=[],MLED=[['#ff3322','#3a1414'],['#33ff55','#143a1a'],['#33ff55','#143a1a'],['#33ff55','#143a1a'],['#ffaa22','#3a2a10']];
 const mdMap=[],mdSwap=(m,a,b)=>[].concat(m.material).forEach(q=>{if(q.map===a)mdMap.push([q,a,b])}),mdAlt=(m,k)=>{m.userData.mdm=k;m.userData.noFix=1;return m};
 const modemG=grp(-4.3,0,-.85,scene);PT.modem=modemG;{const D=modemG,C='#e3dcc8';bx(.95,.14,.68,C,0,.07,0,D);bx(.92,.08,.62,C,0,.17,-.02,D).rotation.x=3*PI/180;
@@ -2712,7 +2700,7 @@ const modemG=grp(-4.3,0,-.85,scene);PT.modem=modemG;{const D=modemG,C='#e3dcc8';
  const lbT=n=>T2(225,7.5,x=>{F(x,C,0,0,225,8);[['POWER',-.4],['9VAC',-.27],[n,-.05],['LINE',.18],['PHONE',.34]].forEach(([t,a])=>TX(x,t,112.5-a*250,6.6,7,'#2a2e34','center'))}),la=lbT('ETHERNET'),lb=new THREE.Mesh(new THREE.PlaneGeometry(.9,.03),tmat(la));mdSwap(lb,la,lbT('COM'));lb.position.set(0,.131,-.342);lb.rotation.y=PI;D.add(lb)}
 const stT=T2(71,17,x=>{F(x,'#e8e4da',0,0,71,17);bevel(x,71,17,'#f8f4ea','#c8c4ba');[20,34,48,62].forEach(a=>{F(x,'#c8c4ba',a-4,4,8,9);F(x,'#2a2a2a',a-2,6,1,3);F(x,'#2a2a2a',a+1,6,1,3);F(x,'#2a2a2a',a-1,10,2,1)});TX(x,'4',6,15,3,'#999')},false);
 const stripG=grp(-2.6,0,.8,scene);bxF(1.78,.16,.42,'#e8e4da',{py:stT},.19,.08,0,stripG);const stripLamp=bx(.18,.08,.14,linSet(new THREE.MeshStandardMaterial({color:0x5a2a22,roughness:.35})),-.55,.18,0,stripG);bx(.12,.1,.1,'#e8e4da',-.72,.08,0,stripG);
-const PDG={THREE,bx,bxF,cy,grp,sm,mat,tmat,T2},msG=MOUSE.build(PDG);msG.position.set(3.0,0,2.15);scene.add(msG);PT.ms=msG;const PRN=PRINTER_DESIGN.buildPrinter(PDG,{paperLoaded:false}),printerG=PRN.group;printerG.scale.setScalar(.6);printerG.position.set(-7.3,0,.3);printerG.rotation.y=PI/2;scene.add(printerG);PT.printer=printerG;
+const PDG={THREE,bx,bxF,cy,grp,sm,mat,tmat,T2},kbG=KEYBOARD.build(PDG),msG=MOUSE.build(PDG);kbG.position.set(.5,0,1.93);scene.add(kbG);PT.kb=kbG;msG.position.set(3.0,0,2.15);scene.add(msG);PT.ms=msG;const PRN=PRINTER_DESIGN.buildPrinter(PDG,{paperLoaded:false}),printerG=PRN.group;printerG.scale.setScalar(.6);printerG.position.set(-7.3,0,.3);printerG.rotation.y=PI/2;scene.add(printerG);PT.printer=printerG;
 const PBOX=PRINTER_DESIGN.buildPaperBox(PDG,{act:'pbox'});PBOX.group.position.set(-8.65,FY,.348);scene.add(PBOX.group);
 const feedM=sm({map:PRINTER_DESIGN.makeFeedTexture(PDG),roughness:.9,metalness:0,envMapIntensity:.15,side:THREE.DoubleSide});
 const feed=(()=>{printerG.updateMatrixWorld(true);const ex=printerG.localToWorld(PRN.paperExit.p.clone()),et=PRN.paperExit.t.clone().transformDirection(printerG.matrixWorld),w=PRN.paperExit.width*printerG.scale.x,sheetL=w*PRINTER_DESIGN.PAPER_RATIO,ty=FY+PBOX.getPaperTopY(.75),P=[V(ex.x,ex.y,0),V(ex.x+et.x*.18,ex.y+et.y*.18,0),V(-8.24,.09,0),V(-8.38,-.22,0),V(-8.43,-1.6,0),V(-8.45,-4.6,0),V(-8.48,ty+.52,0),V(-8.68,ty+.14,0),V(-9.02,ty+.014,0),V(-9.34,ty+.005,0)],c=new THREE.CatmullRomCurve3(P),n=96,L=c.getLength(),pos=[],uv=[],idx=[];
@@ -2978,8 +2966,8 @@ const CAB=[
  {id:'pcord',type:'acin',col:'#2a2a2a',r:.045,a:[stripG,V(-.2,.17,0),V(0,1,0)],rest:[scene,V(3.9,.07,2.3)],ex:()=>!!S.has.pcord},
  {id:'mpow',type:'wall',col:'#2a2a2a',r:.045,a:[monG,V(.6,.5,-1.9),V(0,-1,0)],rest:[scene,V(-1.35,.07,.75)],ex:()=>!!S.has.monitor},
  {id:'vgac',type:'vga',col:'#bfb48c',r:.045,a:[monG,V(-.4,.5,-1.9),V(0,-1,0)],rest:[scene,V(3.2,.07,.75)],ex:()=>!!S.has.monitor},
- {id:'kbc',type:'ps2',col:'#bfb48c',r:.03,pc:'#8a5cc8',a:[kbG,V(0,.08,-.5),V(0,0,-1)],rest:[scene,V(2.05,.07,1.05)],ex:()=>!!S.has.kb},
- {id:'msc',type:'ps2',col:'#d8d5cb',r:.026,pc:'#45b98c',a:[msG,V(0,.055,-.4),V(0,0,-1)],rest:[scene,V(3.15,.07,1.45)],ex:()=>!!S.has.ms},
+ {id:'kbc',type:'ps2',col:'#bfb48c',r:.03,pc:'#8a5cc8',a:[kbG,V(0,.09,-.57),V(0,0,-1)],rest:[scene,V(2.05,.07,1.05)],ex:()=>!!S.has.kb},
+ {id:'msc',type:'ps2',col:'#c2baa0',r:.026,pc:'#45b98c',a:[msG,V(0,.055,-.4),V(0,0,-1)],rest:[scene,V(3.15,.07,1.45)],ex:()=>!!S.has.ms},
  {id:'hddp',type:'molex',col:'#e8c030',r:.035,a:[caseG,V(-.3,3.42,-.95),V(0,-1,0)],rest:[caseG,V(-.45,.14,-.6)],inside:1,ex:()=>!!S.has.psu},
  {id:'cdp',type:'molex',col:'#e8c030',r:.035,a:[caseG,V(-.5,3.42,-1.15),V(0,-1,0)],rest:[caseG,V(-.5,.14,.1)],inside:1,ex:()=>!!S.has.psu},
  {id:'fddp',type:'berg',col:'#e8c030',r:.025,a:[caseG,V(-.1,3.42,-.85),V(0,-1,0)],rest:[caseG,V(-.15,.14,.3)],inside:1,ex:()=>!!S.has.psu},
@@ -3122,7 +3110,7 @@ const leftOpen=()=>facing(caseG,V(0,2,0),V(-1,0,0));
 const portVis=p=>p.inside?leftOpen():facing(p.o,p.p,p.n);
 const OBX=(o,c,s,en=()=>true)=>({o,mn:V(c[0]-s[0]/2,c[1]-s[1]/2,c[2]-s[2]/2),mx:V(c[0]+s[0]/2,c[1]+s[1]/2,c[2]+s[2]/2),en});
 const OUT=[OBX(caseG,[0,2.1,0],[1.82,4.24,4.32],()=>!!S.has.case),OBX(monG,[0,.06,0],[1.6,.12,1.3],()=>S.has.monitor),OBX(monG,[0,.245,0],[.7,.25,.6],()=>S.has.monitor),OBX(monG,[0,1.87,.35],[3.6,3.0,.72],()=>S.has.monitor),OBX(monG,[0,1.85,-.8],[2.8,2.3,1.6],()=>S.has.monitor),OBX(monG,[0,1.85,-1.85],[1.8,1.5,.6],()=>S.has.monitor),
- OBX(kbG,[0,.08,0],[3.2,.17,1.0],()=>S.has.kb),OBX(msG,[0,.1,0],[.46,.2,.76],()=>S.has.ms),OBX(stripG,[.19,.08,0],[1.78,.2,.42]),OBX(spkG,[-1.75,.77,-.55],[.8,1.5,.7],()=>S.has.spk),OBX(spkG,[2.95,.77,-.55],[.8,1.5,.7],()=>S.has.spk),OBX(modemG,[0,.1,0],[.95,.22,.68],()=>S.has.modem),OBX(printerG,[0,.45,0],[3.2,.9,2.4],()=>!!S.has.printer)];
+ OBX(kbG,[0,.11,0],[3.2,.22,1.14],()=>S.has.kb),OBX(msG,[0,.1,0],[.46,.2,.76],()=>S.has.ms),OBX(stripG,[.19,.08,0],[1.78,.2,.42]),OBX(spkG,[-1.75,.77,-.55],[.8,1.5,.7],()=>S.has.spk),OBX(spkG,[2.95,.77,-.55],[.8,1.5,.7],()=>S.has.spk),OBX(modemG,[0,.1,0],[.95,.22,.68],()=>S.has.modem),OBX(printerG,[0,.45,0],[3.2,.9,2.4],()=>!!S.has.printer)];
 const INS=[OBX(caseG,[0,3.78,-1.45],[1.7,.7,1.3],()=>!!S.has.psu),OBX(caseG,[0,3.46,1.2],[1.46,.42,1.9],()=>S.has.cdrom),OBX(caseG,[0,2.55,1.45],[1.0,.25,1.4],()=>S.has.fdd),OBX(caseG,[0,1.2,1.295],[1.0,.25,1.45],()=>S.has.hdd),
  OBX(caseG,[.42,1.88,-1.35],[.7,.1,1.25],()=>S.has.vga),OBX(caseG,[.42,1.58,-1.5],[.62,.08,1.0],()=>S.has.snd),OBX(caseG,[.42,1.28,-1.5],[.62,.08,1.0],()=>S.has.nic),OBX(caseG,[.55,2.7,-1.3],[.36,.62,.62],()=>S.has.fan),OBX(caseG,[.8,1.95,-.9],[.12,2.8,2.4],()=>!!S.has.mb)];
 const _l=V(0,0,0),_inv=new THREE.Matrix4();
@@ -3206,7 +3194,7 @@ const NODES={root:{n:'桌面'},
  idec:{n:'電源與 IDE 插座',p:'mb',o:caseG,c:[.65,2.05,.08],s:[.4,1.4,.5],v:[-1,.15,.3],z:1.3},
  mon:{n:'螢幕',p:'root',o:monG,c:[0,1.7,-.7],s:[3.6,3.4,3.0],v:[-.3,.22,1],en:()=>S.has.monitor},
  monb:{n:'螢幕背面',p:'mon',o:monG,c:[0,1.45,-1.95],s:[2.0,1.4,.6],v:[.35,.25,-1],z:1.1,en:()=>S.has.monitor},
- kb:{n:'鍵盤',p:'root',o:kbG,c:[0,.1,0],s:[3.2,.3,1.0],v:[0,1.1,1],en:()=>S.has.kb},
+ kb:{n:'鍵盤',p:'root',o:kbG,c:[0,.1,0],s:[3.2,.3,1.14],v:[0,1.1,1],en:()=>S.has.kb},
  ms:{n:'滑鼠',p:'root',o:msG,c:[0,.1,-.1],s:[.5,.3,.7],v:[0,.9,1],z:1.6,en:()=>S.has.ms},
  strip:{n:'延長線',p:'root',o:stripG,c:[.19,.1,0],s:[1.9,.3,.5],v:[0,1.1,1]},
  spkN:{n:'喇叭',p:'root',o:spkG,c:[2.95,.77,-.55],s:[1,1.6,.9],v:[-.15,.25,1],en:()=>S.has.spk},
