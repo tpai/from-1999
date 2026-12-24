@@ -3608,7 +3608,7 @@ function ieOpen(){const had=document.getElementById('w-ie'),w=win('ie','Internet
 function ieLoad(){const w=document.getElementById('w-ie');if(!w)return;const P=w.querySelector('.iep'),s=w.querySelector('.ies'),t=w.querySelector('.wt b'),n=++ieN;P.innerHTML='';P.scrollTop=0;t.textContent='Internet Exploder';
  s.textContent=LZ('正在開啟網頁 ','Opening page ')+IEU+'...';
  setTimeout(()=>{if(n!==ieN||!w.isConnected)return;const on=NET.st==='on';
-  if(on){P.innerHTML=kimoji();P.querySelector('form').onsubmit=e=>e.preventDefault();P.querySelector('input').onkeydown=e=>{if(e.key!=='Escape')e.stopPropagation()};t.textContent='奇檬站 - Internet Exploder'}
+  if(on){P.innerHTML=kimoji();P.querySelector('form').onsubmit=e=>{e.preventDefault();const i=P.querySelector('input'),q=i.value.trim();if(q)Object.assign(document.createElement('a'),{href:'https://tw.search.yahoo.com/search?p='+encodeURIComponent(q),target:'_blank',rel:'noopener'}).click();else i.focus({preventScroll:true})};P.querySelector('input').onkeydown=e=>{if(e.key!=='Escape')e.stopPropagation()};t.textContent='奇檬站 - Internet Exploder'}
   else P.innerHTML=`<div class="ieo"><h3>${LZ('無法顯示網頁','The page cannot be displayed')}</h3><p>${LZ('這台電腦還沒有連上網路。','This computer is not connected to the Internet.')}</p><button type="button" data-o="dial">${LZ('連線到 HiiNet','Connect To HiiNet')}</button></div>`;
   s.textContent=on?LZ('完成','Done'):LZ('找不到伺服器','Cannot find server')},NET.st==='on'&&is56()?1800:500)}
 function kimoji(){const A=window.NIGHT||{},D=new Date(),u=(t,c='')=>`<u${c?` class="${c}"`:''}>${t}</u>`,L=s=>s.split(' ').map(t=>/^[!~]/.test(t)?u(t.slice(1),t[0]==='!'?'n':'v'):u(t)).join(' '),
@@ -3616,7 +3616,7 @@ function kimoji(){const A=window.NIGHT||{},D=new Date(),u=(t,c='')=>`<u${c?` cla
  const cats=[['藝術文化','桌布 MP3 火星文'],['生活資訊','停電 跳電 借延長線'],['視聽娛樂','寫真 同人 神奇寶貨'],['商業金融','投資 求職 各憑本事'],['運動體育','桌球 武術 搬主機'],['電腦通訊','重灌 遊戲 ~系統不安全'],['教育學習','查榜 社團 抄同學'],['醫療保健','近視 駝背 滑鼠手'],['科學科技','散熱 天文 跳線科學'],['大眾媒體','日劇 廣播 各類謠言'],['地區地域','網咖 夜市 學校機房'],['社會人文','兒童 兩性 各類網友'],['圖書出版','活動 書店 組裝手冊'],['政治行政','班長 議題 里民大會'],['網路指南','下載 BBS 統一發票'],['休閒天地','旅遊 星座 布袋戲']];
  return`<div class="km"><div class="kmh"><div class="kml"><img src="${A.k_logo}" alt="奇檬站">${face()}</div><div class="kmn">${[['new','新奇'],['modern','摩登'],['my','我的'],['mail','信箱'],['member','會員'],['help','求助']].map(([a,t])=>`<div>${face(a)}${u(t)}</div>`).join('')}</div></div>
 <div class="kmt"><div>${u('奇檬筆記')}<br>${u('隨灌隨記')}</div>${u('2000 蟲蟲蟲蟲蟲蟲蟲蟲千禧籤')}<div>${u('有話慢說')}<br>${u('讓你當當機機')}</div></div>
-<form class="kmq"><input aria-label="搜尋" maxlength="40" autocomplete="off"><button class="bv" type="button">搜 尋</button>${u('說明')}</form>
+<form class="kmq"><input aria-label="搜尋" maxlength="40" autocomplete="off"><button class="bv" type="submit">搜 尋</button>${u('說明')}</form>
 <div class="kmw">${u('等待開機觀望濃 進度條小揚1%','v')}${u('他才18歲 已重灌51次電腦')}${u('當機感想日記','v')}</div>
 <div class="kmb"><div><div class="kmg"><div>【我的】${L('奇檬 ~信箱 書籤 通訊錄 行事曆 !筆記 !相簿 ~免錢網頁')}</div><div>【每日】${L('~新聞 股市 氣象 星座')}</div><div>【指南】${L('新奇 摩登 導覽 搜尋')}</div><div>【社群】${L('!聊天 ~家族 檬域 看板 工作')}</div><div>【服務】${L('訂報 賀卡 下載 笑壇')}</div><div>【頻道】${L('旅遊 健康')}</div><div>【通訊】${L('大哥大 B.B.Call')}</div></div>
 <ul class="kmc">${cats.map(([t,s])=>`<li>${u(t)}<div>${L(s)}</div></li>`).join('')}</ul>
