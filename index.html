@@ -127,8 +127,8 @@ body.setopen #bar{z-index:8}
 
 body.intro #bar{opacity:0;pointer-events:none}#bar{transition:opacity .6s}
 #crt{position:absolute;inset:0;z-index:5;display:none;background:radial-gradient(circle at 50% 40%,#2a333c,#0d1216);flex-direction:column;align-items:center;justify-content:center;gap:8px}
-#bez{background:var(--beige);padding:16px 20px 26px;border-radius:14px;box-shadow:inset 2px 2px 0 #efe6c6,inset -3px -3px 0 #a99d76,0 10px 30px rgba(0,0,0,.6);position:relative}
-#bez::after{content:"SAMSUNK SinkMaster 15";position:absolute;bottom:6px;left:0;right:0;text-align:center;font:12px VT323,monospace;color:#7d7357}
+#bez{background:#dcd7c6;padding:16px 20px 26px;border-radius:14px;box-shadow:inset 2px 2px 0 #f3efe2,inset -3px -3px 0 #aaa491,0 10px 30px rgba(0,0,0,.6);position:relative}
+#bez::after{content:"VueSonic E17";position:absolute;bottom:6px;left:0;right:0;text-align:center;font:12px VT323,monospace;color:#7d7357}
 #scr{position:relative;background:#000;overflow:hidden;border-radius:26px/34px;box-shadow:inset 0 0 40px rgba(0,0,0,.9);font-family:'PMingLiU','MingLiU','Noto Sans TC',sans-serif}
 #scr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:99;background:repeating-linear-gradient(rgba(0,0,0,.14) 0 1px,transparent 1px 2px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.45))}
 #scr.on{animation:co .45s ease-out}@keyframes co{0%{transform:scaleY(.01);filter:brightness(4)}60%{transform:scaleY(1);filter:brightness(1.6)}}
@@ -1984,6 +1984,7 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{tran
 <script src="net-sfx.js"></script>
 <script src="printer-design.js"></script>
 <script src="trash-design.js"></script>
+<script src="monitor.js"></script>
 <script src="keyboard.js"></script>
 <script src="mouse.js"></script>
 <script>
@@ -2698,25 +2699,15 @@ const spkFT=T2(28,48,x=>{F(x,'#d9cfa8',0,0,28,48);bevel(x,28,48,'#ece3c2','#b4a9
 const knob=grp(2.807,.23,-.19,spkG);cy(.07,.06,'#cfc59e',0,0,0,knob,'z',.07,16);bx(.016,.05,.02,'#7d7357',0,.035,.035,knob);bx(.22,.22,.14,new THREE.MeshBasicMaterial({visible:false}),0,0,.03,knob);knob.traverse(m=>m.userData.act='spkvol');const spkLed=cy(.03,.02,bmat('#334433'),3.15,.23,-.195,spkG,'z',.03,10);
 {const L=new THREE.CatmullRomCurve3([V(-1.75,.12,-.9),V(-1.6,.025,-1.3),V(-.4,.025,-2.95),V(1.6,.025,-2.95),V(2.8,.025,-1.3),V(2.95,.12,-.9)]);spkG.add(new THREE.Mesh(new THREE.TubeGeometry(L,48,.02,6,false),M('#d8ceaa')))}
 spkG.visible=false;
-const monG=grp(.6,0,-.7,scene);monG.userData.root='mon';PT.monitor=monG;
-const monT=T2(144,120,x=>{F(x,B2,0,0,144,120);bevel(x,144,120,'#ece3c2','#b4a983');F(x,'#ece3c2',1,1,142,1);TX(x,'SAMSUNK',14,113,7,'#7d7357');TX(x,'15"',62,113,5,'#a99d76');[[84,'-'],[89.6,'+'],[101.6,'-'],[107.2,'+']].forEach(([a,t])=>TX(x,t,a,118.5,4,'#7d7357','center'));x.fillStyle='#7d7357';x.beginPath();x.arc(78.4,109,1.4,0,PI*2);x.fill();[[0,-2.8],[0,2.8],[-2.8,0],[2.8,0]].forEach(([a,b])=>F(x,'#7d7357',78.4+a-.5,109+b-.5,1,1));x.strokeStyle='#7d7357';x.lineWidth=.8;x.beginPath();x.arc(96,109,2.2,0,PI*2);x.stroke();x.beginPath();x.arc(96,109,2.2,-PI/2,PI/2);x.fill()});
-const bezT=T2(124,96,x=>{F(x,'#cfc49c',0,0,124,96);F(x,'#b4a983',3,3,118,90);F(x,'#a3986f',4,4,116,88);F(x,'#111',5,5,114,86)});
-const mbkT=T2(72,60,x=>{F(x,'#cfc49c',0,0,72,60);for(let r=0;r<6;r++)F(x,'#a99d76',8,6+r*4,56,2);F(x,'#efe6c6',18,34,36,18);F(x,'#e8c030',21,37,7,6);F(x,'#222',24,38,1,4);TX(x,'CAUTION',40,41,4,'#333','center');TX(x,'HIGH VOLT',40,48,3.5,'#333','center')});
-const mtopT=T2(112,64,x=>{F(x,'#cfc49c',0,0,112,64);for(let r=0;r<8;r++)F(x,'#a99d76',14,6+r*6,84,2)},false);
-bx(1.6,.12,1.3,'#bfb48c',0,.06,0,monG);bx(.7,.25,.6,'#bfb48c',0,.245,0,monG);bxF(3.6,3.0,.7,B2,{pz:monT},0,1.87,.35,monG);bxF(2.8,2.3,1.6,'#cfc49c',{py:mtopT},0,1.85,-.8,monG);bxF(1.8,1.5,.6,'#cfc49c',{nz:mbkT},0,1.85,-1.85,monG);
-bxF(3.1,2.4,.02,'#cfc49c',{pz:bezT},0,1.98,.71,monG);
+const MON=MONITOR.build({THREE,bx,bxF,cy,mat,tmat,T2,bmat}),monG=MON.group,ledM=MON.led,mPwB=MON.power,mBtn=MON.buttons;monG.position.set(.6,0,-.7);scene.add(monG);monG.userData.root='mon';PT.monitor=monG;
 const scrC=document.createElement('canvas');scrC.width=128;scrC.height=96;const sx=scrC.getContext('2d');const scrT=new THREE.CanvasTexture(scrC);scrT.encoding=THREE.sRGBEncoding;scrT.magFilter=scrT.minFilter=THREE.NearestFilter;scrT.generateMipmaps=false;
-const scrM=new THREE.Mesh(new THREE.PlaneGeometry(2.85,2.15),new THREE.MeshBasicMaterial({map:scrT,toneMapped:false}));const scrL=new THREE.PointLight(0x5fd6cf,0,5.5,1.5);scrL.position.set(0,1.7,1.9);monG.add(scrL);scrM.position.set(0,1.98,.73);scrM.name='scr';scrM.userData.act='zoom';monG.add(scrM);
-const ledM=bx(.1,.06,.02,bmat('#334433'),1.45,.55,.71,monG);const pwT=T2(20,10,x=>{F(x,'#d6cca4',0,0,20,10);F(x,'#efe6c6',0,0,20,1);F(x,'#a99d76',0,9,20,1);x.strokeStyle='#6f6750';x.lineWidth=.9;x.beginPath();x.arc(10,5.3,2.6,-PI*.32,PI*1.32);x.stroke();F(x,'#6f6750',9.55,1.4,.9,3.4)}),mPwB=bxF(.2,.1,.03,'#d6cca4',{pz:pwT},1.2,.55,.71,monG);mPwB.userData.act='mpwr';bx(.3,.2,.08,new THREE.MeshBasicMaterial({visible:false}),1.2,.55,.74,monG).userData.act='mpwr';
-const mbtT=T2(12,8,x=>{F(x,'#e6dcb8',0,0,12,8);F(x,'#f6efd6',1,0,10,1);F(x,'#b9ae88',1,7,10,1);F(x,'#c9bf98',0,1,1,6);F(x,'#c9bf98',11,1,1,6)});[.37,.81].forEach(c0=>bx(.3,.12,.006,'#9c916c',c0,.645,.703,monG));
-const mBtn=[0,1,2,3].map(i=>{const b=bxF(.12,.075,.02,'#e3d9b5',{pz:mbtT},[.3,.44,.74,.88][i],.645,.708,monG);b.userData.act='mb'+i;bx(.13,.14,.06,new THREE.MeshBasicMaterial({visible:false}),[.3,.44,.74,.88][i],.645,.73,monG).userData.act='mb'+i;return b});
+const scrM=new THREE.Mesh(MONITOR.curve(THREE),new THREE.MeshBasicMaterial({map:scrT,toneMapped:false}));const scrL=new THREE.PointLight(0x5fd6cf,0,5.5,1.5);scrL.position.set(0,1.7,1.9);monG.add(scrL);scrM.position.set(0,1.98,MONITOR.GLASS_Z);scrM.name='scr';scrM.userData.act='zoom';monG.add(scrM);
 // 螢幕背面：IEC C14 電源插座（下緣兩角斜切、三支針）、DE-15 母座（D 形金屬殼、3 排 15 孔、兩顆六角螺柱）
-const iecT=T2(36,28,x=>{F(x,'#cfc49c',0,0,36,28);x.fillStyle='#2a2a2a';x.beginPath();x.moveTo(4,3);x.lineTo(32,3);x.lineTo(32,19);x.lineTo(26,25);x.lineTo(10,25);x.lineTo(4,19);x.closePath();x.fill();x.fillStyle='#0d0d0d';x.beginPath();x.moveTo(6,5);x.lineTo(30,5);x.lineTo(30,18);x.lineTo(25,23);x.lineTo(11,23);x.lineTo(6,18);x.closePath();x.fill();F(x,'#c9ced4',10,12,2,7);F(x,'#c9ced4',24,12,2,7);F(x,'#c9ced4',17,7,2,7);F(x,'#7d7357',1,26,1,1)}),
- dsubT=T2(48,24,x=>{F(x,'#cfc49c',0,0,48,24);x.fillStyle='#b8bcc0';x.beginPath();x.moveTo(8,3);x.lineTo(40,3);x.lineTo(37,21);x.lineTo(11,21);x.closePath();x.fill();x.fillStyle='#1f2f6e';x.beginPath();x.moveTo(10,5);x.lineTo(38,5);x.lineTo(35.6,19);x.lineTo(12.4,19);x.closePath();x.fill();
+const iecT=T2(36,28,x=>{F(x,'#b9b097',0,0,36,28);x.fillStyle='#2a2a2a';x.beginPath();x.moveTo(4,3);x.lineTo(32,3);x.lineTo(32,19);x.lineTo(26,25);x.lineTo(10,25);x.lineTo(4,19);x.closePath();x.fill();x.fillStyle='#0d0d0d';x.beginPath();x.moveTo(6,5);x.lineTo(30,5);x.lineTo(30,18);x.lineTo(25,23);x.lineTo(11,23);x.lineTo(6,18);x.closePath();x.fill();F(x,'#c9ced4',10,12,2,7);F(x,'#c9ced4',24,12,2,7);F(x,'#c9ced4',17,7,2,7);F(x,'#7d7357',1,26,1,1)}),
+ dsubT=T2(48,24,x=>{F(x,'#b9b097',0,0,48,24);x.fillStyle='#b8bcc0';x.beginPath();x.moveTo(8,3);x.lineTo(40,3);x.lineTo(37,21);x.lineTo(11,21);x.closePath();x.fill();x.fillStyle='#1f2f6e';x.beginPath();x.moveTo(10,5);x.lineTo(38,5);x.lineTo(35.6,19);x.lineTo(12.4,19);x.closePath();x.fill();
   for(let i=0;i<5;i++){F(x,'#05070d',14+i*4.5,7,1.6,1.6);F(x,'#05070d',16.2+i*4,11.2,1.6,1.6);F(x,'#05070d',15+i*4.2,15.4,1.6,1.6)}
   [[3.5,12],[44.5,12]].forEach(([a,b])=>{x.fillStyle='#8a8e92';x.beginPath();for(let k=0;k<6;k++){const t=k*PI/3;x.lineTo(a+2.6*Math.cos(t),b+2.6*Math.sin(t))}x.closePath();x.fill();x.fillStyle='#222';x.beginPath();x.arc(a,b,1,0,PI*2);x.fill()})});
-bxF(.32,.25,.01,'#cfc49c',{nz:iecT},.7,1.42,-2.155,monG);bxF(.44,.22,.01,'#cfc49c',{nz:dsubT},-.66,1.42,-2.155,monG);
-[-.848,-.472].forEach(x0=>cy(.02,.03,'#8a8e92',x0,1.42,-2.17,monG,'z',.02,6));
+{const[a,b,c]=MONITOR.PORTS.pow,[d,e,f]=MONITOR.PORTS.vga;[bxF(.32,.25,.012,'#b9b097',{nz:iecT},a,b,c+.003,monG),bxF(.44,.22,.012,'#b9b097',{nz:dsubT},d,e,f+.003,monG)].forEach(o=>o.userData.noFix=1);[-.188,.188].forEach(q=>cy(.02,.03,'#8a8e92',d+q,e,f-.01,monG,'z',.02,6))}
 function applyPic(){scrM.material.color.setScalar(Math.min(1.6,(.5+S.bri)*(.75+.5*S.con)));scr.style.filter=`brightness(${(.55+.9*S.bri).toFixed(2)}) contrast(${(.6+.8*S.con).toFixed(2)})`}
 // 鍵盤、滑鼠、延長線
 const mdLed=[],MLED=[['#ff3322','#3a1414'],['#33ff55','#143a1a'],['#33ff55','#143a1a'],['#33ff55','#143a1a'],['#ffaa22','#3a2a10']];
@@ -2975,8 +2966,8 @@ const PORTS=[
  {id:'p-fddpw',type:'berg',o:caseG,p:V(-.35,2.55,.7),n:V(0,0,-1),inside:1,en:()=>mounted('fdd')},
  {id:'p-fp',type:'fp',o:caseG,p:V(.71,.72,-.3),n:V(-1,0,0),inside:1,en:()=>!!S.has.mb},
  {id:'p-lineout',type:'mini',o:caseG,p:V(.42,1.535,-2.22),n:V(0,0,-1),en:()=>!!S.has.snd},{id:'p-linein',type:'mini',o:caseG,p:V(.52,1.535,-2.22),n:V(0,0,-1),en:()=>!!S.has.snd},{id:'p-mic',type:'mini',o:caseG,p:V(.62,1.535,-2.22),n:V(0,0,-1),en:()=>!!S.has.snd},
- {id:'p-mpw',type:'acin',o:monG,p:V(.7,1.42,-2.17),n:V(0,0,-1),en:()=>!!S.has.monitor},
- {id:'p-mvga',type:'vga',o:monG,p:V(-.66,1.42,-2.17),n:V(0,0,-1),en:()=>!!S.has.monitor},
+ {id:'p-mpw',type:'acin',o:monG,p:V(MONITOR.PORTS.pow[0],MONITOR.PORTS.pow[1],-1.872),n:V(0,0,-1),en:()=>!!S.has.monitor},
+ {id:'p-mvga',type:'vga',o:monG,p:V(MONITOR.PORTS.vga[0],MONITOR.PORTS.vga[1],-1.872),n:V(0,0,-1),en:()=>!!S.has.monitor},
  {id:'p-wall0',type:'wall',o:wallG,p:V(0,.17,.06),n:V(0,0,1),en:()=>true},
  {id:'p-wall1',type:'wall',o:wallG,p:V(0,-.13,.06),n:V(0,0,1),en:()=>true},
  {id:'p-com1',type:'com',o:caseG,p:V(.67,2.77,-2.2),n:V(0,0,-1),en:()=>!!S.has.mb},
@@ -3139,7 +3130,7 @@ function facing(o,p,n){return wd(o,n).dot(cam.position.clone().sub(wp(o,p)).norm
 const leftOpen=()=>facing(caseG,V(0,2,0),V(-1,0,0));
 const portVis=p=>p.inside?leftOpen():facing(p.o,p.p,p.n);
 const OBX=(o,c,s,en=()=>true)=>({o,mn:V(c[0]-s[0]/2,c[1]-s[1]/2,c[2]-s[2]/2),mx:V(c[0]+s[0]/2,c[1]+s[1]/2,c[2]+s[2]/2),en});
-const OUT=[OBX(caseG,[0,2.1,0],[1.82,4.24,4.32],()=>!!S.has.case),OBX(monG,[0,.06,0],[1.6,.12,1.3],()=>S.has.monitor),OBX(monG,[0,.245,0],[.7,.25,.6],()=>S.has.monitor),OBX(monG,[0,1.87,.35],[3.6,3.0,.72],()=>S.has.monitor),OBX(monG,[0,1.85,-.8],[2.8,2.3,1.6],()=>S.has.monitor),OBX(monG,[0,1.85,-1.85],[1.8,1.5,.6],()=>S.has.monitor),
+const OUT=[OBX(caseG,[0,2.1,0],[1.82,4.24,4.32],()=>!!S.has.case),OBX(monG,[0,.06,-.05],[2.2,.12,1.9],()=>S.has.monitor),OBX(monG,[0,.42,-.98],[2,.5,1.75],()=>S.has.monitor),OBX(monG,[0,1.85,.35],[3.6,3.1,.72],()=>S.has.monitor),OBX(monG,[0,1.8,-.55],[3.3,2.7,1.1],()=>S.has.monitor),OBX(monG,[0,1.61,-1.58],[2.8,2,.96],()=>S.has.monitor),
  OBX(kbG,[0,.11,0],[3.2,.22,1.14],()=>S.has.kb),OBX(msG,[0,.1,0],[.46,.2,.76],()=>S.has.ms),OBX(stripG,[.19,.08,0],[1.78,.2,.42]),OBX(spkG,[-1.75,.77,-.55],[.8,1.5,.7],()=>S.has.spk),OBX(spkG,[2.95,.77,-.55],[.8,1.5,.7],()=>S.has.spk),OBX(modemG,[0,.1,0],[.95,.22,.68],()=>S.has.modem),OBX(printerG,[0,.45,0],[3.2,.9,2.4],()=>!!S.has.printer)];
 const INS=[OBX(caseG,[0,3.78,-1.45],[1.7,.7,1.3],()=>!!S.has.psu),OBX(caseG,[0,3.46,1.2],[1.46,.42,1.9],()=>S.has.cdrom),OBX(caseG,[0,2.55,1.45],[1.0,.25,1.4],()=>S.has.fdd),OBX(caseG,[0,1.2,1.295],[1.0,.25,1.45],()=>S.has.hdd),
  OBX(caseG,[.42,1.88,-1.35],[.7,.1,1.25],()=>S.has.vga),OBX(caseG,[.42,1.58,-1.5],[.62,.08,1.0],()=>S.has.snd),OBX(caseG,[.42,1.28,-1.5],[.62,.08,1.0],()=>S.has.nic),OBX(caseG,[.55,2.7,-1.3],[.36,.62,.62],()=>S.has.fan),OBX(caseG,[.8,1.95,-.9],[.12,2.8,2.4],()=>!!S.has.mb)];
@@ -3223,7 +3214,7 @@ const NODES={root:{n:'桌面'},
  agp:{n:'擴充槽',p:'mb',o:caseG,c:[.45,1.6,-1.45],s:[.7,1.1,1.4],v:[-1,.45,-.1],z:1.05},
  idec:{n:'電源與 IDE 插座',p:'mb',o:caseG,c:[.65,2.05,.08],s:[.4,1.4,.5],v:[-1,.15,.3],z:1.3},
  mon:{n:'螢幕',p:'root',o:monG,c:[0,1.7,-.7],s:[3.6,3.4,3.0],v:[-.3,.22,1],en:()=>S.has.monitor},
- monb:{n:'螢幕背面',p:'mon',o:monG,c:[0,1.45,-1.95],s:[2.0,1.4,.6],v:[.35,.25,-1],z:1.1,en:()=>S.has.monitor},
+ monb:{n:'螢幕背面',p:'mon',o:monG,c:[0,1.4,-1.95],s:[2.5,2.4,.6],v:[.3,.06,-1],z:1.1,en:()=>S.has.monitor},
  kb:{n:'鍵盤',p:'root',o:kbG,c:[0,.1,0],s:[3.2,.3,1.14],v:[0,1.1,1],en:()=>S.has.kb},
  ms:{n:'滑鼠',p:'root',o:msG,c:[0,.1,-.1],s:[.5,.3,.7],v:[0,.9,1],z:1.6,en:()=>S.has.ms},
  strip:{n:'延長線',p:'root',o:stripG,c:[.19,.1,0],s:[1.9,.3,.5],v:[0,1.1,1]},
@@ -3249,6 +3240,7 @@ function fgCompute(){if(S.introFoc||S.leaving)return;const k=curN(),F=new Set();
  if(k!=='root'){const N=NODES[k],NB=nodeBox(k).expandByScalar(.08),NC=NB.getCenter(V(0,0,0)),VD=V(...N.v).normalize(),mx=Math.max(...N.s),b=new THREE.Box3(),c=V(0,0,0),z=V(0,0,0);
   N.o.traverse(m=>{if(!m.isMesh||m.userData.slot)return;b.setFromObject(m);if(b.isEmpty())return;b.getCenter(c);b.getSize(z);if(NB.containsPoint(c)||(NB.intersectsBox(b)&&Math.max(z.x,z.y,z.z)>1.4*mx&&c.clone().sub(NC).dot(VD)<0))F.add(m)});
   if((k==='mb'||k==='agp')&&S.has.vga)PT.vga.traverse(m=>{if(m.isMesh)F.add(m)});
+  if(k==='monb')monG.traverse(m=>{if(m.isMesh&&!m.userData.slot)F.add(m)});
   if(k==='phoneN')wallG.traverse(m=>{if(m.isMesh)F.add(m)});
   if((k==='front'||k==='case'||k==='bays')&&S.has.cdrom)cdTray.traverse(m=>{if(m.isMesh)F.add(m)});
   if(FULL.includes(k))caseG.traverse(m=>{if(m.isMesh&&!m.userData.slot)F.add(m)});
