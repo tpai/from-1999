@@ -3,7 +3,7 @@ const G = window.__G, D = window.DESK95, { S, LZ, esc, ico, WI, NET, PEER } = G,
 const APP = 'NSM Messenger', CUR = '1999-nsm-cur', MAX = 300;
 const pic = (k, src, alt) => { WI[k] = src ? `<image href="${src}" width="16" height="16" style="image-rendering:auto"/>` : WI[alt]; }, B = A.nsmArt || {};
 pic('nsm', B.app, 'net'); pic('nson', B.on, 'comp'); pic('nsaway', B.away, 'comp'); pic('nsbusy', B.busy, 'comp'); pic('nsoff', B.off, 'comp');
-pic('nsmail', B.mail, 'txt'); pic('nsup', B.up, 'txt'); pic('nspic', B.pic, 'bmp');
+pic('nsup', B.up, 'txt'); pic('nspic', B.pic, 'bmp');
 const STAT = { on: ['線上', 'Online'], busy: ['忙碌', 'Busy'], away: ['離開', 'Away'] }, UIK = '1999-nsm-ui';
 const MENUS = [
   ['file', '檔案(F)', 'File', [['st:on', '線上', 'Online'], ['st:busy', '忙碌', 'Busy'], ['st:away', '離開', 'Away'], 0, ['exit', '結束', 'Exit']]],
@@ -86,7 +86,7 @@ function draw() {
   }
   const row = on => f => `<button type="button" class="nsf"${on ? ` data-who="${esc(f.key)}" data-name="${esc(f.name)}"` : ' disabled'} title="${esc(f.name)}">${ico(on ? 'ns' + stat(f) : 'nsoff')}<span>${esc(f.name)}${on && stat(f) !== 'on' ? ` (${LZ(...STAT[stat(f)])})` : ''}</span></button>`;
   const group = (id, name, list, on) => `<button type="button" class="nsh${shut(id) ? ' shut' : ''}" data-shut="${id}" aria-expanded="${!shut(id)}">${ico('nsup')}<span>${name} (${list.length})</span></button>${shut(id) ? '' : list.map(row(on)).join('')}`;
-  L.innerHTML = `<button type="button" class="nsf nsmail" data-o="ie">${ico('nsmail')}<span>${LZ('沒有新的電子郵件', 'No new e-mail messages')}</span></button>${group('on', LZ('線上', 'Online'), N.on, 1)}${group('off', LZ('離線', 'Not Online'), off, 0)}`;
+  L.innerHTML = `${group('on', LZ('線上', 'Online'), N.on, 1)}${group('off', LZ('離線', 'Not Online'), off, 0)}`;
 }
 async function friend(title) {
   if (N.on.length < 2) return N.on[0] || null;
