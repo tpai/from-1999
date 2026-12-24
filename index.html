@@ -914,6 +914,37 @@ body.crtfull #bfull[aria-pressed="true"] {
 #scr .pts span{padding:1px 6px;border:1px solid;border-color:#808080 #fff #fff #808080;min-height:1.35em;white-space:nowrap;overflow:hidden}
 #scr .pts span:first-child{flex:1}
 #scr .pts span:last-child{width:calc(130px*var(--fs));box-sizing:border-box}
+#scr #dt>.nsw{width:calc(230px*var(--fs));min-width:0;height:min(calc(330px*var(--fs)),calc(100% - var(--taskbar-h,28px) - 4px))}
+#scr .nsw .wb{display:flex;flex-direction:column;gap:4px;overflow:hidden}
+#scr .nsm-me{display:flex;gap:8px;align-items:center;padding:4px;min-width:0}
+#scr .nsm-me .i{flex:none;width:32px;height:32px}
+#scr .nsm-me div{min-width:0}
+#scr .nsm-me b,#scr .nsm-me span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scr .nsl{flex:1;min-height:0;overflow:auto;background:#fff;border:1px solid;border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px #404040;padding:6px}
+#scr .nsl h5{margin:4px 0;font-size:inherit;color:#000080}
+#scr .nsl p{margin:4px 0 8px 8px;color:#606060}
+#scr .nsf{appearance:none;display:flex;align-items:center;gap:6px;width:100%;padding:2px 4px;border:0;border-radius:0;background:none;color:#000;font:inherit;text-align:left}
+#scr .nsf .i{flex:none;width:20px;height:20px}
+#scr .nsf span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scr .nsf:enabled:hover,#scr .nsf:focus-visible{background:#000080;color:#fff;outline:0}
+#scr .nsf:disabled{color:#707070}
+#scr .nse{padding:14px 8px;text-align:center}
+#scr .nse p{margin:0 0 12px;color:#000}
+#scr #dt>.nsx{width:min(calc(350px*var(--fs)),100%);max-width:100%;height:min(calc(310px*var(--fs)),calc(100% - var(--taskbar-h,28px) - 4px))}
+#scr .nsx .wb{display:flex;flex-direction:column;gap:4px;overflow:hidden}
+#scr .nst{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scr .nsg{flex:1;min-height:0;overflow:auto;background:#fff;border:1px solid;border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px #404040;padding:6px;user-select:text;-webkit-user-select:text;outline:0}
+#scr .nsg p{margin:0 0 6px}
+#scr .nsg b{display:block;font-weight:400;color:#606060}
+#scr .nsg span{display:block;padding-left:10px;overflow-wrap:anywhere;white-space:pre-wrap}
+#scr .nsg .me span{color:#000080}
+#scr .nsg .sys{color:#606060;overflow-wrap:anywhere}
+#scr .nsg div{margin:0 0 8px 10px}
+#scr .nsg img{display:block;width:176px;height:128px;margin:0 0 8px 10px;border:1px solid #808080}
+#scr .nsb .bv{display:inline-flex;align-items:center;gap:5px;padding:2px 8px}
+#scr .nsb .i{width:18px;height:18px}
+#scr .nsi{display:flex;gap:4px}
+#scr .nsi .bv{flex:none}
 #scr .iew{display:flex;flex-direction:column}
 #scr .iew .wb{flex:1;min-height:0;display:flex;flex-direction:column;gap:3px;padding:3px}
 #scr .iet{display:flex;gap:3px;flex-wrap:wrap}
@@ -3544,7 +3575,7 @@ function dosWin(){const had=document.getElementById('w-mdos'),w=win('mdos','M-DO
    if(c==='cls')L=[];else if(c==='ver')L.push('','Windoms 95. [Version 4.00.1111]','');else if(c==='dir')L.push('',' Volume in drive C is WINDOMS95',' Directory of C:\\WINDOMS','','COMMAND  COM','WIN      COM','SYSTEM       <DIR>','        3 file(s)','');else if(c)L.push('Bad command or file name','');draw()}}
  i.focus({preventScroll:true});return w}
 const SMENU=[['prog',0,'程式集','Programs','P'],['fav',1,'我的最愛','Favorites','A'],['doc',2,'文件','Documents','D'],['set',3,'設定','Settings','S'],['find',4,'尋找','Find','F'],['nf',5,'說明','Help','H'],['run',6,'執行','Run','R'],['shut',7,'關機','Shut Down','U']];
-const SSUB={prog:[['ie',10,'Internet Exploder','Internet Exploder'],['mdos',9,'M-DOS 終端','M-DOS Prompt'],['paint','paint','失意畫家','Sad Painter'],['play',15,'開始大逃亡','Start Button Panic']],fav:[['ie',10,'奇檬站','Kimoji']],doc:[['nf',-1,'（空的）','(Empty)']],set:[['nf',11,'控制台','Control Panel'],['prn',12,'印表機','Printers']],find:[['nf',4,'檔案或資料夾...','Files or Folders...'],['nf',14,'電腦...','Computer...']]};
+const SSUB={prog:[['ie',10,'Internet Exploder','Internet Exploder'],['mdos',9,'M-DOS 終端','M-DOS Prompt'],['paint','paint','失意畫家','Sad Painter'],['nsm','nsm','NSM Messenger','NSM Messenger'],['play',15,'開始大逃亡','Start Button Panic']],fav:[['ie',10,'奇檬站','Kimoji']],doc:[['nf',-1,'（空的）','(Empty)']],set:[['nf',11,'控制台','Control Panel'],['prn',12,'印表機','Printers']],find:[['nf',4,'檔案或資料夾...','Files or Folders...'],['nf',14,'電腦...','Computer...']]};
 const smi=(i,s)=>typeof i==='string'?`<i style="background-image:url(${window.D95A?.[i]||''});background-size:100% 100%"></i>`:i<0?'':`<i style="background-image:url(${window.W31A?.[s?'starts':'start']||''});background-position:${i%4/3*100}% ${(i>>2)/3*100}%"></i>`;
 function smSub(o,focus){const m=$('#sm');if(!m)return;const P=m.querySelector('.its'),had=P.querySelector(':scope>.smf');if(had&&had.dataset.k===o){if(focus)had.querySelector('button').focus({preventScroll:true});return}had?.remove();P.querySelectorAll('.sub').forEach(b=>b.classList.toggle('open',b.dataset.o===o));if(!o)return;
  const b=P.querySelector(`[data-o="${o}"]`),f=document.createElement('div');f.className='smf';f.dataset.k=o;f.innerHTML=SSUB[o].map(([k,i,zh,en])=>`<button data-o="${k}"${i<0?' aria-disabled="true" class="none"':''}>${smi(i,1)}<span>${LZ(zh,en)}</span></button>`).join('');P.appendChild(f);f.style.top=Math.max(0,Math.min(b.offsetTop-3,P.offsetHeight-f.offsetHeight))+'px';if(focus)f.firstChild.focus({preventScroll:true})}
@@ -3557,7 +3588,7 @@ function open(o){const nf=()=>{};// 沒有功能的項目：按了沒反應
  if(SSUB[o])return smSub(o,true);
  $('#sm')?.remove();
  if(o==='ie')return ieOpen();if(o==='dun')o='dial';if(o==='dial'||o==='hood'||o==='netst')return netOpen(o);
- if(o==='bin')return DESK95.binWin();if(o==='paint')return PAINT95.open();if(o.startsWith('df:'))return PAINT95.openFile(o.slice(3));
+ if(o==='bin')return DESK95.binWin();if(o==='paint')return PAINT95.open();if(o.startsWith('df:'))return PAINT95.openFile(o.slice(3));if(o==='nsm')return NSM.open();
  if(o==='comp')return win('comp','我的電腦',fg([['A','3.5 磁碟 (A:)','A'],['C','本機磁碟 (C:)','C'],...(S.has.cdrom?[['D','光碟機 (D:)','D']]:[])]));
  if(o==='prn')return win('prn','印表機',fg([['addp','新增印表機','addp'],...(S.has.printer&&conn('prc')==='p-lpt'?[['prt','EPSOM LX-800','nf']]:[])]));
  if(o==='addp')return msg('新增印表機','找不到可以新增的印表機。這台電腦只能接一台印表機。',false,'error');
@@ -3651,7 +3682,7 @@ function peerDraw(){const g=document.getElementById('nh-g');if(!g)return;const d
  if(!d)g.innerHTML=`<span class="emp">${LZ('目前找不到其他電腦。','No other computers were found.')}</span>`;
  document.getElementById('nh-c').textContent=d?LZ(`${d.count} 部電腦`,d.count===1?'1 computer':`${d.count} computers`):LZ('0 部電腦','0 computers');
  document.getElementById('nh-m').textContent=d?LZ('這台電腦：','This computer: ')+d.self:''}
-peerBeat();setInterval(()=>{if(document.getElementById('w-hood')&&!document.hidden||performance.now()-PEER.t>55000)peerBeat()},10000);
+peerBeat();setInterval(()=>{if((document.getElementById('w-hood')||document.getElementById('w-nsm'))&&!document.hidden||performance.now()-PEER.t>55000)peerBeat()},10000);
 addEventListener('pagehide',()=>{try{navigator.sendBeacon('/api/presence',new Blob([peerBody({leave:true})],{type:'application/json'}))}catch(_){}});addEventListener('pageshow',e=>{if(e.persisted)peerBeat()});
 function netProp(){const row=(a,b)=>`<tr><th>${a}</th><td>${b}</td></tr>`,k=is56(),on=k?mdCom():mdLan();
  return win('dprop',LZ('HiiNet 內容','HiiNet Properties'),`<div class="nh">${ico('hii')}<table class="nt">${row(LZ('連線方式','Connection'),k?LZ('56K 撥接','56K dial-up'):'ADSL')}${row(LZ('裝置','Device'),k?'USRoboticz Sportz 56K':S.has.nic?'REALFAKE RTL-8139(D)':LZ('未偵測到網路卡','No network card found'))}${row(k?LZ('序列線','Serial cable'):LZ('網路線','Network cable'),on?LZ('已連接','Connected'):LZ('未連接','Not connected'))}${k?row(LZ('電話號碼','Phone number'),NNUM):''}</table></div><div class="ok"><button class="bv" data-x>${LZ('確定','OK')}</button></div>`,'dlg')}
@@ -4439,7 +4470,7 @@ window.__G={win,msg,kbGate,NET,PEER,peerBeat,ren,renB,sfx,sfxStop,playCrash,rest
 </script>
 <script src="pen-glyphs.js"></script>
 <script src="play.js"></script>
-<script src="desk95-assets.js"></script><script src="desk95.js"></script><script src="paint95.js"></script>
+<script src="desk95-assets.js"></script><script src="desk95.js"></script><script src="paint95.js"></script><script src="nsm.js"></script>
 <script src="w31-assets.js"></script>
 <script src="w31-games.js"></script><script src="dr-hello.js"></script><script src="w31.js"></script>
 </body>
