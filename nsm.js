@@ -3,14 +3,13 @@ const G = window.__G, D = window.DESK95, { S, LZ, esc, ico, WI, NET, PEER } = G,
 const APP = 'NSM Messenger', CUR = '1999-nsm-cur', MAX = 300;
 const pic = (k, src, alt) => { WI[k] = src ? `<image href="${src}" width="16" height="16" style="image-rendering:auto"/>` : WI[alt]; }, B = A.nsmArt || {};
 pic('nsm', B.app, 'net'); pic('nson', B.on, 'comp'); pic('nsaway', B.away, 'comp'); pic('nsbusy', B.busy, 'comp'); pic('nsoff', B.off, 'comp');
-pic('nsmail', B.mail, 'txt'); pic('nsup', B.up, 'txt'); pic('nsdn', B.down, 'txt'); pic('nsfind', B.find, 'net'); pic('nsmsg', B.msg, 'txt'); pic('nspic', B.pic, 'bmp'); pic('nstel', B.tel, 'dun'); pic('nspaint', A.paint, 'bmp');
+pic('nsmail', B.mail, 'txt'); pic('nsup', B.up, 'txt'); pic('nspic', B.pic, 'bmp');
 const STAT = { on: ['線上', 'Online'], busy: ['忙碌', 'Busy'], away: ['離開', 'Away'] }, UIK = '1999-nsm-ui';
 const MENUS = [
   ['file', '檔案(F)', 'File', [['st:on', '線上', 'Online'], ['st:busy', '忙碌', 'Busy'], ['st:away', '離開', 'Away'], 0, ['exit', '結束', 'Exit']]],
   ['act', '動作(A)', 'Actions', [['msg', '傳送即時訊息...', 'Send an Instant Message...'], ['pic', '傳送圖片...', 'Send a Picture...'], ['tel', '撥打電話...', 'Make a Phone Call...']]],
   ['tool', '工具(T)', 'Tools', [['find', '網路上的芳鄰', 'Network Neighborhood'], ['paint', '失意畫家', 'Sad Painter']]],
   ['help', '說明(H)', 'Help', [['about', '關於 NSM Messenger', 'About NSM Messenger']]]];
-const WANT = [['find', 'nsfind', '尋找朋友', 'Find a Friend'], ['msg', 'nsmsg', '傳送即時訊息', 'Send an Instant Message'], ['pic', 'nspic', '傳送圖片', 'Send a Picture'], ['tel', 'nstel', '撥打電話', 'Make a Phone Call'], ['paint', 'nspaint', '用失意畫家畫圖', 'Draw in Sad Painter']];
 let V = { st: 'on', shut: [] };
 try { const v = JSON.parse(localStorage.getItem(UIK) || 'null'); if (v && STAT[v.st] && Array.isArray(v.shut)) V = v; } catch (_) {}
 const keepUi = () => { try { localStorage.setItem(UIK, JSON.stringify(V)); } catch (_) {} };
@@ -75,11 +74,8 @@ function draw() {
   me.querySelector('.nsm-av').innerHTML = ico(online() ? 'ns' + V.st : 'nsoff');
   me.querySelector('b').textContent = PEER.d ? PEER.d.self : LZ('訪客', 'Guest');
   me.querySelector('i').textContent = `(${{ on: LZ(...STAT[V.st]), nonet: LZ('尚未連線', 'Not connected'), err: LZ('無法登入', 'Cannot sign in') }[N.st] || LZ('正在登入...', 'Signing in...')})`;
-  w.querySelectorAll('[data-na="msg"],[data-na="pic"]').forEach(x => { x.disabled = !N.on.length; });
   const shut = k => V.shut.includes(k), P = PEER.d || { others: [] }, ks = new Set(N.on.map(f => keyOf(f.name, f.key)));
   const off = P.others.map((name, i) => ({ name, key: (P.keys || [])[i] || '' })).filter(f => !ks.has(keyOf(f.name, f.key)));
-  w.querySelector('.nsw-do').classList.toggle('shut', shut('do'));
-  w.querySelector('.nsw-do>button').setAttribute('aria-expanded', String(!shut('do')));
   const k = JSON.stringify([N.st, N.on, off, V.shut]);
   if (L.dataset.k === k) return;
   L.dataset.k = k;
@@ -127,7 +123,7 @@ addEventListener('pointerdown', e => { const w = main(); if (w && !e.target.clos
 function open() {
   const had = main(), w = G.win('nsm', APP, `<div class="ptm">${MENUS.map(([k, z, e]) => `<button type="button" data-nm="${k}">${LZ(z, e)}</button>`).join('')}</div>
 <div class="nsp"><div class="nsm-me"><button type="button" class="nsm-av" data-nm="st" aria-label="${LZ('變更狀態', 'Change status')}"></button><div><small>${LZ('我的狀態：', 'My Status:')}</small><p><b></b> <i></i></p></div></div><div class="nsline"></div>
-<div class="nsl"></div><div class="nsw-do"><button type="button" data-shut="do">${ico('nsdn')}<span>${LZ('我想要...', 'I want to...')}</span></button><div>${WANT.map(([a, i, z, e]) => `<button type="button" class="nsf" data-na="${a}">${ico(i)}<span>${LZ(z, e)}</span></button>`).join('')}</div></div></div>
+<div class="nsl"></div></div>
 <div class="nsad">${B.banner ? `<img src="${B.banner}" alt="NSM Messenger">` : 'NSM Messenger'}<div class="nsline"></div></div>`, 'nsw');
   if (!had) {
     w.dataset.noi18n = '';
