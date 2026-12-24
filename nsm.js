@@ -7,8 +7,7 @@ pic('nsup', B.up, 'txt'); pic('nspic', B.pic, 'bmp');
 const STAT = { on: ['線上', 'Online'], busy: ['忙碌', 'Busy'], away: ['離開', 'Away'] }, UIK = '1999-nsm-ui';
 const MENUS = [
   ['file', '檔案(F)', 'File', [['st:on', '線上', 'Online'], ['st:busy', '忙碌', 'Busy'], ['st:away', '離開', 'Away'], 0, ['exit', '結束', 'Exit']]],
-  ['act', '動作(A)', 'Actions', [['msg', '傳送即時訊息...', 'Send an Instant Message...'], ['pic', '傳送圖片...', 'Send a Picture...'], ['tel', '撥打電話...', 'Make a Phone Call...']]],
-  ['tool', '工具(T)', 'Tools', [['find', '網路上的芳鄰', 'Network Neighborhood'], ['paint', '失意畫家', 'Sad Painter']]],
+  ['act', '動作(A)', 'Actions', [['msg', '傳送即時訊息...', 'Send an Instant Message...'], ['pic', '傳送圖片...', 'Send a Picture...']]],
   ['help', '說明(H)', 'Help', [['about', '關於 NSM Messenger', 'About NSM Messenger']]]];
 let V = { st: 'on', shut: [] };
 try { const v = JSON.parse(localStorage.getItem(UIK) || 'null'); if (v && STAT[v.st] && Array.isArray(v.shut)) V = v; } catch (_) {}
@@ -97,10 +96,7 @@ async function friend(title) {
 async function act(a) {
   if (a.startsWith('st:')) return setStatus(a.slice(3));
   if (a === 'exit') { main().remove(); return G.save(); }
-  if (a === 'find') return G.openT('hood');
-  if (a === 'paint') return G.openT('paint');
   if (a === 'about') return G.msg(LZ('關於 NSM Messenger', 'About NSM Messenger'), 'Minisoft NSM Messenger<br>Windoms 95');
-  if (a === 'tel') return G.msg(LZ('撥打電話', 'Make a Phone Call'), NET.st === 'on' && S.mdm === '56k' ? LZ('電話線正在上網，沒辦法打電話。', 'The phone line is busy with the Internet connection.') : LZ('找不到話筒，沒辦法打電話。', 'No handset was found, so you cannot make a call.'), false, 'error');
   const title = a === 'msg' ? LZ('傳送即時訊息', 'Send an Instant Message') : LZ('傳送圖片', 'Send a Picture'), f = await friend(title);
   if (!f) return;
   const c = chat(f.name, f.key);
