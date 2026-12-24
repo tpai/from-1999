@@ -1986,6 +1986,7 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{tran
 <script src="trash-design.js"></script>
 <script src="monitor.js"></script>
 <script src="vga-plug.js"></script>
+<script src="cable-relief.js"></script>
 <script src="keyboard.js"></script>
 <script src="mouse.js"></script>
 <script>
@@ -2998,7 +2999,7 @@ const CAB=[
  {id:'spka',type:'mini',col:'#d8ceaa',r:.025,pc:'#3fa34d',a:[spkG,V(3.1,.35,-.92),V(0,0,-1)],rest:[scene,V(3.45,.07,-.15)],ex:()=>!!S.has.spk},
  {id:'spkp',type:'wall',col:'#2a2a2a',r:.035,a:[spkG,V(2.8,.15,-.92),V(0,0,-1)],rest:[scene,V(2.3,.07,-.25)],ex:()=>!!S.has.spk},
  {id:'scord',type:'wall',col:'#e8e4da',r:.045,a:[stripG,V(-.77,.08,0),V(-1,0,0)],rest:[scene,V(-3.7,.07,-.9)],ex:()=>true},
- {id:'mdp',type:'wall',pk:'adp',col:'#1c1c1e',r:.016,a:[modemG,V(-.27,.08,-.355),V(0,0,-1)],rest:[scene,V(-4.75,.07,-2.1)],ex:()=>!!S.has.modem},
+ {id:'mdp',type:'wall',pk:'adp',col:'#1c1c1e',r:.016,a:[modemG,V(-.27,.08,-.355),V(0,0,-1)],rest:[scene,V(-5.0,.07,-1.75)],ex:()=>!!S.has.modem},
  {id:'lan',type:'rj45',col:'#4a78a8',r:.018,a:[modemG,V(-.05,.08,-.455),V(0,0,-1)],rest:[scene,V(-4.3,.07,-2.15)],ex:()=>!!S.has.modem&&S.mdm==='adsl'},
  {id:'phone',type:'rj11',col:'#cfc9b8',r:.014,a:[phoneWallG,V(0,0,.12),V(0,0,1)],rest:[scene,V(-3.95,.07,-1.9)],ex:()=>true},
  {id:'mds',type:'com',col:'#dcd6c4',r:.02,a:[modemG,V(-.05,.08,-.355),V(0,0,-1)],rest:[scene,V(-4.3,.07,-2.15)],ex:()=>!!S.has.modem&&S.mdm==='56k'},
@@ -3154,6 +3155,11 @@ function mergeTubes(runs,r){const gs=runs.map(p=>new THREE.TubeGeometry(new THRE
  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);return g}
 const OKP={atx:/^p-atx$/,fan:/^p-fan$/,ideA:/^p-(hdd|cd)$/,ideB:/^p-(hdd|cd)$/,mpow:/^p-(strip|wall)/,scord:/^p-wall/,vgac:/^p-vga$/,kbc:/^p-kb$/,msc:/^p-ms$/,hddp:/^p-(hdd|cd)pw$/,cdp:/^p-(hdd|cd)pw$/,fddp:/^p-fddpw$/,fddc:/^p-fdd$/,fp:/^p-fp$/,spka:/^p-lineout$/,spkp:/^p-(strip|wall)/,mdp:/^p-(strip|wall)/,lan:/^p-nic-rj45$/,mds:/^p-com[12]$/,prp:/^p-(strip|wall)/,prc:/^p-lpt$/};
 const okConn=c=>!!c.port&&(MTW[c.id]?twConn(c):c.id==='pcord'?(S.pcEnd==='case'?/^p-(strip|wall)/.test(c.port):c.port==='p-acin'):!!OKP[c.id]&&OKP[c.id].test(c.port));
+const LANE={pcord:-3.145,prp:-3.05,mpow:-3.05,vgac:-3.05,prc:-2.96,kbc:-2.96,spkp:-2.96,msc:-2.89,spka:-2.89};
+const cabBelow=c=>c.inside||c.drag||c.rib?[]:CAB.slice(0,CAB.indexOf(c)).filter(q=>q.laid&&q.mesh.visible&&!q.inside&&!q.drag);
+const plugEnds=c=>{const L=[],add=(o,p,n,t)=>{if(o===caseG||o===monG)L.push([o,p,n,t])};if(c.port&&!c.drag){const P=PB[c.port];add(P.o,P.p,P.n,c.type)}const t=S.tw[c.id];if(MTW[c.id]&&t){const P=PB[t.at];add(P.o,P.p,P.n,P.type)}return L};
+const cabPlugs=c=>c.inside||c.drag||c.rib?[]:CAB.filter(q=>q!==c&&!q.inside&&q.ex()).flatMap(plugEnds);
+const plugBars=([o,p,n,t])=>{const[w,h,d]=PLUG[t],b=wp(o,p),N=wd(o,n),side=t==='lpt'||h>w?V(0,1,0):V(0,1,0).cross(N).normalize(),r=Math.min(w,h)/2,k=Math.max(w,h)/2-r+.001;return[d-r*.6,d*.45].map(z=>{const m=b.clone().addScaledVector(N,z);return CABLE_RELIEF.bar(m.clone().addScaledVector(side,-k),m.clone().addScaledVector(side,k),r,N)})};
 const _mb=new THREE.Box3();
 function ribTidy(c,A,T){const Al=caseG.worldToLocal(A.clone()),Tl=caseG.worldToLocal(T.clone()),out=[];let p,d,w;
  const push=(q,ww)=>{const v=q.clone();v._w=ww.clone();out.push(v)};
@@ -3173,10 +3179,10 @@ function netRoute(c,A,a1,T,t1){const y=c.r+.006,P=(x,h,z)=>V(x,h,z);
 function tidyPts(c,A,ad,T,pn){const i=CAB.indexOf(c),o=(i%6)*.07,a1=A.clone().addScaledVector(ad,.18),t1=T.clone().addScaledVector(pn,.18);let L;
  if(c.id==='phone'||c.id==='lan'||c.id==='mds'||c.id==='mdp'&&/^p-wall/.test(c.port||''))L=netRoute(c,A,a1,T,t1);
  else if(c.id==='atx'){const W=(x,y,z)=>caseG.localToWorld(V(x,y,z)),tl=caseG.worldToLocal(t1.clone());L=[A,a1,W(.36,3.2,-.55),W(.36,tl.y,-.55),W(.36,tl.y,tl.z),t1,T]}else if(c.inside){const lx=a1.x-o*.5;L=[A,a1,V(lx,a1.y,a1.z),V(lx,t1.y,a1.z),V(lx,t1.y,t1.z),t1,T]}
- else{const y=c.r+.01,zW=c.id==='prp'?-3.09:c.id==='prc'?-3:-2.98-o,bk=-.34,s0=ad.y>.5?V(a1.x,a1.y,a1.z+bk):a1,e0=pn.y>.5?V(t1.x,t1.y,t1.z+bk):t1;L=[A,a1];if(s0!==a1)L.push(s0);L.push(V(s0.x,y,s0.z));
+ else{const y=c.r+.01,zW=LANE[c.id]||-2.98,bk=-.34,s0=ad.y>.5?V(a1.x,a1.y,a1.z+bk):a1,e0=pn.y>.5?V(t1.x,t1.y,t1.z+bk):t1;L=[A,a1];if(s0!==a1)L.push(s0);L.push(V(s0.x,y,s0.z));
   const mb=S.has.monitor?_mb.setFromObject(monG):null;
-  if(mb&&s0.x>mb.min.x-.15&&s0.x<mb.max.x+.15&&s0.z>mb.max.z){const lane=(t1.x<(mb.min.x+mb.max.x)/2?mb.min.x-.55:mb.max.x+.3)+(t1.x<(mb.min.x+mb.max.x)/2?-o*.5:o*.5);L.push(V(lane,y,s0.z),V(lane,y,zW))}else L.push(V(s0.x,y,zW));
-  const sx=S.has.spk&&e0.z>-.2?c.port==='p-strip2'?-2.25:c.port==='p-strip3'?-1.26:e0.x:e0.x;L.push(V(sx,y,zW));if(sx!==e0.x)L.push(V(sx,y,.1));L.push(V(e0.x,y,e0.z));if(e0!==t1)L.push(e0);L.push(t1,T)}
+  if(mb&&s0.x>mb.min.x-.15&&s0.x<mb.max.x+(c.id==='msc'?.9:.15)&&s0.z>mb.max.z){const lane=(t1.x<(mb.min.x+mb.max.x)/2?mb.min.x-.55:mb.max.x+(c.id==='kbc'?.01:.085))+(t1.x<(mb.min.x+mb.max.x)/2?-o*.5:0);L.push(V(lane,y,s0.z),V(lane,y,zW))}else L.push(V(s0.x,y,zW));
+  const sx=c.port==='p-lpt'?e0.x-.46:S.has.spk&&e0.z>-.2?c.port==='p-strip2'?-2.25:c.port==='p-strip3'?-1.26:e0.x:e0.x;L.push(V(sx,y,zW));if(sx!==e0.x&&c.port!=='p-lpt')L.push(V(sx,y,.1));if(c.port==='p-lpt'){const cx=e0.x-.46;L.push(V(cx,y,e0.z),V(cx,t1.y-.55,e0.z),V(e0.x,t1.y-.12,e0.z))}else L.push(V(e0.x,y,e0.z));if(e0!==t1)L.push(e0);L.push(t1,T)}
  const out=[];for(let k=0;k<L.length-1;k++){const p=L[k],q=L[k+1],n=Math.max(1,Math.ceil(p.distanceTo(q)/.06));for(let j=0;j<n;j++)out.push(p.clone().lerp(q,j/n))}out.push(T.clone());
  const f=out.filter((v,k)=>k===0||v.distanceTo(out[k-1])>.004);for(let it=0;it<(c.pk2?14:3);it++)for(let k=2;k<f.length-2;k++)f[k]=f[k].clone().lerp(f[k-1].clone().add(f[k+1]).multiplyScalar(.5),.5);return f}
 function updCable(c){updCable0(c);if(c.id==='lan')lanEnd.visible=c.ex()&&!S.hideCab;if(MTW[c.id]&&!S.tw[c.id]){c.mesh.visible=c.fm.visible=c.plug.visible=c.plug2.visible=false;c.own=false;c.plugF=false;return}if(S.hideCab&&!c.drag)c.mesh.visible=c.fm.visible=c.plug.visible=false;if(c.mbPlug)c.mbPlug.visible=c.ex()&&!(S.hideCab&&!c.drag);
@@ -3192,12 +3198,12 @@ function updCable0(c){const ex=c.ex();c.mesh.visible=c.plug.visible=ex;c.fm.visi
  else{c.lr=null;const[w,h,d]=PLUG[pkOf(c)],lie=h>w*1.2||c.pk==='adp',lp=(S.tuck&&c.rest[0]===caseG&&TUCK[c.id]||c.rest[1]).clone();lp.y=(c.rest[0]===scene?0:.06)+(lie?w:h)/2+.004;P=wp(c.rest[0],lp);c.plug.position.copy(P);const ry=(c.rest[0]===caseG?caseG.rotation.y:0)+.3;c.plug.rotation.set(0,ry,lie?PI/2:0);const fw=V(Math.sin(ry),0,Math.cos(ry));tail=P.clone().addScaledVector(fw,-d/2);pn=fw.negate()}
  if(c.pk==='adp'){const q=c.plug.quaternion;pn=V(0,-1,0).applyQuaternion(q);tail=P.clone().addScaledVector(pn,PLUG.adp[1]/2+.03)}
  c.tailW=tail.clone();c.pnW=pn.clone();
- c.own=!!c.drag||(!!S.obox&&((FULL.includes(curN())&&(c.inside||(!!c.port&&PB[c.port].o===caseG)))||inSub(cabAO(c))||(!!c.port&&inSub(PO[c.port]))));c.fm.visible=!!S.cbox&&c.own;c.plugF=c.own&&(!!c.drag||S.cbox&&S.cbox.containsPoint(c.plug.position));const key=(c.drag?'d':'')+(okConn(c)?'t':'')+[A,tail].map(v=>v.toArray().map(n=>n.toFixed(3)).join()).join('|')+(c.inside?'':[caseAng.toFixed(3),monAng.toFixed(3),S.has.monitor,S.has.kb,S.has.ms].join())+(S.tuck&&c.inside?'T':'');
+ c.own=!!c.drag||(!!S.obox&&((FULL.includes(curN())&&(c.inside||(!!c.port&&PB[c.port].o===caseG)))||inSub(cabAO(c))||(!!c.port&&inSub(PO[c.port]))));c.fm.visible=!!S.cbox&&c.own;c.plugF=c.own&&(!!c.drag||S.cbox&&S.cbox.containsPoint(c.plug.position));const key=(c.drag?'d':'')+(okConn(c)?'t':'')+[A,tail].map(v=>v.toArray().map(n=>n.toFixed(3)).join()).join('|')+(c.inside?'':[caseAng.toFixed(3),monAng.toFixed(3),S.has.monitor,S.has.kb,S.has.ms].join())+(S.tuck&&c.inside?'T':'')+'|'+cabBelow(c).map(q=>q.id+q.ver).join()+'|'+cabPlugs(c).map(q=>q[3]+q[1].x+q[1].y).join();
  if(key!==c.key){c.key=key;c.fkey='';if(c.fmc){Object.values(c.fmc).forEach(g=>g.dispose());c.fmc={}}
  const d=A.distanceTo(tail),m1=A.clone().addScaledVector(ad,Math.min(.45,d*.3)),m3=tail.clone().addScaledVector(pn,Math.min(.5,d*.3)),mid=m1.clone().lerp(m3,.5);mid.y=Math.max(mid.y-d*.22,c.inside?.12:.05);
  let ctl=[A,m1,mid,m3,tail];if(!c.inside){const y=c.r+.005,a1=m1.clone().setY(Math.min(m1.y,y)),a2=m3.clone().setY(Math.min(m3.y,y)),q1=A.clone().addScaledVector(ad,Math.min(.25,d*.15)),q3=tail.clone().addScaledVector(pn,Math.min(.25,d*.15));
   if(A.y-y>.4)a1.lerp(A.clone().setY(y),.5);if(tail.y-y>.4)a2.lerp(tail.clone().setY(y),.5);ctl=[A,q1,a1,a1.clone().lerp(a2,.5).setY(y),a2,q3,tail].filter((v,i,L)=>i===0||v.distanceTo(L[i-1])>.02)}
- c.tidy=okConn(c);const raw=c.id==='scord'&&c.port?(()=>{const y0=c.r+.005,P1=A.clone().addScaledVector(ad,.3).setY(y0),P3=tail.clone().addScaledVector(pn,.16).setY(y0),P4=tail.clone().addScaledVector(pn,.16).setY(Math.max(y0+.05,tail.y-.2)),P5=tail.clone().addScaledVector(pn,.05);return new THREE.CatmullRomCurve3([A,P1,P1.clone().lerp(P3,.5),P3,P4,P5,tail],false,'centripetal').getPoints(64)})():c.tidy?(c.rib&&c.inside&&ribTidy(c,A,tail))||tidyPts(c,A,ad,tail,pn):c.lr?c.lr.pts:new THREE.CatmullRomCurve3(ctl).getPoints(48);if((!c.drag||!c.inside)&&!raw.rib)avoid(raw,c.inside?INS:OUT,c.r);const rw=S.tuck&&c.inside?sweepClear(c,raw):raw;c.mesh.geometry.dispose();c.mesh.geometry=cabGeo(c,[rw]);c.raw=rw}
+ c.tidy=okConn(c);const raw=c.id==='scord'&&c.port?(()=>{const y0=c.r+.005,P1=A.clone().addScaledVector(ad,.3).setY(y0),P3=tail.clone().addScaledVector(pn,.16).setY(y0),P4=tail.clone().addScaledVector(pn,.16).setY(Math.max(y0+.05,tail.y-.2)),P5=tail.clone().addScaledVector(pn,.05);return new THREE.CatmullRomCurve3([A,P1,P1.clone().lerp(P3,.5),P3,P4,P5,tail],false,'centripetal').getPoints(64)})():c.tidy?(c.rib&&c.inside&&ribTidy(c,A,tail))||tidyPts(c,A,ad,tail,pn):c.lr?c.lr.pts:new THREE.CatmullRomCurve3(ctl).getPoints(48);if((!c.drag||!c.inside)&&!raw.rib)avoid(raw,c.inside?INS:OUT,c.r);const free=!c.inside&&!c.drag&&!raw.rib,rw=S.tuck&&c.inside?sweepClear(c,raw):free?CABLE_RELIEF.resolve(raw,c.r,[...cabBelow(c).map(q=>q.laid),...cabPlugs(c).flatMap(plugBars)]):raw;c.laid=free?CABLE_RELIEF.lay(rw,c.r):null;c.ver=(c.ver||0)+1;c.mesh.geometry.dispose();c.mesh.geometry=cabGeo(c,[rw]);c.raw=rw}
  const fk=S.cbox&&c.own&&!c.drag?S.cbox.min.toArray().concat(S.cbox.max.toArray()).map(n=>n.toFixed(2)).join():c.drag?'d':'-';if(fk===c.fkey)return;c.fkey=fk;const raw=c.raw;c.fmc=c.fmc||{};
  if(fk==='-'){c.fm.geometry=c.fmc['-']||(c.fmc['-']=new THREE.BufferGeometry());return}if(c.fmc[fk]){c.fm.geometry=c.fmc[fk];return}
  let runs=[raw];if(S.cbox&&!c.drag){runs=[];let cur=[];raw.forEach((p,i)=>{if(S.cbox.containsPoint(p)){if(!cur.length&&i)cur.push(raw[i-1]);cur.push(p)}else{if(cur.length){cur.push(p);runs.push(cur)}cur=[]}});if(cur.length>1)runs.push(cur);runs=runs.filter(r=>r[0]===raw[0]||r[r.length-1]===raw[raw.length-1])}

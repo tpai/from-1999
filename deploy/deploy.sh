@@ -9,7 +9,7 @@ trap 'rm -rf "$OUT"' EXIT
 
 mkdir -p "$OUT/site"
 cp "$ROOT/index.html" "$OUT/site/index.html"
-for f in play.js night-assets.js net-sfx.js printer-design.js trash-design.js monitor.js vga-plug.js keyboard.js mouse.js pen-glyphs.js w31-assets.js w31-games.js dr-hello.js w31.js printer-sfx.js desk95-assets.js desk95.js paint95.js nsm.js; do
+for f in play.js night-assets.js net-sfx.js printer-design.js trash-design.js monitor.js vga-plug.js cable-relief.js keyboard.js mouse.js pen-glyphs.js w31-assets.js w31-games.js dr-hello.js w31.js printer-sfx.js desk95-assets.js desk95.js paint95.js nsm.js; do
   cp "$ROOT/$f" "$OUT/site/$f"
   h=$(shasum -a 256 "$ROOT/$f" | cut -c1-12)
   python3 - "$OUT/site/index.html" "$f" "$h" <<'PY'
