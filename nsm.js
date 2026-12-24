@@ -102,19 +102,8 @@ async function act(a) {
   const c = chat(f.name, f.key);
   if (a === 'pic') { const p = await D.pick(title, LZ('傳送', 'Send')); if (p) give(c, p); }
 }
-function closeMenu(w) { w.querySelectorAll('.ptd').forEach(d => d.remove()); w.querySelectorAll('.mon').forEach(b => b.classList.remove('mon', 'on')); }
-function menu(w, b, items) {
-  const was = b.classList.contains('mon'), wb = w.querySelector('.wb');
-  closeMenu(w);
-  if (was) return;
-  b.classList.add('mon', 'on');
-  const r = b.getBoundingClientRect(), q = wb.getBoundingClientRect(), z = q.width / wb.offsetWidth || 1, d = document.createElement('div');
-  d.className = 'ptd';
-  d.innerHTML = items.map(i => i ? `<button type="button" data-na="${i[0]}"${/^(msg|pic)$/.test(i[0]) && !N.on.length ? ' disabled' : ''}${i[0] === 'st:' + V.st ? ' class="ck"' : ''}>${LZ(i[1], i[2])}</button>` : '<hr>').join('');
-  wb.appendChild(d);
-  d.style.left = Math.max(0, Math.min((r.left - q.left) / z, wb.clientWidth - d.offsetWidth)) + 'px';
-  d.style.top = (r.bottom - q.top) / z + 'px';
-}
+const closeMenu = D.closeMenu;
+const menu = (w, b, items) => D.menu(w, b, items.map(i => i ? `<button type="button" data-na="${i[0]}"${/^(msg|pic)$/.test(i[0]) && !N.on.length ? ' disabled' : ''}${i[0] === 'st:' + V.st ? ' class="ck"' : ''}>${LZ(i[1], i[2])}</button>` : '<hr>').join(''));
 addEventListener('pointerdown', e => { const w = main(); if (w && !e.target.closest('.mon,.ptd')) closeMenu(w); }, true);
 function open() {
   const had = main(), w = G.win('nsm', APP, `<div class="ptm">${MENUS.map(([k, z, e]) => `<button type="button" data-nm="${k}">${LZ(z, e)}</button>`).join('')}</div>
@@ -127,7 +116,6 @@ function open() {
     const lo = document.getElementById('scr').classList.contains('lo');
     w.style.left = lo ? '376px' : '530px';
     w.style.top = lo ? '2px' : '16px';
-    w.querySelector('.wt b').insertAdjacentHTML('beforebegin', ico('nsm'));
     w.addEventListener('click', e => {
       const at = q => e.target.closest(q), f = at('[data-who]'), m = at('[data-nm]'), a = at('[data-na]'), h = at('[data-shut]');
       if (m) return menu(w, m, m.dataset.nm === 'st' ? MENUS[0][3].slice(0, 3) : MENUS.find(x => x[0] === m.dataset.nm)[3]);
@@ -154,7 +142,6 @@ function chat(name, key, quiet) {
   const w = c.w = G.win('nsc' + c.no, LZ(`${esc(name)} - 交談`, `${esc(name)} - Conversation`), `<div class="nsp"><div class="nst">${ico('nson')}<div><small>${LZ('收件者：', 'To:')}</small><b>${esc(name)}</b></div></div><div class="nsline"></div><div class="nsg" role="log" tabindex="0"></div><div class="nsb"><button type="button" class="nsf" data-ns="file">${ico('nspic')}<span>${LZ('傳送圖片', 'Send a Picture')}</span></button></div></div><form class="nsi"><input type="text" maxlength="${MAX}" aria-label="${LZ('訊息', 'Message')}"><button class="bv">${LZ('傳送', 'Send')}</button></form><div class="d9s"></div>`, 'nsx');
   w.dataset.noi18n = '';
   w.dataset.nsm = k;
-  w.querySelector('.wt b').insertAdjacentHTML('beforebegin', ico('nsm'));
   w.style.left = 40 + c.no * 22 % 110 + 'px';
   w.style.top = 24 + c.no * 22 % 88 + 'px';
   const i = w.querySelector('input');

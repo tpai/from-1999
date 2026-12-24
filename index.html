@@ -795,6 +795,7 @@ body.crtfull #bfull[aria-pressed="true"] {
   line-height: 1.2;
 }
 #scr .wt b { font-weight: 700; text-shadow: none; }
+#scr .wt > i, #scr .wt > .i { flex: none; width: 18px; height: 18px; image-rendering: auto; background-size: 400% 400%; }
 #scr .wbs { align-items: center; gap: 2px; }
 #scr .wbs .wx {
   position: relative;
@@ -864,9 +865,39 @@ body.crtfull #bfull[aria-pressed="true"] {
 @keyframes d9fl{0%{background:#000080;color:#fff}50%{background:#c0c0c0;color:#000}}
 @media (prefers-reduced-motion:reduce){#scr .tbw .bv.fl{animation:none;background:#000080;color:#fff}}
 #scr .bv:disabled{color:#808080;text-shadow:1px 1px #fff}
-#scr .d9b{display:flex;gap:4px;margin-bottom:4px}
 #scr .d9s{margin-top:3px;padding:2px 6px;border:1px solid;border-color:#808080 #fff #fff #808080;min-height:1.35em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#scr #w-bin .fg{max-height:260px;overflow:auto}
+#scr #dt>.d9w{width:min(calc(330px + 130px*var(--fs)),100%);height:min(calc(230px + 80px*var(--fs)),calc(100% - var(--taskbar-h,28px) - 4px))}
+#scr .d9w .wb{position:relative;display:flex;flex-direction:column;padding:2px;overflow:hidden}
+#scr .d9t{flex:1;min-height:0;overflow:scroll auto;background:#fff;border:1px solid;border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px #404040}
+@supports selector(::-webkit-scrollbar){#scr .dt .d9t{scrollbar-color:auto}}
+#scr .d9t::-webkit-scrollbar-button{display:none}
+#scr .d9t::-webkit-scrollbar-button:start:decrement,#scr .d9t::-webkit-scrollbar-button:end:increment{display:block;width:16px;height:16px;background:#c0c0c0 center/16px 16px no-repeat}
+#scr .d9t::-webkit-scrollbar-button:horizontal:start:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 4v8L6 8z'/%3E%3C/svg%3E")}
+#scr .d9t::-webkit-scrollbar-button:horizontal:end:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 4v8l4-4z'/%3E%3C/svg%3E")}
+#scr .d9t::-webkit-scrollbar-button:vertical:start:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 10h8L8 6z'/%3E%3C/svg%3E")}
+#scr .d9t::-webkit-scrollbar-button:vertical:end:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6h8l-4 4z'/%3E%3C/svg%3E")}
+#scr .d9h,#scr .d9r{display:grid;--c:calc(1px*var(--fs));grid-template-columns:calc(150*var(--c)) calc(160*var(--c)) calc(160*var(--c)) calc(110*var(--c)) calc(108*var(--c)) minmax(0,1fr);min-width:calc(688*var(--c));width:100%}
+#scr .d9h{position:sticky;top:0;z-index:1;background:#c0c0c0}
+#scr .d9h button,#scr .d9h i{appearance:none;min-width:0;box-sizing:border-box;padding:3px 8px;border:1px solid;border-color:#fff #404040 #404040 #fff;border-radius:0;background:#c0c0c0;box-shadow:inset -1px -1px #808080;color:#000;font:inherit;text-align:left}
+#scr .d9h button:active{border-color:#808080;box-shadow:none}
+#scr .d9h button:focus-visible{outline:1px dotted #000;outline-offset:-4px}
+#scr .d9h button{display:flex;align-items:center;gap:6px}
+#scr .d9h [data-dir]::after{content:"";flex:none;border:4px solid transparent;border-bottom:5px solid #808080;border-top:0}
+#scr .d9h [data-dir="-1"]::after{border-top:5px solid #808080;border-bottom:0}
+#scr .d9t em{font-style:normal;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scr .d9r{appearance:none;padding:0;border:0;border-radius:0;background:none;color:#000;font:inherit;text-align:left;outline:0}
+#scr .d9r span{display:flex;align-items:center;gap:4px;min-width:0;padding:1px 6px 1px 8px}
+#scr .d9r span:first-child{padding-left:3px}
+#scr .d9r span:nth-child(5),#scr .d9h button:nth-child(5){justify-content:flex-end}
+#scr .d9r .i{flex:none;width:18px;height:18px}
+#scr .d9r span:first-child em{padding:1px 3px}
+#scr .d9r[aria-pressed="true"] span:first-child em{background:#000080;color:#fff}
+#scr .d9r:focus-visible span:first-child em{outline:1px dotted #808080}
+#scr .d9st{position:relative;flex:none;display:flex;gap:2px;margin-top:2px}
+#scr .d9st span{padding:1px 6px;border:1px solid;border-color:#808080 #fff #fff #808080;min-height:1.35em;white-space:nowrap;overflow:hidden}
+#scr .d9st span:first-child{flex:1}
+#scr .d9st span:last-child{width:calc(110px*var(--fs));box-sizing:border-box;padding-right:18px}
+#scr .d9st::after{content:"";position:absolute;right:1px;bottom:1px;width:13px;height:13px;background:repeating-linear-gradient(135deg,#fff 0 1px,#808080 1px 3px,#c0c0c0 3px 4px);clip-path:polygon(100% 0,100% 100%,0 100%)}
 #scr .fi[aria-pressed="true"] span{background:#000080;color:#fff}
 #scr .fi span{overflow-wrap:anywhere}
 #scr #dt>.d9dlg{max-width:min(460px,calc(100% - 12px))}
@@ -918,9 +949,8 @@ body.crtfull #bfull[aria-pressed="true"] {
 #scr .pts span:first-child{flex:1}
 #scr .pts span:last-child{width:calc(130px*var(--fs));box-sizing:border-box}
 #scr #dt>.nsw{width:min(calc(200px + 56px*var(--fs)),100%);min-width:0;height:min(calc(250px + 210px*var(--fs)),calc(100% - var(--taskbar-h,28px) - 4px))}
-#scr .nsw .wt>.i,#scr .nsx .wt>.i{flex:none;width:18px;height:18px}
 #scr .nsw .wb{position:relative;display:flex;flex-direction:column;padding:2px;overflow:hidden}
-#scr .nsw .ptd .ck::before{content:"●";position:absolute;margin-left:-15px;font-size:.7em;line-height:1.9}
+#scr .nsw .ptd .ck::before,#scr .d9w .ptd .ck::before{content:"●";position:absolute;margin-left:-15px;font-size:.7em;line-height:1.9}
 #scr .nsp{display:flex;flex-direction:column;flex:1;min-height:0;box-sizing:border-box;padding:4px;background:#1a3fa8}
 #scr .nsm-me,#scr .nst{display:flex;align-items:center;gap:6px;flex:none;padding:5px 8px 3px 4px;background:#fff;border-radius:7px 7px 0 0;min-width:0}
 #scr .nsm-av{appearance:none;flex:none;display:flex;align-items:center;gap:3px;padding:0;border:0;border-radius:0;background:none;color:#000}
@@ -3564,12 +3594,12 @@ const TBI={comp:'comp',hood:'net',ie:'ie',bin:'bin',dial:'dun',dialing:'dun',dpr
 function tbIco(w){const id=w.id.slice(2);if(id==='paint')return smi('paint',1);if(id==='mdos')return smi(9,1);if(/^nsc\d/.test(id))return ico('nsm');const d=/^f([A-Z]):$/.exec(id),k=d?d[1]:/^f[A-Z]:/.test(id)?'fold':TBI[id]||'txt';return ico(WI[k]?k:'fold')}
 function tbu(){const b=$('#tbw');if(!b)return;const ws=[...document.querySelectorAll('#dt > .w:not(.dlg)')];let top=null,z=-1;ws.forEach(w=>{const k=+w.style.zIndex||0;if(!w.classList.contains('min')&&k>z){z=k;top=w}});if(top&&top.classList.contains('fl'))top.classList.remove('fl');
  const tt=w=>w.querySelector('.wt b')?.textContent||'',sig=ws.map(w=>w.id+(w.classList.contains('min')?'_':'')+(w===top?'*':'')+(w.classList.contains('fl')?'!':'')+tt(w)).join('|');if(b.dataset.sig===sig)return;b.dataset.sig=sig;
- b.innerHTML=ws.map(w=>`<button class="bv${w===top?' on':''}${w.classList.contains('min')?' mn':''}${w.classList.contains('fl')?' fl':''}" data-tw="${w.id}" aria-pressed="${w===top}" title="${esc(tt(w))}">${tbIco(w)}<span>${esc(tt(w))}</span></button>`).join('')}
+ b.innerHTML=ws.map(w=>`<button class="bv${w===top?' on':''}${w.classList.contains('min')?' mn':''}${w.classList.contains('fl')?' fl':''}" data-tw="${w.id}" aria-pressed="${w===top}" title="${esc(tt(w))}">${w.querySelector('.wt>.i,.wt>i')?.outerHTML||tbIco(w)}<span>${esc(tt(w))}</span></button>`).join('')}
 function clk(){const c=$('#clk');if(c){const d=new Date();c.textContent=`${d.getHours()<12?'上午':'下午'} ${String(d.getHours()%12||12).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}}
 function maxClr(b){b.style.zoom='';b.style.width='';b.style.height='';const c=b.firstElementChild;if(c&&b.closest('.barw')){c.style.width='';c.style.margin=''}}
 function fitMax(w){if(!w||!w.classList.contains('max'))return;const b=w.querySelector('.wb');if(b)maxClr(b)}
 function maxTog(w,on=!w.classList.contains('max')){w.classList.toggle('max',on);const bt=w.querySelector('[data-mx]');if(bt)bt.setAttribute('aria-label',on?'還原':'最大化');if(on)w.style.zIndex=++zt;else{const b=w.querySelector('.wb');if(b)maxClr(b)}requestAnimationFrame(()=>{fitMax(w);if(!on)fitWin(w)})}
-function win(id,title,body,cls=''){let w=document.getElementById('w-'+id);if(w){w.classList.remove('min');w.style.zIndex=++zt;return w}w=document.createElement('div');w.className='w '+cls;w.id='w-'+id;w.style.zIndex=++zt;if(!cls){w.style.left=(16+wc*6)%40+'%';w.style.top=(6+wc*6)%30+'%';wc++}wro.observe(w);w.innerHTML=`<div class="wt"><b>${title}</b><span class="wbs">${/\bdlg\b/.test(cls)?'':'<button class="bv wx" data-mn aria-label="最小化">_</button>'+(/\bbig\b/.test(cls)?'':'<button class="bv wx" data-mx aria-label="最大化">□</button>')}<button class="bv wx" data-x aria-label="關閉">×</button></span></div><div class="wb">${body}</div>`;$('#dt').appendChild(w);return w}
+function win(id,title,body,cls=''){let w=document.getElementById('w-'+id);if(w){w.classList.remove('min');w.style.zIndex=++zt;return w}w=document.createElement('div');w.className='w '+cls;w.id='w-'+id;w.style.zIndex=++zt;if(!cls){w.style.left=(16+wc*6)%40+'%';w.style.top=(6+wc*6)%30+'%';wc++}wro.observe(w);w.innerHTML=`<div class="wt"><b>${title}</b><span class="wbs">${/\bdlg\b/.test(cls)?'':'<button class="bv wx" data-mn aria-label="最小化">_</button>'+(/\bbig\b/.test(cls)?'':'<button class="bv wx" data-mx aria-label="最大化">□</button>')}<button class="bv wx" data-x aria-label="關閉">×</button></span></div><div class="wb">${body}</div>`;if(!/\bdlg\b/.test(cls)||TBI[id])w.querySelector('.wt').insertAdjacentHTML('afterbegin',tbIco(w));$('#dt').appendChild(w);return w}
 function msg(t,x,block,kind){dlgSfx(kind||(block?'stop':'info'));const w=win('m'+(++wc),t,`<div class="mg"><span class="mi">!</span><p>${x}</p></div>${block?'':'<div class="ok"><button class="bv" data-x>確定</button></div>'}`,'dlg');if(block){const b=document.createElement('div');b.className='blk';w.before(b);w.querySelector('[data-x]').remove()}return w}
 const fg=a=>`<div class="fg">${a.map(([k,n,o])=>`<button class="fi" data-o="${o}">${ico(k)}<span>${n}</span></button>`).join('')}</div>`;
 const note=(id,t,x)=>win(id,t+' - 記事本',`<pre class="np">${esc(x)}</pre>`);

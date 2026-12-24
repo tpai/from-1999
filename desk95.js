@@ -59,13 +59,13 @@ function update(id, u) {
 function toss(id) {
   const f = get(id);
   if (!f) return;
-  change(() => { D.files = D.files.filter(x => x !== f); D.bin.push(f); D.order = D.order.filter(k => k !== 'df:' + id); });
+  change(() => { D.files = D.files.filter(x => x !== f); D.bin.push({ ...f, at: Date.now() }); D.order = D.order.filter(k => k !== 'df:' + id); });
   icons();
   binDraw();
 }
 function restore(ids) {
   change(() => {
-    for (const f of D.bin.filter(x => ids.has(x.id))) { f.name = unique(f.name); D.files.push(f); }
+    for (const f of D.bin.filter(x => ids.has(x.id))) { f.name = unique(f.name); delete f.at; D.files.push(f); }
     D.bin = D.bin.filter(x => !ids.has(x.id));
   });
   icons();
@@ -215,35 +215,112 @@ function pick(title, ok) {
   });
 }
 
+function closeMenu(w) { w.querySelectorAll('.ptd').forEach(d => d.remove()); w.querySelectorAll('.mon').forEach(b => b.classList.remove('mon', 'on')); }
+function menu(w, b, html) {
+  const was = b.classList.contains('mon'), wb = w.querySelector('.wb');
+  closeMenu(w);
+  if (was) return;
+  b.classList.add('mon', 'on');
+  const r = b.getBoundingClientRect(), q = wb.getBoundingClientRect(), z = q.width / wb.offsetWidth || 1, d = document.createElement('div');
+  d.className = 'ptd';
+  d.innerHTML = html;
+  wb.appendChild(d);
+  d.style.left = Math.max(0, Math.min((r.left - q.left) / z, wb.clientWidth - d.offsetWidth)) + 'px';
+  d.style.top = (r.bottom - q.top) / z + 'px';
+}
+
+const size = f => { const b = f.u.slice(f.u.indexOf(',') + 1); return b.length / 4 * 3 - (b.endsWith('==') ? 2 : b.endsWith('=') ? 1 : 0); };
+const bytes = n => n < 1024 ? LZ(`${n} 個位元組`, `${n} bytes`) : n < 1048576 ? `${Math.ceil(n / 1024)}KB` : `${(n / 1048576).toFixed(1)}MB`;
+const when = t => {
+  if (!Number.isFinite(t)) return '';
+  const d = new Date(t), h = d.getHours(), c = `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`;
+  return LZ(`1999/${d.getMonth() + 1}/${d.getDate()} ${h < 12 ? '上午' : '下午'} ${c}`, `${d.getMonth() + 1}/${d.getDate()}/99 ${c} ${h < 12 ? 'AM' : 'PM'}`);
+};
+const COLS = [
+  ['name', '名稱', 'Name', f => f.name, f => f.name.toLowerCase()],
+  ['from', '原始位置', 'Original Location', () => LZ('C:\\WINDOMS\\桌面', 'C:\\WINDOMS\\Desktop'), () => 0],
+  ['at', '刪除日期', 'Date Deleted', f => when(f.at), f => f.at || 0],
+  ['type', '類型', 'Type', () => LZ('點陣圖影像', 'Bitmap Image'), () => 0],
+  ['size', '大小', 'Size', f => bytes(size(f)), size]];
+const BINM = [
+  ['file', '檔案(F)', 'File', [['empty', '清空資源回收筒', 'Empty Recycle Bin'], 0, ['back', '還原', 'Restore'], ['del', '刪除', 'Delete'], 0, ['close', '關閉', 'Close']]],
+  ['edit', '編輯(E)', 'Edit', [['all', '全選', 'Select All'], ['flip', '反向選擇', 'Invert Selection']]],
+  ['view', '檢視(V)', 'View', COLS.map(([k, z, e]) => ['by:' + k, `依${z}排列`, `by ${e}`])],
+  ['help', '說明(H)', 'Help', [['about', '關於資源回收筒', 'About Recycle Bin']]]];
+let sort = ['name', 1], last = null;
+const binWinEl = () => document.getElementById('w-bin');
+function binList() {
+  const key = COLS.find(c => c[0] === sort[0])[4], cmp = (a, b) => typeof a === 'string' ? a.localeCompare(b, 'zh-Hant') : a - b;
+  return D.bin.slice().sort((a, b) => cmp(key(a), key(b)) * sort[1]);
+}
+function sortBy(k) { sort = [k, sort[0] === k ? -sort[1] : 1]; binDraw(); }
 function binDraw() {
-  const w = document.getElementById('w-bin');
+  const w = binWinEl();
   if (!w) return;
   picked = new Set([...picked].filter(id => D.bin.some(f => f.id === id)));
-  w.querySelector('.fg').innerHTML = D.bin.length ? D.bin.map(f => `<button class="fi" data-b="${f.id}" aria-pressed="${picked.has(f.id)}">${ico('dbmp')}<span>${esc(f.name)}</span></button>`).join('') : `<span class="emp">${LZ('資源回收筒是空的。', 'The Recycle Bin is empty.')}</span>`;
-  w.querySelector('[data-bin="empty"]').disabled = !D.bin.length;
-  w.querySelector('[data-bin="back"]').disabled = !picked.size;
-  w.querySelector('.d9s').textContent = LZ(`${D.bin.length} 個物件`, `${D.bin.length} object(s)`);
+  w.querySelector('.d9rs').innerHTML = binList().map(f => `<button type="button" class="d9r" data-b="${f.id}" aria-pressed="${picked.has(f.id)}">${COLS.map((c, i) => `<span>${i ? '' : ico('dbmp')}<em>${esc(c[3](f))}</em></span>`).join('')}</button>`).join('');
+  w.querySelectorAll('[data-by]').forEach(b => { if (b.dataset.by === sort[0]) b.dataset.dir = sort[1]; else delete b.dataset.dir; });
+  const L = picked.size ? D.bin.filter(f => picked.has(f.id)) : D.bin, n = L.length, st = w.querySelectorAll('.d9st span');
+  st[0].textContent = picked.size ? LZ(`已選取 ${n} 個物件`, `${n} object(s) selected`) : LZ(`${n} 個物件`, `${n} object(s)`);
+  st[1].textContent = bytes(L.reduce((t, f) => t + size(f), 0));
+  document.querySelectorAll('#w-bin .wt>.i, #tbw [data-tw="w-bin"] .i').forEach(i => { i.outerHTML = ico(D.bin.length ? 'binf' : 'bin'); });
 }
+function choose(id, e) {
+  const L = binList().map(f => f.id), a = L.indexOf(last), b = L.indexOf(id);
+  if (e.shiftKey && a >= 0) picked = new Set(L.slice(Math.min(a, b), Math.max(a, b) + 1));
+  else {
+    if (e.ctrlKey || e.metaKey || e.pointerType === 'touch') { if (!picked.delete(id)) picked.add(id); }
+    else picked = new Set([id]);
+    last = id;
+  }
+  binDraw();
+  binWinEl().querySelector(`[data-b="${id}"]`).focus({ preventScroll: true });
+}
+async function shred(ids) {
+  if (!ids.size) return;
+  if (await quiz(LZ('確認刪除檔案', 'Confirm File Delete'), LZ(`確定要永久刪除這 ${ids.size} 個檔案嗎？`, `Permanently delete ${ids.size} file(s)?`), YN()) !== 'y') return;
+  change(() => { D.bin = D.bin.filter(x => !ids.has(x.id)); });
+  icons();
+  binDraw();
+}
+function binAct(a) {
+  if (a.startsWith('by:')) return sortBy(a.slice(3));
+  if (a === 'empty') return shred(new Set(D.bin.map(f => f.id)));
+  if (a === 'del') return shred(new Set(picked));
+  if (a === 'back') return restore(new Set(picked));
+  if (a === 'close') { binWinEl().remove(); return G.save(); }
+  if (a === 'about') return G.msg(LZ('關於資源回收筒', 'About Recycle Bin'), LZ('Minisoft 資源回收筒<br>Windoms 95', 'Minisoft Recycle Bin<br>Windoms 95'), false, 'info');
+  picked = new Set(D.bin.filter(f => a === 'all' || !picked.has(f.id)).map(f => f.id));
+  binDraw();
+}
+const binOff = k => k === 'empty' || k === 'all' || k === 'flip' ? !D.bin.length : (k === 'back' || k === 'del') && !picked.size;
+addEventListener('pointerdown', e => { const w = binWinEl(); if (w && !e.target.closest('.mon,.ptd')) closeMenu(w); }, true);
 function binWin() {
-  const had = document.getElementById('w-bin'), w = G.win('bin', LZ('資源回收筒', 'Recycle Bin'), `<div class="d9b"><button class="bv" data-bin="empty">${LZ('清空資源回收筒', 'Empty Recycle Bin')}</button><button class="bv" data-bin="back">${LZ('還原', 'Restore')}</button></div><div class="fg"></div><div class="d9s"></div>`);
+  const had = binWinEl(), w = G.win('bin', LZ('資源回收筒', 'Recycle Bin'), `<div class="ptm">${BINM.map(([k, z, e]) => `<button type="button" data-bm="${k}">${LZ(z, e)}</button>`).join('')}</div>
+<div class="d9t"><div class="d9h">${COLS.map(([k, z, e]) => `<button type="button" data-by="${k}"><em>${LZ(z, e)}</em></button>`).join('')}<i></i></div><div class="d9rs"></div></div>
+<div class="d9st"><span role="status"></span><span></span></div>`, 'd9w');
   if (!had) {
     w.dataset.noi18n = '';
     picked.clear();
-    w.addEventListener('click', async e => {
-      const f = e.target.closest('[data-b]'), b = e.target.closest('[data-bin]');
-      if (f) { const id = f.dataset.b; if (!picked.delete(id)) picked.add(id); binDraw(); w.querySelector(`[data-b="${id}"]`).focus({ preventScroll: true }); return; }
-      if (!b) return;
-      if (b.dataset.bin === 'back') return restore(new Set(picked));
-      const ids = new Set(D.bin.map(x => x.id));
-      if (await quiz(LZ('確認刪除檔案', 'Confirm File Delete'), LZ(`確定要永久刪除這 ${ids.size} 個檔案嗎？`, `Permanently delete ${ids.size} file(s)?`), YN()) !== 'y') return;
-      change(() => { D.bin = D.bin.filter(x => !ids.has(x.id)); });
-      icons();
-      binDraw();
+    w.style.left = '120px';
+    w.style.top = '40px';
+    w.addEventListener('click', e => {
+      const at = q => e.target.closest(q), m = at('[data-bm]'), a = at('[data-na]'), h = at('[data-by]'), f = at('[data-b]');
+      if (m) return menu(w, m, BINM.find(x => x[0] === m.dataset.bm)[3].map(i => i ? `<button type="button" data-na="${i[0]}"${binOff(i[0]) ? ' disabled' : ''}${i[0] === 'by:' + sort[0] ? ' class="ck"' : ''}>${LZ(i[1], i[2])}</button>` : '<hr>').join(''));
+      if (a) { closeMenu(w); return binAct(a.dataset.na); }
+      if (h) return sortBy(h.dataset.by);
+      if (f) return choose(f.dataset.b, e);
+      if (at('.d9t') && picked.size) { picked.clear(); binDraw(); }
+    });
+    w.addEventListener('keydown', e => {
+      if (!G.kbOK() || S.hung || !e.target.closest('.d9t')) return;
+      if (e.key === 'Delete') { e.preventDefault(); e.stopPropagation(); binAct('del'); }
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') { e.preventDefault(); binAct('all'); }
     });
   }
   binDraw();
   return w;
 }
 
-return { KEY, PNG, mount, list, get, byName, clean, unique, add, update, toss, room, full, ask, quiz, pick, YN, binWin };
+return { KEY, PNG, mount, list, get, byName, clean, unique, add, update, toss, room, full, ask, quiz, pick, YN, binWin, menu, closeMenu };
 })();
