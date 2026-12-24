@@ -31,3 +31,24 @@ CREATE TABLE IF NOT EXISTS presence (
   joined INTEGER NOT NULL,
   seen   INTEGER NOT NULL
 ) WITHOUT ROWID;
+
+CREATE TABLE IF NOT EXISTS nsm_online (
+  id   TEXT PRIMARY KEY,
+  sid  TEXT NOT NULL,
+  seen INTEGER NOT NULL
+) WITHOUT ROWID;
+
+CREATE TABLE IF NOT EXISTS nsm_messages (
+  n         INTEGER PRIMARY KEY AUTOINCREMENT,
+  to_id     TEXT NOT NULL,
+  from_id   TEXT NOT NULL,
+  from_name TEXT NOT NULL,
+  from_key  TEXT NOT NULL,
+  kind      TEXT NOT NULL,
+  body      TEXT NOT NULL,
+  data      TEXT,
+  size      INTEGER NOT NULL DEFAULT 0,
+  ts        INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS nsm_messages_to ON nsm_messages(to_id, n);
+CREATE INDEX IF NOT EXISTS nsm_messages_ts ON nsm_messages(ts);

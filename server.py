@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """From 1999：提供遊戲靜態檔案（只接受本機與 192.168.x.x 區網）。
 用法：python3 server.py [port]（預設 8780）
-網路上的芳鄰的 /api/presence 轉給本機 Worker（127.0.0.1:8787，啟動方式見 deploy/README.md）"""
+網路上的芳鄰的 /api/presence 與 NSM 的 /api/nsm/* 轉給本機 Worker（127.0.0.1:8787，啟動方式見 deploy/README.md）"""
 import http.server, ipaddress, os, sys, urllib.error, urllib.request
 ROOT = os.path.dirname(os.path.abspath(__file__))
 API = 'http://127.0.0.1:8787'
 ALLOW = [ipaddress.ip_network(n) for n in ('127.0.0.0/8', '192.168.0.0/16', '::1/128')]
 
 class Srv(http.server.ThreadingHTTPServer):
+    request_queue_size = 64
     def verify_request(self, request, addr):
         ip = ipaddress.ip_address(addr[0])
         if getattr(ip, 'ipv4_mapped', None): ip = ip.ipv4_mapped
@@ -29,7 +30,8 @@ class H(http.server.SimpleHTTPRequestHandler):
         return super().do_HEAD()
     def do_POST(self):
         size = int(self.headers.get('Content-Length') or 0)
-        if self.path != '/api/presence' or size > 512: return self.send_error(404)
+        limit = {'/api/presence': 512, '/api/nsm/poll': 512, '/api/nsm/file': 512, '/api/nsm/leave': 512, '/api/nsm/send': 420000}
+        if size > limit.get(self.path, -1): return self.send_error(404)
         body = self.rfile.read(size)
         if self.headers.get('Origin') != f"http://{self.headers.get('Host')}": return self.send_error(403)
         req = urllib.request.Request(API + self.path, body, {'Content-Type': 'application/json', 'Origin': 'http://localhost:8780'})
