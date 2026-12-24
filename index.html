@@ -2721,11 +2721,11 @@ const modemG=grp(-4.3,0,-.85,scene);PT.modem=modemG;{const D=modemG,C='#e3dcc8';
  const lbT=n=>T2(225,7.5,x=>{F(x,C,0,0,225,8);[['POWER',-.4],['9VAC',-.27],[n,-.05],['LINE',.18],['PHONE',.34]].forEach(([t,a])=>TX(x,t,112.5-a*250,6.6,7,'#2a2e34','center'))}),la=lbT('ETHERNET'),lb=new THREE.Mesh(new THREE.PlaneGeometry(.9,.03),tmat(la));mdSwap(lb,la,lbT('COM'));lb.position.set(0,.131,-.342);lb.rotation.y=PI;D.add(lb)}
 const stT=T2(71,17,x=>{F(x,'#e8e4da',0,0,71,17);bevel(x,71,17,'#f8f4ea','#c8c4ba');[20,34,48,62].forEach(a=>{F(x,'#c8c4ba',a-4,4,8,9);F(x,'#2a2a2a',a-2,6,1,3);F(x,'#2a2a2a',a+1,6,1,3);F(x,'#2a2a2a',a-1,10,2,1)});TX(x,'4',6,15,3,'#999')},false);
 const stripG=grp(-2.6,0,.8,scene);bxF(1.78,.16,.42,'#e8e4da',{py:stT},.19,.08,0,stripG);const stripLamp=bx(.18,.08,.14,linSet(new THREE.MeshStandardMaterial({color:0x5a2a22,roughness:.35})),-.55,.18,0,stripG);bx(.12,.1,.1,'#e8e4da',-.72,.08,0,stripG);
-const PDG={THREE,bx,bxF,cy,grp,sm,mat,tmat,T2},kbG=KEYBOARD.build(PDG),msG=MOUSE.build(PDG);kbG.position.set(.5,0,1.93);scene.add(kbG);PT.kb=kbG;msG.position.set(3.0,0,2.15);scene.add(msG);PT.ms=msG;const PRN=PRINTER_DESIGN.buildPrinter(PDG,{paperLoaded:false}),printerG=PRN.group;printerG.scale.setScalar(.6);printerG.position.set(-7.3,0,.3);printerG.rotation.y=PI/2;scene.add(printerG);PT.printer=printerG;
-const PBOX=PRINTER_DESIGN.buildPaperBox(PDG,{act:'pbox'});PBOX.group.position.set(-8.65,FY,.348);scene.add(PBOX.group);
+const PDG={THREE,bx,bxF,cy,grp,sm,mat,tmat,T2},kbG=KEYBOARD.build(PDG),msG=MOUSE.build(PDG);kbG.position.set(.5,0,1.93);scene.add(kbG);PT.kb=kbG;msG.position.set(3.0,0,2.15);scene.add(msG);PT.ms=msG;const PRN=PRINTER_DESIGN.buildPrinter(PDG,{paperLoaded:false}),printerG=PRN.group;printerG.scale.setScalar(.6);printerG.position.set(-7.3,0,-1.62);printerG.rotation.y=PI/2;scene.add(printerG);PT.printer=printerG;
+const PBOX=PRINTER_DESIGN.buildPaperBox(PDG,{act:'pbox'});PBOX.group.position.set(-8.65,FY,-2.42);scene.add(PBOX.group);
 const feedM=sm({map:PRINTER_DESIGN.makeFeedTexture(PDG),roughness:.9,metalness:0,envMapIntensity:.15,side:THREE.DoubleSide});
 const feed=(()=>{printerG.updateMatrixWorld(true);const ex=printerG.localToWorld(PRN.paperExit.p.clone()),et=PRN.paperExit.t.clone().transformDirection(printerG.matrixWorld),w=PRN.paperExit.width*printerG.scale.x,sheetL=w*PRINTER_DESIGN.PAPER_RATIO,ty=FY+PBOX.getPaperTopY(.75),P=[V(ex.x,ex.y,0),V(ex.x+et.x*.18,ex.y+et.y*.18,0),V(-8.24,.09,0),V(-8.38,-.22,0),V(-8.43,-1.6,0),V(-8.45,-4.6,0),V(-8.48,ty+.52,0),V(-8.68,ty+.14,0),V(-9.02,ty+.014,0),V(-9.34,ty+.005,0)],c=new THREE.CatmullRomCurve3(P),n=96,L=c.getLength(),pos=[],uv=[],idx=[];
- for(let i=0;i<=n;i++){const q=c.getPointAt(i/n),v=i/n*L/sheetL;pos.push(q.x,q.y,ex.z-w/2,q.x,q.y,ex.z+w/2);uv.push(0,v,1,v);if(i)idx.push(2*i-2,2*i,2*i-1,2*i-1,2*i,2*i+1)}
+ for(let i=0;i<=n;i++){const q=c.getPointAt(i/n),v=i/n*L/sheetL,k=Math.max(0,Math.min(1,(-.2-q.y)/(-.2-ty-.4))),zc=ex.z+(PBOX.group.position.z-ex.z)*k*k*(3-2*k);pos.push(q.x,q.y,zc-w/2,q.x,q.y,zc+w/2);uv.push(0,v,1,v);if(i)idx.push(2*i-2,2*i,2*i-1,2*i-1,2*i,2*i+1)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,feedM);m.visible=false;m.receiveShadow=true;scene.add(m);return m})();
 // 牆上的插座（雙孔，台灣常見的有接地款）
 const wallG=grp(-3.4,.72,-3.2,scene);
@@ -2944,7 +2944,7 @@ zone('cpu','CPU 插座',.3,.62,.62,.62,2.7,-1.3,caseG);zone('paste','CPU 表面'
 zone('cdrom','5.25 吋機架',1.5,.46,1.95,0,3.46,1.2,caseG);zone('fdd','3.5 吋機架（外接）',1.05,.3,1.45,0,2.55,1.45,caseG);zone('hdd','3.5 吋機架（內接）',1.05,.3,1.5,0,1.2,1.295,caseG);
 zone('cdromF','5.25 吋機架',1.5,.46,.08,0,3.46,2.2,caseG);Z.cdromF.userData.slot='cdrom';zone('fddF','3.5 吋機架（外接）',1.05,.3,.08,0,2.55,2.2,caseG);Z.fddF.userData.slot='fdd';
 zone('tray','光碟機托盤',1.1,.3,1.0,-.1,3.4,2.55,caseG);zone('fslot','軟碟機插槽',.8,.2,.25,0,2.58,FZ+.12,caseG);
-zone('monitor','螢幕的位置',3.8,3.4,3.0,.6,1.7,-.8,scene);zone('kbz','鍵盤的位置',3.3,.4,1.1,.5,.2,1.95,scene);zone('msz','滑鼠的位置',.6,.4,.8,3.0,.2,2.15,scene);zone('spkz','喇叭的位置',1,1.6,.9,2.95,.77,-.55,scene);zone('spkz2','喇叭的位置',1,1.6,.9,-1.75,.77,-.55,scene);Z.spkz2.userData.slot='spkz';zone('snd','PCI 插槽',.7,.2,1.1,.42,1.56,-1.5,caseG);zone('nicz','PCI 插槽',.7,.2,1.1,.42,1.26,-1.5,caseG);zone('modemz','數據機的位置',1.15,.4,.9,-4.3,.2,-.85,scene);zone('strip','延長線插座',1.9,.4,.6,-2.41,.2,.8,scene);zone('printerz','列表機的位置',1.9,.9,2.3,-7.3,.45,.3,scene);zone('prpaper','送紙處',2.6,.7,1.4,0,1.0,-.35,printerG);zone('casez','主機的位置',1.9,4.3,4.4,5.0,2.15,-.3,scene);zone('psuz','電源供應器的位置',1.7,.72,1.32,0,3.78,-1.45,caseG);zone('mbz','主機板的位置',.3,2.9,2.5,.7,1.95,-.9,caseG);
+zone('monitor','螢幕的位置',3.8,3.4,3.0,.6,1.7,-.8,scene);zone('kbz','鍵盤的位置',3.3,.4,1.1,.5,.2,1.95,scene);zone('msz','滑鼠的位置',.6,.4,.8,3.0,.2,2.15,scene);zone('spkz','喇叭的位置',1,1.6,.9,2.95,.77,-.55,scene);zone('spkz2','喇叭的位置',1,1.6,.9,-1.75,.77,-.55,scene);Z.spkz2.userData.slot='spkz';zone('snd','PCI 插槽',.7,.2,1.1,.42,1.56,-1.5,caseG);zone('nicz','PCI 插槽',.7,.2,1.1,.42,1.26,-1.5,caseG);zone('modemz','數據機的位置',1.15,.4,.9,-4.3,.2,-.85,scene);zone('strip','延長線插座',1.9,.4,.6,-2.41,.2,.8,scene);zone('printerz','列表機的位置',1.9,.9,2.3,-7.3,.45,-1.62,scene);zone('prpaper','送紙處',2.6,.7,1.4,0,1.0,-.35,printerG);zone('casez','主機的位置',1.9,4.3,4.4,5.0,2.15,-.3,scene);zone('psuz','電源供應器的位置',1.7,.72,1.32,0,3.78,-1.45,caseG);zone('mbz','主機板的位置',.3,2.9,2.5,.7,1.95,-.9,caseG);
 
 // 線材與插孔
 const PORTS=[
@@ -3001,8 +3001,8 @@ const CAB=[
  {id:'lan',type:'rj45',col:'#4a78a8',r:.018,a:[modemG,V(-.05,.08,-.455),V(0,0,-1)],rest:[scene,V(-4.3,.07,-2.15)],ex:()=>!!S.has.modem&&S.mdm==='adsl'},
  {id:'phone',type:'rj11',col:'#cfc9b8',r:.014,a:[phoneWallG,V(0,0,.12),V(0,0,1)],rest:[scene,V(-3.95,.07,-1.9)],ex:()=>true},
  {id:'mds',type:'com',col:'#dcd6c4',r:.02,a:[modemG,V(-.05,.08,-.355),V(0,0,-1)],rest:[scene,V(-4.3,.07,-2.15)],ex:()=>!!S.has.modem&&S.mdm==='56k'},
- {id:'prp',type:'wall',col:'#2a2a2a',r:.04,pk2:'acin',sk:'acin',a:[printerG,V(),V(-1,0,0)],rest:[scene,V(-6.2,.07,1.3)],ex:()=>!!S.has.printer},
- {id:'prc',type:'lpt',col:'#9a968a',r:.035,pk2:'lpt',rz:PI/2,sk:'lpt',a:[printerG,V(),V(-1,0,0)],rest:[scene,V(-5.9,.07,1.7)],ex:()=>!!S.has.printer}];
+ {id:'prp',type:'wall',col:'#2a2a2a',r:.04,pk2:'acin',sk:'acin',a:[printerG,V(),V(1,0,0)],rest:[scene,V(-6.05,.07,-2.65)],ex:()=>!!S.has.printer},
+ {id:'prc',type:'lpt',col:'#9a968a',r:.035,pk2:'lpt',rz:PI/2,sk:'lpt',a:[printerG,V(),V(1,0,0)],rest:[scene,V(-5.6,.07,-2.65)],ex:()=>!!S.has.printer}];
 const PRONG=mat('#a9afb6');
 const gridTex=(c,r,bg,ho,pin,cw=5)=>T2(c*cw+2,r*cw+2,x=>{F(x,bg,0,0,c*cw+2,r*cw+2);for(let i=0;i<c;i++)for(let j=0;j<r;j++){F(x,ho,2+i*cw,2+j*cw,cw-2,cw-2);if(pin)F(x,pin,2+i*cw+(cw-2)/2-.5,2+j*cw+(cw-2)/2-.5,1,1)}});
 const FACE={},faceTex=t=>FACE[t]||(FACE[t]=
@@ -3167,10 +3167,10 @@ function netRoute(c,A,a1,T,t1){const y=c.r+.006,P=(x,h,z)=>V(x,h,z);
 function tidyPts(c,A,ad,T,pn){const i=CAB.indexOf(c),o=(i%6)*.07,a1=A.clone().addScaledVector(ad,.18),t1=T.clone().addScaledVector(pn,.18);let L;
  if(c.id==='phone'||c.id==='lan'||c.id==='mds'||c.id==='mdp'&&/^p-wall/.test(c.port||''))L=netRoute(c,A,a1,T,t1);
  else if(c.id==='atx'){const W=(x,y,z)=>caseG.localToWorld(V(x,y,z)),tl=caseG.worldToLocal(t1.clone());L=[A,a1,W(.36,3.2,-.55),W(.36,tl.y,-.55),W(.36,tl.y,tl.z),t1,T]}else if(c.inside){const lx=a1.x-o*.5;L=[A,a1,V(lx,a1.y,a1.z),V(lx,t1.y,a1.z),V(lx,t1.y,t1.z),t1,T]}
- else{const y=c.r+.01,zW=-2.98-o,bk=-.34,s0=ad.y>.5?V(a1.x,a1.y,a1.z+bk):a1,e0=pn.y>.5?V(t1.x,t1.y,t1.z+bk):t1;L=[A,a1];if(s0!==a1)L.push(s0);L.push(V(s0.x,y,s0.z));
+ else{const y=c.r+.01,zW=c.id==='prp'?-3.09:c.id==='prc'?-3:-2.98-o,bk=-.34,s0=ad.y>.5?V(a1.x,a1.y,a1.z+bk):a1,e0=pn.y>.5?V(t1.x,t1.y,t1.z+bk):t1;L=[A,a1];if(s0!==a1)L.push(s0);L.push(V(s0.x,y,s0.z));
   const mb=S.has.monitor?_mb.setFromObject(monG):null;
-  if(c.pk2){const lx=-6.25-o*.5,z1=s0.z+.25;L.pop();L.push(V(s0.x,y,z1),V(lx,y,z1),V(lx,y,zW))}else if(mb&&s0.x>mb.min.x-.15&&s0.x<mb.max.x+.15&&s0.z>mb.max.z){const lane=(t1.x<(mb.min.x+mb.max.x)/2?mb.min.x-.55:mb.max.x+.3)+(t1.x<(mb.min.x+mb.max.x)/2?-o*.5:o*.5);L.push(V(lane,y,s0.z),V(lane,y,zW))}else L.push(V(s0.x,y,zW));
-  L.push(V(e0.x,y,zW),V(e0.x,y,e0.z));if(e0!==t1)L.push(e0);L.push(t1,T)}
+  if(mb&&s0.x>mb.min.x-.15&&s0.x<mb.max.x+.15&&s0.z>mb.max.z){const lane=(t1.x<(mb.min.x+mb.max.x)/2?mb.min.x-.55:mb.max.x+.3)+(t1.x<(mb.min.x+mb.max.x)/2?-o*.5:o*.5);L.push(V(lane,y,s0.z),V(lane,y,zW))}else L.push(V(s0.x,y,zW));
+  const sx=S.has.spk&&e0.z>-.2?c.port==='p-strip2'?-2.25:c.port==='p-strip3'?-1.26:e0.x:e0.x;L.push(V(sx,y,zW));if(sx!==e0.x)L.push(V(sx,y,.1));L.push(V(e0.x,y,e0.z));if(e0!==t1)L.push(e0);L.push(t1,T)}
  const out=[];for(let k=0;k<L.length-1;k++){const p=L[k],q=L[k+1],n=Math.max(1,Math.ceil(p.distanceTo(q)/.06));for(let j=0;j<n;j++)out.push(p.clone().lerp(q,j/n))}out.push(T.clone());
  const f=out.filter((v,k)=>k===0||v.distanceTo(out[k-1])>.004);for(let it=0;it<(c.pk2?14:3);it++)for(let k=2;k<f.length-2;k++)f[k]=f[k].clone().lerp(f[k-1].clone().add(f[k+1]).multiplyScalar(.5),.5);return f}
 function updCable(c){updCable0(c);if(c.id==='lan')lanEnd.visible=c.ex()&&!S.hideCab;if(MTW[c.id]&&!S.tw[c.id]){c.mesh.visible=c.fm.visible=c.plug.visible=c.plug2.visible=false;c.own=false;c.plugF=false;return}if(S.hideCab&&!c.drag)c.mesh.visible=c.fm.visible=c.plug.visible=false;if(c.mbPlug)c.mbPlug.visible=c.ex()&&!(S.hideCab&&!c.drag);
@@ -4236,7 +4236,7 @@ function prRun(img){const W=img.width,H=img.height,bh=H/PRBANDS,dn=DR_HELLO.rowD
  PRJ.raf=requestAnimationFrame(frame)}
 const prSheetTex=(img,c,b)=>T2(128,148,(g,w,h)=>{PRINTER_DESIGN.drawContinuousPaper(g,w,h,{sheetPx:h,back:!!b,holeFill:'#b9b4a8',rimFill:'#d0cbc0',hPerf:false,grain:false});if(img){const dw=w-24,dh=dw*img.height/img.width;g.globalAlpha=b?.1:1;g.drawImage(img,12,10,dw,dh);g.globalAlpha=1}
  if(c)TRASH_DESIGN.crumpleSheet(PDG,{seed:c,w:1.21,h:1.4}).paint(g,w,h)});
-const prGeo=new THREE.PlaneGeometry(1.21,1.4),prStk=grp(-5.5,0,.3,scene),prTx=new Map();
+const prGeo=new THREE.PlaneGeometry(1.21,1.4),prStk=grp(-5.75,0,-1.5,scene),prTx=new Map();
 function prCrGeo(c){return TRASH_DESIGN.crumpleSheet(PDG,{seed:c,w:1.21,h:1.4}).geometry}
 function prPaint(M,p,b){const k=p.u+'|'+(p.c||0)+(b?'|b':''),t=prTx.get(k),put=t=>{M.material.map=t;M.material.needsUpdate=true};if(t)return put(t);prImg(p.u,m=>{if(!m)return;const t=prTx.get(k)||prSheetTex(m,p.c,b);prTx.set(k,t);put(t);render()})}
 function prForm(P,p){const[M,B]=P.children;if(M.geometry!==prGeo)M.geometry.dispose();M.geometry=B.geometry=p.c?prCrGeo(p.c):prGeo;prPaint(M,p);prPaint(B,p,1);prFlipPose(P,(p.f&1)*PI,(p.f>>1&1)*PI)}
