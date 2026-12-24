@@ -215,6 +215,16 @@ async function give(c, f) {
   else traffic(f.u.length, 0);
 }
 function traffic(tx, rx) { NET.tx += tx; NET.rx += rx; NET.rxT = performance.now() + 400; }
+function pop(c) {
+  const w = G.win('nsc' + c.no), Z = [...document.querySelectorAll('#dt > .dlg')].map(d => +d.style.zIndex || 0);
+  if (Z.length) w.style.zIndex = Math.min(...Z) - 1;
+  w.classList.remove('fl');
+  log(c);
+  if (c.shake) c.shake.cancel();
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const P = [[0, 0], [-7, 4], [6, -5], [-6, -4], [7, 5], [-5, 5], [6, -4], [-7, -3], [5, 5], [-4, 3], [3, -2], [0, 0]];
+  c.shake = w.animate(P.map(([x, y]) => ({ transform: `translate(${x}px,${y}px)` })), { duration: 650 });
+}
 function take(m) {
   if (!m || typeof m.from !== 'string' || typeof m.body !== 'string') return;
   const c = chat(m.from, String(m.key || ''), true);
@@ -222,7 +232,8 @@ function take(m) {
   else if (m.kind === 'file') put(c, { who: 'peer', text: LZ(`想傳送「${m.body}」給你（${Math.ceil(m.size * .75 / 1024)} KB）。`, `would like to send you ${m.body} (${Math.ceil(m.size * .75 / 1024)} KB).`), offer: { n: m.n, name: m.body, size: m.size, st: 'ask' } });
   else if (m.kind === 'took') sys(c, LZ(`${c.name} 已接收「${m.body}」。`, `${c.name} accepted ${m.body}.`));
   else if (m.kind === 'refused') sys(c, LZ(`${c.name} 拒絕了「${m.body}」。`, `${c.name} declined ${m.body}.`));
-  c.w.classList.add('fl');
+  if (/^(text|file)$/.test(m.kind) && main() && !(window.PL && PL.active())) pop(c);
+  else c.w.classList.add('fl');
   traffic(0, m.body.length * 3);
 }
 async function answer(c, l, yes) {
