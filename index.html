@@ -853,6 +853,67 @@ body.crtfull #bfull[aria-pressed="true"] {
 #scr .nhs{display:flex;gap:2px;margin-top:3px}
 #scr .nhs span{padding:2px 6px;border:1px solid;border-color:#808080 #fff #fff #808080;white-space:nowrap}
 #scr .nhs span:last-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#scr .ics{inset:0 0 var(--taskbar-h,28px) 0;display:block;pointer-events:none}
+#scr .ics .ic{position:absolute;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+#scr .ics .drg{z-index:890;opacity:.65}
+#scr .ics [data-o^="df:"] span{overflow-wrap:anywhere;word-break:normal}
+#scr .tbw .bv.fl{animation:d9fl 1s steps(1) infinite}
+@keyframes d9fl{0%{background:#000080;color:#fff}50%{background:#c0c0c0;color:#000}}
+@media (prefers-reduced-motion:reduce){#scr .tbw .bv.fl{animation:none;background:#000080;color:#fff}}
+#scr .bv:disabled{color:#808080;text-shadow:1px 1px #fff}
+#scr .d9b{display:flex;gap:4px;margin-bottom:4px}
+#scr .d9s{margin-top:3px;padding:2px 6px;border:1px solid;border-color:#808080 #fff #fff #808080;min-height:1.35em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scr #w-bin .fg{max-height:260px;overflow:auto}
+#scr .fi[aria-pressed="true"] span{background:#000080;color:#fff}
+#scr .fi span{overflow-wrap:anywhere}
+#scr #dt>.d9dlg{max-width:min(460px,calc(100% - 12px))}
+#scr .d9pick{max-height:230px;overflow:auto}
+#scr .d9pick img{width:77px;height:56px;border:1px solid #808080;background:#fff}
+#scr .d9pick [aria-pressed="true"] img{outline:2px solid #000080}
+#scr .d9f{display:grid;grid-template-columns:auto minmax(180px,1fr);gap:8px 10px;align-items:center;padding:8px}
+#scr .d9f b{font-weight:400}
+#scr .d9f input,#scr .nsi input{appearance:none;box-sizing:border-box;min-width:0;width:100%;padding:4px 5px;border:1px solid;border-color:#808080 #fff #fff #808080;border-radius:0;background:#fff;color:#000;box-shadow:inset 1px 1px #404040;font:inherit;outline:0;user-select:text;-webkit-user-select:text}
+#scr #dt>.ptw{width:min(calc(420px + 98px*var(--fs)),100%);max-width:100%}
+#scr .ptw:focus{outline:0}
+#scr .ptw .wb{position:relative;display:flex;flex-direction:column;gap:3px;padding:2px;overflow:hidden}
+#scr .ptm{display:flex;flex:none}
+#scr .ptm button,#scr .ptd button{appearance:none;border:0;border-radius:0;background:none;color:#000;font:inherit;padding:3px 8px;text-align:left;white-space:nowrap}
+#scr .ptm button:hover,#scr .ptm .on,#scr .ptd button:hover:enabled,#scr .ptd button:focus-visible{background:#000080;color:#fff;outline:0}
+#scr .ptd button:disabled{color:#808080;text-shadow:1px 1px #fff}
+#scr .ptd{position:absolute;z-index:3;display:flex;flex-direction:column;min-width:150px;padding:2px;background:#c0c0c0;border:1px solid;border-color:#dfdfdf #404040 #404040 #dfdfdf;box-shadow:var(--win-raised)}
+#scr .ptd button{padding:4px 22px}
+#scr .ptd hr{width:calc(100% - 4px);margin:3px 2px;border:0;border-top:1px solid #808080;border-bottom:1px solid #fff}
+#scr .ptb{display:flex;flex:1 1 328px;min-height:0;gap:3px}
+#scr .ptt{flex:none;width:58px;overflow:auto;scrollbar-width:none}
+#scr .ptg{display:grid;grid-template-columns:28px 28px;gap:1px}
+#scr .ptg .bv{width:28px;height:27px;padding:0;display:grid;place-items:center}
+#scr .ptg i{width:22px;height:22px;background-image:var(--ptt);background-size:400% 400%}
+#scr .pto{display:flex;flex-wrap:wrap;align-content:flex-start;width:50px;min-height:62px;margin:5px auto 0;padding:2px;box-sizing:border-box;border:1px solid;border-color:#808080 #fff #fff #808080}
+#scr .pto button{appearance:none;border:0;border-radius:0;background:none;color:#000;padding:0;display:grid;place-items:center;font:11px/1 Tahoma,Arial,"PingFang TC","Noto Sans TC",sans-serif}
+#scr .pto .wd{width:100%;height:18px}
+#scr .pto .hf{width:50%;height:18px}
+#scr .pto .tr{width:33.33%;height:15px}
+#scr .pto .on{background:#000080;color:#fff}
+#scr .pto u{display:block;background:currentColor;text-decoration:none}
+#scr .pto .s0,#scr .pto .s1,#scr .pto .s2{width:32px;height:10px;box-sizing:border-box;border:1px solid;background:none}
+#scr .pto .s1{background:#808080}
+#scr .pto .s2{background:currentColor}
+#scr .pta{flex:1;min-width:0;min-height:0;overflow:auto;background:#808080;border:1px solid;border-color:#404040 #dfdfdf #dfdfdf #404040;padding:3px}
+#scr .ptc{position:relative;width:440px;height:320px;flex:none}
+#scr .ptc canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+#scr .ptc .ov{touch-action:none;cursor:crosshair!important}
+#scr .ptc textarea{position:absolute;box-sizing:content-box;margin:-1px;padding:0;border:1px dashed #000;border-radius:0;outline:0;resize:both;overflow:hidden;white-space:pre;user-select:text;-webkit-user-select:text}
+#scr .ptp{display:flex;flex:none;gap:4px;align-items:center;padding:1px 2px}
+#scr .ptk{appearance:none;position:relative;flex:none;width:34px;height:34px;padding:0;border:1px solid;border-color:#808080 #fff #fff #808080;border-radius:0;background:repeating-conic-gradient(#fff 0 25%,#c0c0c0 0 50%) 0/2px 2px}
+#scr .ptk i{position:absolute;width:15px;height:15px;box-sizing:border-box;border:1px solid #404040;box-shadow:0 0 0 1px #dfdfdf}
+#scr .ptk i:first-child{left:4px;top:4px;z-index:1}
+#scr .ptk i:last-child{right:4px;bottom:4px}
+#scr .ptp>div{display:grid;grid-template-columns:repeat(14,17px);gap:0}
+#scr .ptp [data-c]{appearance:none;width:17px;height:17px;padding:0;border:1px solid;border-color:#808080 #fff #fff #808080;border-radius:0;box-shadow:inset 1px 1px #404040}
+#scr .pts{display:flex;flex:none;gap:2px}
+#scr .pts span{padding:1px 6px;border:1px solid;border-color:#808080 #fff #fff #808080;min-height:1.35em;white-space:nowrap;overflow:hidden}
+#scr .pts span:first-child{flex:1}
+#scr .pts span:last-child{width:calc(130px*var(--fs));box-sizing:border-box}
 #scr .iew{display:flex;flex-direction:column}
 #scr .iew .wb{flex:1;min-height:0;display:flex;flex-direction:column;gap:3px;padding:3px}
 #scr .iet{display:flex;gap:3px;flex-wrap:wrap}
@@ -3449,7 +3510,7 @@ const curIt=()=>S.drag||S.sel;
 
 /* ---------- Windoms ---------- */
 let zt=10,wc=0,dw=null;
-function buildDesk(){if(S.zoom)fit();window.W31&&W31.seen();prGift();scr.innerHTML=`<div class="dt" id="dt"><div class="ics">${[['comp','我的電腦','comp'],['net','網路上的芳鄰','hood'],['dun','連線到 HiiNet','dial'],['ie','Internet<br>Exploder','ie'],['bin','資源回收筒','bin'],['play',LZ('開始大逃亡.exe','Start Button Panic.exe'),'play']].map(([k,n,o])=>`<button class="ic" data-o="${o}">${ico(k)}<span>${n.replace(/\.(?=[A-Z]{3}$)/i,'<wbr>.')}</span></button>`).join('')}</div><div class="tb"><button class="bv st" data-o="start">${ico('logo')}開始</button><div class="tbw" id="tbw" role="toolbar" aria-label="工作列"></div><button class="ntr" id="ntr" type="button" data-o="netst" hidden>${ico('net')}</button><span class="clk" id="clk"></span></div></div>`;clk();netTray();netLoad();tbo?.disconnect();tbo=new MutationObserver(tbu);tbo.observe($('#dt'),{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});tbu();
+function buildDesk(){if(S.zoom)fit();window.W31&&W31.seen();prGift();scr.innerHTML=`<div class="dt" id="dt"><div class="ics">${[['comp','我的電腦','comp'],['net','網路上的芳鄰','hood'],['dun','連線到 HiiNet','dial'],['ie','Internet<br>Exploder','ie'],['bin','資源回收筒','bin'],['play',LZ('開始大逃亡.exe','Start Button Panic.exe'),'play']].map(([k,n,o])=>`<button class="ic" data-o="${o}">${ico(k)}<span>${n.replace(/\.(?=[A-Z]{3}$)/i,'<wbr>.')}</span></button>`).join('')}</div><div class="tb"><button class="bv st" data-o="start">${ico('logo')}開始</button><div class="tbw" id="tbw" role="toolbar" aria-label="工作列"></div><button class="ntr" id="ntr" type="button" data-o="netst" hidden>${ico('net')}</button><span class="clk" id="clk"></span></div></div>`;window.DESK95&&DESK95.mount();clk();netTray();netLoad();tbo?.disconnect();tbo=new MutationObserver(tbu);tbo.observe($('#dt'),{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});tbu();
  if(!S.ms){msg('Windoms','找不到滑鼠。請關閉電腦，檢查滑鼠連接線後再重新開機。',true);say('滑鼠沒反應。…開機前沒接好，Windoms 就認不出來。')}
  else say('Windoms 開機完成。');render();asmDoneChk();if(!S.ms)asmFault('post-mouse')}
 let tbo=null;
@@ -3458,9 +3519,9 @@ function fitWin(w){const dt=$('#dt');if(!w||!dt||!w.isConnected||w.classList.con
  const W=dt.clientWidth,H=dt.clientHeight-($('#dt .tb')?.offsetHeight||28),x=w.offsetLeft,y=w.offsetTop,th=w.querySelector('.wt')?.offsetHeight||20,um=w.dataset.mv==='1',nx=um?Math.max(-w.offsetWidth+60,Math.min(x,W-60)):Math.max(0,Math.min(x,W-w.offsetWidth)),ny=um?Math.max(0,Math.min(y,H-th)):Math.max(0,Math.min(y,H-w.offsetHeight));
  if(Math.abs(nx-x)<.5&&Math.abs(ny-y)<.5)return;w.style.transform='none';w.style.right='auto';w.style.left=nx+'px';w.style.top=ny+'px'}
 const wro=new ResizeObserver(es=>es.forEach(e=>fitWin(e.target)));new ResizeObserver(()=>document.querySelectorAll('#dt > .w.max').forEach(fitMax)).observe(document.getElementById('dt')||document.body);
-function tbu(){const b=$('#tbw');if(!b)return;const ws=[...document.querySelectorAll('#dt > .w:not(.dlg)')];let top=null,z=-1;ws.forEach(w=>{const k=+w.style.zIndex||0;if(!w.classList.contains('min')&&k>z){z=k;top=w}});
- const tt=w=>w.querySelector('.wt b')?.textContent||'',sig=ws.map(w=>w.id+(w.classList.contains('min')?'_':'')+(w===top?'*':'')+tt(w)).join('|');if(b.dataset.sig===sig)return;b.dataset.sig=sig;
- b.innerHTML=ws.map(w=>`<button class="bv${w===top?' on':''}${w.classList.contains('min')?' mn':''}" data-tw="${w.id}" aria-pressed="${w===top}" title="${esc(tt(w))}">${esc(tt(w))}</button>`).join('')}
+function tbu(){const b=$('#tbw');if(!b)return;const ws=[...document.querySelectorAll('#dt > .w:not(.dlg)')];let top=null,z=-1;ws.forEach(w=>{const k=+w.style.zIndex||0;if(!w.classList.contains('min')&&k>z){z=k;top=w}});if(top&&top.classList.contains('fl'))top.classList.remove('fl');
+ const tt=w=>w.querySelector('.wt b')?.textContent||'',sig=ws.map(w=>w.id+(w.classList.contains('min')?'_':'')+(w===top?'*':'')+(w.classList.contains('fl')?'!':'')+tt(w)).join('|');if(b.dataset.sig===sig)return;b.dataset.sig=sig;
+ b.innerHTML=ws.map(w=>`<button class="bv${w===top?' on':''}${w.classList.contains('min')?' mn':''}${w.classList.contains('fl')?' fl':''}" data-tw="${w.id}" aria-pressed="${w===top}" title="${esc(tt(w))}">${esc(tt(w))}</button>`).join('')}
 function clk(){const c=$('#clk');if(c){const d=new Date();c.textContent=`${d.getHours()<12?'上午':'下午'} ${String(d.getHours()%12||12).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}}
 function maxClr(b){b.style.zoom='';b.style.width='';b.style.height='';const c=b.firstElementChild;if(c&&b.closest('.barw')){c.style.width='';c.style.margin=''}}
 function fitMax(w){if(!w||!w.classList.contains('max'))return;const b=w.querySelector('.wb');if(b)maxClr(b)}
@@ -3483,8 +3544,8 @@ function dosWin(){const had=document.getElementById('w-mdos'),w=win('mdos','M-DO
    if(c==='cls')L=[];else if(c==='ver')L.push('','Windoms 95. [Version 4.00.1111]','');else if(c==='dir')L.push('',' Volume in drive C is WINDOMS95',' Directory of C:\\WINDOMS','','COMMAND  COM','WIN      COM','SYSTEM       <DIR>','        3 file(s)','');else if(c)L.push('Bad command or file name','');draw()}}
  i.focus({preventScroll:true});return w}
 const SMENU=[['prog',0,'程式集','Programs','P'],['fav',1,'我的最愛','Favorites','A'],['doc',2,'文件','Documents','D'],['set',3,'設定','Settings','S'],['find',4,'尋找','Find','F'],['nf',5,'說明','Help','H'],['run',6,'執行','Run','R'],['shut',7,'關機','Shut Down','U']];
-const SSUB={prog:[['ie',10,'Internet Exploder','Internet Exploder'],['mdos',9,'M-DOS 終端','M-DOS Prompt'],['play',15,'開始大逃亡','Start Button Panic']],fav:[['ie',10,'奇檬站','Kimoji']],doc:[['nf',-1,'（空的）','(Empty)']],set:[['nf',11,'控制台','Control Panel'],['prn',12,'印表機','Printers']],find:[['nf',4,'檔案或資料夾...','Files or Folders...'],['nf',14,'電腦...','Computer...']]};
-const smi=(i,s)=>i<0?'':`<i style="background-image:url(${window.W31A?.[s?'starts':'start']||''});background-position:${i%4/3*100}% ${(i>>2)/3*100}%"></i>`;
+const SSUB={prog:[['ie',10,'Internet Exploder','Internet Exploder'],['mdos',9,'M-DOS 終端','M-DOS Prompt'],['paint','paint','失意畫家','Sad Painter'],['play',15,'開始大逃亡','Start Button Panic']],fav:[['ie',10,'奇檬站','Kimoji']],doc:[['nf',-1,'（空的）','(Empty)']],set:[['nf',11,'控制台','Control Panel'],['prn',12,'印表機','Printers']],find:[['nf',4,'檔案或資料夾...','Files or Folders...'],['nf',14,'電腦...','Computer...']]};
+const smi=(i,s)=>typeof i==='string'?`<i style="background-image:url(${window.D95A?.[i]||''});background-size:100% 100%"></i>`:i<0?'':`<i style="background-image:url(${window.W31A?.[s?'starts':'start']||''});background-position:${i%4/3*100}% ${(i>>2)/3*100}%"></i>`;
 function smSub(o,focus){const m=$('#sm');if(!m)return;const P=m.querySelector('.its'),had=P.querySelector(':scope>.smf');if(had&&had.dataset.k===o){if(focus)had.querySelector('button').focus({preventScroll:true});return}had?.remove();P.querySelectorAll('.sub').forEach(b=>b.classList.toggle('open',b.dataset.o===o));if(!o)return;
  const b=P.querySelector(`[data-o="${o}"]`),f=document.createElement('div');f.className='smf';f.dataset.k=o;f.innerHTML=SSUB[o].map(([k,i,zh,en])=>`<button data-o="${k}"${i<0?' aria-disabled="true" class="none"':''}>${smi(i,1)}<span>${LZ(zh,en)}</span></button>`).join('');P.appendChild(f);f.style.top=Math.max(0,Math.min(b.offsetTop-3,P.offsetHeight-f.offsetHeight))+'px';if(focus)f.firstChild.focus({preventScroll:true})}
 function openT(o){const r=open(o),w=r;if(w&&w.classList&&w.classList.contains('w')&&!w.classList.contains('dlg'))w.dataset.o=o;save();return w}
@@ -3496,6 +3557,7 @@ function open(o){const nf=()=>{};// 沒有功能的項目：按了沒反應
  if(SSUB[o])return smSub(o,true);
  $('#sm')?.remove();
  if(o==='ie')return ieOpen();if(o==='dun')o='dial';if(o==='dial'||o==='hood'||o==='netst')return netOpen(o);
+ if(o==='bin')return DESK95.binWin();if(o==='paint')return PAINT95.open();if(o.startsWith('df:'))return PAINT95.openFile(o.slice(3));
  if(o==='comp')return win('comp','我的電腦',fg([['A','3.5 磁碟 (A:)','A'],['C','本機磁碟 (C:)','C'],...(S.has.cdrom?[['D','光碟機 (D:)','D']]:[])]));
  if(o==='prn')return win('prn','印表機',fg([['addp','新增印表機','addp'],...(S.has.printer&&conn('prc')==='p-lpt'?[['prt','EPSOM LX-800','nf']]:[])]));
  if(o==='addp')return msg('新增印表機','找不到可以新增的印表機。這台電腦只能接一台印表機。',false,'error');
@@ -3784,7 +3846,7 @@ async function autoBuild(){if(S.building)return;S.building=1;setOpen(false);cons
   if(!S.on)power()}
  finally{S.building=0;if(b)b.disabled=false}}
 $('#bskip').onclick=()=>{autoBuild()};
-$('#bclr').onclick=e=>{const b=e.currentTarget;if(!clrArm){clrArm=performance.now();b.classList.add('arm');b.textContent=LZ('再按一次清除全部存檔','Press again to clear all saved data');setTimeout(()=>{if(clrArm&&performance.now()-clrArm>=2900){clrArm=0;b.classList.remove('arm');b.textContent='清除存檔'}},3000);return}noSave=true;try{localStorage.removeItem('1999-awards-v1');localStorage.removeItem('1999-awards-v2');localStorage.removeItem(SK)}catch(_){}location.reload()};
+$('#bclr').onclick=e=>{const b=e.currentTarget;if(!clrArm){clrArm=performance.now();b.classList.add('arm');b.textContent=LZ('再按一次清除全部存檔','Press again to clear all saved data');setTimeout(()=>{if(clrArm&&performance.now()-clrArm>=2900){clrArm=0;b.classList.remove('arm');b.textContent='清除存檔'}},3000);return}noSave=true;try{localStorage.removeItem('1999-awards-v1');localStorage.removeItem('1999-awards-v2');localStorage.removeItem('1999-desk-v1');localStorage.removeItem(SK)}catch(_){}location.reload()};
 addEventListener('fullscreenchange',()=>{$('#bfs').textContent=tr(document.fullscreenElement?'離開全螢幕':'全螢幕');$('#bfsn').hidden=true});
 {const d=document.documentElement,n=$('#bfsn'),note=t=>{n.textContent=t;n.hidden=false};if(!(d.requestFullscreen||d.webkitRequestFullscreen)||document.fullscreenEnabled===false){$('#bfs').disabled=true;note(LZ('此瀏覽器不支援全螢幕','Fullscreen is not supported in this browser'))}
  $('#bfs').onclick=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||d.webkitRequestFullscreen).call(d);r?.catch?.(()=>note(LZ('無法切換全螢幕','Could not switch to fullscreen')))}catch(e){note(LZ('無法切換全螢幕','Could not switch to fullscreen'))}}}
@@ -4062,7 +4124,7 @@ $('#intro-lang').textContent=LANG==='en'?'繁體中文':'English';$('#intro-lang
 // 重新組裝：重新載入後直接回到未撕開的紙箱
 const asmFail=(id,h)=>{if(window.AssemblyHints)AssemblyHints.fail(id,h)},asmFault=k=>{if(window.AssemblyHints)AssemblyHints.fault(k)};
 // 停止自動存檔並刪除組裝存檔（否則重新載入後會還原組到一半的電腦）；「顯示線材」偏好透過旗標帶到下一次載入
-function restartAssembly(){noSave=true;try{const o=loadSave();localStorage.removeItem(SK);sessionStorage.setItem('1999-reassemble',JSON.stringify({hideCab:!!(o&&o.hideCab),mdm:S.mdm}))}catch(_){}location.reload()}
+function restartAssembly(){noSave=true;try{const o=loadSave();localStorage.removeItem(SK);localStorage.removeItem('1999-desk-v1');sessionStorage.setItem('1999-reassemble',JSON.stringify({hideCab:!!(o&&o.hideCab),mdm:S.mdm}))}catch(_){}location.reload()}
 // 組裝完成：進入 Windoms 桌面、偵測到滑鼠、螢幕確實有畫面時，通知組裝提示（只一次，不顯示訊息）
 let assemblyCompleted=false;
 function asmDoneChk(){if(assemblyCompleted||!S.on||S.mode!=='desk'||!S.ms||!screenOK()||S.hung)return;assemblyCompleted=true;if(window.AssemblyHints)AssemblyHints.done()}
@@ -4372,11 +4434,12 @@ function restore(d){
   updKeys();render();if(screenOK()){crtOn();if(d.zoom)zoom(true)}return}
  power()}
 if(location.hash==='#dev')window.__t={NET,PEER,peerBeat,peerDraw,netDial,setMdm,NB,netLoad,netEnd,mdPow,mdLan,mdLine,mdLed,openT,fanG:()=>fan?[+fan.g.gain.value.toFixed(4),+fan.og.gain.value.toFixed(4),fan.base]:null,sfx,sfxStop,sfxRender,sfxRenderMix,SFXD,SX,SXK,dlgSfx,cam,tcam,camLook,canPlace,ideState,ledPC:()=>ledP.material.color.getHexString(),gv,mgG:()=>mg?mg.gain.value:null,showPg,pgsF:()=>pgs,titleGo,installDrive,screwIn,driveClick,holeAt,SCR,RINGS,driveCage,DRIVE_MOUNT,driver,fixCam,pushCam,sideP,sideIn,cov1,cov3,PT,mounted,popOff,save,snap,finishTear,renderTray,setTear,cbox,tapeG,S,PILE,Z,IT,place,apply,act,power,zoom,render,pushF,popF,autoBuild,mono,cam,scene,scrPos,MTW,setTw,mOn,vgaOK,CAB,PB,plugIn,unplug,press,cardIds,NODES,heatReset,hang,setSpkVol,knob,resetView,curN,conn,setPcEnd,SO,camGoal};
-window.__G={ren,renB,sfx,sfxStop,playCrash,restartAfterPlayCrash,WI,R,ico,S,esc,tick,clack,tone,nz,viaSpk,calInfo,zoom,get tbo(){return tbo},tbu,clk,scrZ,$,T2,sm,prop,grp,BACKD,scene,cam,rc,setNdc,scrPos,V,PI,cv,CAL,ZF,zfEnter,zfExit,zfCam,uiModal,MODALS,prPrint,setM,curN,SO,flop,Z,IT,REQ,ART,cardShot,PILE,save,render,renderTray,layoutHand,hand,act,setMode,updKeys,fit,go95,heatReset,sl,seek,fanOn,crtOn,netLoad,NB,SFXD,SXK,sxBuf,dlgSfx,mounted,kbOK,bx,bxF,tmat,mat,burst,GOLD,UI,FS,LZ,get ac(){return ac},get mg(){return mg},get man(){return $('#man').classList.contains('open')}};
+window.__G={win,msg,kbGate,NET,PEER,peerBeat,ren,renB,sfx,sfxStop,playCrash,restartAfterPlayCrash,WI,R,ico,S,esc,tick,clack,tone,nz,viaSpk,calInfo,zoom,get tbo(){return tbo},tbu,clk,scrZ,$,T2,sm,prop,grp,BACKD,scene,cam,rc,setNdc,scrPos,V,PI,cv,CAL,ZF,zfEnter,zfExit,zfCam,uiModal,MODALS,prPrint,setM,curN,SO,flop,Z,IT,REQ,ART,cardShot,PILE,save,render,renderTray,layoutHand,hand,act,setMode,updKeys,fit,go95,heatReset,sl,seek,fanOn,crtOn,netLoad,NB,SFXD,SXK,sxBuf,dlgSfx,mounted,kbOK,bx,bxF,tmat,mat,burst,GOLD,UI,FS,LZ,get ac(){return ac},get mg(){return mg},get man(){return $('#man').classList.contains('open')}};
 }
 </script>
 <script src="pen-glyphs.js"></script>
 <script src="play.js"></script>
+<script src="desk95-assets.js"></script><script src="desk95.js"></script><script src="paint95.js"></script>
 <script src="w31-assets.js"></script>
 <script src="w31-games.js"></script><script src="dr-hello.js"></script><script src="w31.js"></script>
 </body>

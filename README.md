@@ -17,6 +17,8 @@
 - `trash-design.js`：agy 設計的紅色垃圾桶與揉皺的報表紙團。
 - `printer-sfx.js`：撞針式列表機音效（剪自參考影片的錄音，mp3 以 base64 內嵌），第一次裝紙或列印時才載入。在 index.html 搜尋 `prRun`。
 - `dr-hello.js`：agy 設計的 M-DOS 繪圖程式 Dr. Hello（VGA 16 色），由 w31.js 在 C:\> 輸入 `hello` 啟動，PRINT 會轉成單色交給列表機。
+- `desk95.js`：Windoms 95 的桌面圖示拖曳、桌面圖片檔案與資源回收筒，存在 localStorage `1999-desk-v1`（上限約 2 MB，重裝電腦與清除存檔會一起清掉）；`desk95-assets.js`：agy 設計、Codex 生成的圖示。
+- `paint95.js`：失意畫家（程式集裡的小畫家），畫布固定 440×320，列印共用 Dr. Hello 的單色轉換與 `prPrint`。
 - `w31.js`：「Windoms 3.1 中文版」12 片磁片安裝支線（磁片收納盒、M-DOS、安裝程式、程式管理員），收納盒另有一張 Dr. Hello 安裝片（#D），進度存在存檔的 `w31` 欄位；`w31-games.js`：3.1 的小算盤（一四珠算盤 30 秒測驗）與接龍（貪食蛇）；`w31-assets.js`：支線的字型子集、圖片與音效。w31.js、w31-games.js 加了新的中文字時，要重新產生字型子集。
 - `worker/`：API（Workers ＋ D1）。網路上的芳鄰的在線名單使用中；Google 登入與雲端存檔**暫停中**，遊戲端已移除。
 - 部署到 https://from-1999.tonypa.in：`deploy/deploy.sh`，說明見 `deploy/README.md`。
