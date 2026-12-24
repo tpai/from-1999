@@ -58,6 +58,7 @@ npx wrangler@4 dev --local --port 8787 --var ORIGIN:http://localhost:8780
 ## NSM Messenger
 
 - 視窗開著時才算上線，每 3～6 秒收一次訊息（分頁在背景時 15 秒）；只能傳給同時開著 NSM 的人。
+- 狀態（線上、忙碌、離開）存在 `nsm_online.status`。2026-12-25 前建立的資料庫要先執行一次 `ALTER TABLE nsm_online ADD COLUMN status TEXT NOT NULL DEFAULT 'on'`，再部署 Worker。
 - 對象以名字加上 `key`（報到時間）指定，名字換人用時不會送錯人。
 - 訊息與圖片最多留 10 分鐘；圖片在對方接收或拒絕時立即刪除。圖片只收 440×320 的 PNG，400 KB 以內。
 - 每人 10 秒最多 10 則、同時最多 5 個待收檔案；全站最多 200 個待收檔案。
@@ -67,7 +68,7 @@ npx wrangler@4 dev --local --port 8787 --var ORIGIN:http://localhost:8780
 | 方法 | 路徑 | 說明 |
 |---|---|---|
 | POST | `/api/presence` | `{id, sid, leave?}` → `{count, self, others, keys}` |
-| POST | `/api/nsm/poll` | `{id, sid, after?}` → `{online, cur, msgs}` |
+| POST | `/api/nsm/poll` | `{id, sid, after?, status?}` → `{online, cur, msgs}`；`status` 是 `on`／`away`／`busy` |
 | POST | `/api/nsm/send` | `{id, sid, to, key, text}` 或 `{id, sid, to, key, name, data}` |
 | POST | `/api/nsm/file` | `{id, sid, n, take}` → 接收時附 `{name, data}` |
 | POST | `/api/nsm/leave` | `{id, sid}` |

@@ -10,6 +10,7 @@ const PRESENCE_MAX = 500;
 const PRESENCE_SHOW = 60;
 const NSM_TTL = 10 * 60 * 1000;
 const NSM_TEXT = 300, NSM_FILE = 400 * 1024;
+const NSM_STATUS = ['on', 'away', 'busy'];
 const NSM_BURST = 10 * 1000, NSM_BURST_MAX = 10;
 const NSM_FILES_EACH = 5, NSM_FILES_ALL = 200;
 const PAINT_W = 440, PAINT_H = 320;
@@ -270,16 +271,16 @@ async function nsm(req, env, op) {
 
 async function nsmPoll(env, b, me, now) {
   const { results } = await env.DB.prepare(
-    'SELECT o.id, o.sid, o.seen, p.name, p.joined FROM nsm_online o JOIN presence p ON p.id = o.id WHERE o.seen > ? AND p.seen > ? ORDER BY p.joined, p.id'
+    'SELECT o.id, o.sid, o.seen, o.status, p.name, p.joined FROM nsm_online o JOIN presence p ON p.id = o.id WHERE o.seen > ? AND p.seen > ? ORDER BY p.joined, p.id'
   ).bind(now - PRESENCE_TTL, now - PRESENCE_TTL).all();
-  const self = results.find(r => r.id === me.id);
-  if (!self || self.sid !== b.sid || self.seen < now - PRESENCE_REFRESH)
+  const self = results.find(r => r.id === me.id), status = NSM_STATUS.includes(b.status) ? b.status : 'on';
+  if (!self || self.sid !== b.sid || self.status !== status || self.seen < now - PRESENCE_REFRESH)
     await env.DB.batch([
-      env.DB.prepare('INSERT INTO nsm_online (id, sid, seen) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET sid = excluded.sid, seen = excluded.seen').bind(me.id, b.sid, now),
+      env.DB.prepare('INSERT INTO nsm_online (id, sid, seen, status) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET sid = excluded.sid, seen = excluded.seen, status = excluded.status').bind(me.id, b.sid, now, status),
       env.DB.prepare('DELETE FROM nsm_online WHERE seen <= ?').bind(now - PRESENCE_TTL),
       env.DB.prepare('DELETE FROM nsm_messages WHERE ts <= ?').bind(now - NSM_TTL),
     ]);
-  const online = results.filter(r => r.id !== me.id).slice(0, PRESENCE_SHOW - 1).map(r => ({ name: r.name, key: peerKey(r) }));
+  const online = results.filter(r => r.id !== me.id).slice(0, PRESENCE_SHOW - 1).map(r => ({ name: r.name, key: peerKey(r), status: r.status }));
   if (!Number.isInteger(b.after) || b.after < 0) {
     const last = await env.DB.prepare('SELECT MAX(n) AS n FROM nsm_messages WHERE to_id = ?').bind(me.id).first();
     return json({ online, cur: last && last.n || 0, msgs: [] });
