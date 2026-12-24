@@ -9,13 +9,13 @@ else { WI.binf = WI.bin; WI.dbmp = WI.bmp; }
 let D = read(), drag = null, skip = false, asks = 0, picked = new Set();
 
 function read() {
-  const o = { pos: {}, files: [], bin: [] };
+  const o = { order: [], files: [], bin: [] };
   try {
     const d = JSON.parse(localStorage.getItem(KEY) || 'null'), ok = f => f && typeof f.id === 'string' && typeof f.name === 'string' && PNG.test(f.u);
     if (d && d.v === 1) {
       o.files = (d.files || []).filter(ok);
       o.bin = (d.bin || []).filter(ok);
-      for (const [k, p] of Object.entries(d.pos || {})) if (Array.isArray(p) && p.every(Number.isFinite)) o.pos[k] = p;
+      if (Array.isArray(d.order)) o.order = d.order.filter(k => typeof k === 'string');
     }
   } catch (_) {}
   return o;
@@ -59,7 +59,7 @@ function update(id, u) {
 function toss(id) {
   const f = get(id);
   if (!f) return;
-  change(() => { D.files = D.files.filter(x => x !== f); D.bin.push(f); delete D.pos['df:' + id]; });
+  change(() => { D.files = D.files.filter(x => x !== f); D.bin.push(f); D.order = D.order.filter(k => k !== 'df:' + id); });
   icons();
   binDraw();
 }
@@ -87,32 +87,23 @@ function icons() {
   }
   const bin = B.querySelector('[data-o="bin"] .i');
   if (bin) bin.outerHTML = ico(D.bin.length ? 'binf' : 'bin');
+  const rank = b => { const i = D.order.indexOf(b.dataset.o); return i < 0 ? Infinity : i; }, now = [...B.children], want = now.slice().sort((a, b) => rank(a) === rank(b) ? 0 : rank(a) - rank(b));
+  if (!drag && want.some((b, i) => b !== now[i])) B.append(...want);
   layout();
+}
+function grid(B) {
+  const L = [...B.children], w = Math.max(...L.map(b => b.offsetWidth)), h = Math.max(...L.map(b => b.offsetHeight)), H = B.clientHeight;
+  const rows = Math.max(1, Math.floor(H / h)), dy = Math.min(h + 6, H / rows), dx = w + 6, top = Math.min(12, H - rows * dy);
+  return { rows, dx, dy, top, left: 8 };
 }
 function layout() {
   const B = box();
   if (!B || drag) return;
-  const W = B.clientWidth, H = B.clientHeight, put = [], wait = [];
-  const over = (x, y, w, h) => put.find(p => x < p.x + p.w && x + w > p.x && y < p.y + p.h && y + h > p.y);
-  const set = (b, x, y) => { b.style.left = x + 'px'; b.style.top = y + 'px'; put.push({ x, y, w: b.offsetWidth, h: b.offsetHeight }); };
-  for (const b of B.children) {
-    const p = D.pos[b.dataset.o], w = b.offsetWidth, h = b.offsetHeight;
-    if (!p) { wait.push(b); continue; }
-    const x = Math.max(0, Math.min(p[0], W - w)), y = Math.max(0, Math.min(p[1], H - h));
-    if ((x !== p[0] || y !== p[1]) && over(x, y, w, h)) wait.push(b);
-    else set(b, x, y);
-  }
-  next: for (const b of wait) {
-    const w = b.offsetWidth, h = b.offsetHeight;
-    for (let x = 8; x + w <= W; x += w + 6) {
-      for (let y = 12; y + h <= H;) {
-        const q = over(x, y, w, h);
-        if (!q) { set(b, x, y); continue next; }
-        y = q.y + q.h + 6;
-      }
-    }
-    set(b, Math.max(0, W - w), Math.max(0, H - h));
-  }
+  const g = grid(B);
+  [...B.children].forEach((b, i) => {
+    b.style.left = g.left + Math.floor(i / g.rows) * g.dx + 'px';
+    b.style.top = g.top + i % g.rows * g.dy + 'px';
+  });
 }
 let seen = null;
 const ro = new ResizeObserver(layout);
@@ -154,14 +145,18 @@ function drop(e, ok) {
   skip = true;
   setTimeout(() => { skip = false; });
   if (!d.b.isConnected) return;
-  const back = () => { d.b.style.left = d.l + 'px'; d.b.style.top = d.t + 'px'; };
-  if (!ok) return back();
+  const B = box(), g = grid(B), col = Math.round((d.b.offsetLeft - g.left) / g.dx), row = Math.round((d.b.offsetTop - g.top) / g.dy);
+  layout();
+  if (!ok) return;
   const at = document.elementsFromPoint(e.clientX, e.clientY).find(x => !d.b.contains(x)), hit = s => at && at.closest(s);
   const file = d.b.dataset.o.startsWith('df:') ? d.b.dataset.o.slice(3) : null, chat = hit('#dt > .w[data-nsm]');
-  if (hit('.ic[data-o="bin"], #w-bin')) { back(); if (file) toss(file); return; }
-  if (chat) { back(); if (file) window.NSM.drop(chat, file); return; }
-  if (hit('#dt > .w')) return back();
-  change(() => { for (const b of box().children) D.pos[b.dataset.o] = [b.offsetLeft, b.offsetTop]; });
+  if (file && hit('.ic[data-o="bin"], #w-bin')) return toss(file);
+  if (file && chat) return window.NSM.drop(chat, file);
+  if (hit('#dt > .w')) return;
+  const rest = [...B.children].filter(b => b !== d.b), i = Math.max(0, col) * g.rows + Math.max(0, Math.min(g.rows - 1, row));
+  B.insertBefore(d.b, rest[i] || null);
+  layout();
+  change(() => { D.order = [...B.children].map(b => b.dataset.o); });
 }
 addEventListener('pointerup', e => drop(e, true));
 addEventListener('pointercancel', e => drop(e, false));
