@@ -52,7 +52,7 @@ function add(name, u) {
   return f;
 }
 function update(id, u) {
-  if (change(() => { get(id).u = u; })) return true;
+  if (change(() => { get(id).u = u; })) { viewDraw(id); return true; }
   full();
   return false;
 }
@@ -62,6 +62,7 @@ function toss(id) {
   change(() => { D.files = D.files.filter(x => x !== f); D.bin.push({ ...f, at: Date.now() }); D.order = D.order.filter(k => k !== 'df:' + id); });
   icons();
   binDraw();
+  viewDraw(id);
 }
 function restore(ids) {
   change(() => {
@@ -168,7 +169,7 @@ scr.addEventListener('keydown', e => {
   e.stopPropagation();
   toss(b.dataset.o.slice(3));
 });
-addEventListener('storage', e => { if (e.key === KEY) { D = read(); icons(); binDraw(); } });
+addEventListener('storage', e => { if (e.key === KEY) { D = read(); icons(); binDraw(); viewEls().forEach(w => viewDraw(w.id.slice(5))); } });
 
 function ask(title, body, btns, init) {
   return new Promise(done => {
@@ -322,5 +323,51 @@ function binWin() {
   return w;
 }
 
-return { KEY, PNG, mount, list, get, byName, clean, unique, add, update, toss, room, full, ask, quiz, pick, YN, binWin, menu, closeMenu };
+const VWM = [
+  ['file', '檔案(F)', 'File', [['edit', '用失意畫家編輯', 'Edit in Sad Painter'], 0, ['close', '關閉', 'Close']]],
+  ['view', '檢視(V)', 'View', [['z:1', '實際大小', 'Actual Size'], ['z:2', '放大 200%', 'Zoom 200%'], ['z:0', '符合視窗大小', 'Fit to Window']]],
+  ['help', '說明(H)', 'Help', [['about', '關於點陣圖檢視器', 'About Bitmap Viewer']]]];
+const viewEls = () => document.querySelectorAll('#dt > .bvw');
+function viewDraw(id) {
+  const w = document.getElementById('w-bv-' + id), f = get(id);
+  if (!w) return;
+  if (!f) { w.remove(); return; }
+  const img = w.querySelector('.bvp img'), z = +w.dataset.z;
+  w.querySelector('.wt b').textContent = f.name;
+  if (img.getAttribute('src') !== f.u) img.src = f.u;
+  w.querySelector('.bvp').classList.toggle('fit', !z);
+  img.style.width = z ? img.naturalWidth * z + 'px' : '';
+  img.style.height = z ? img.naturalHeight * z + 'px' : '';
+}
+function viewAct(w, id, a) {
+  if (a === 'edit') return window.PAINT95.openFile(id);
+  if (a === 'close') { w.remove(); return G.save(); }
+  if (a === 'about') return G.msg(LZ('關於點陣圖檢視器', 'About Bitmap Viewer'), LZ('Minisoft 點陣圖檢視器<br>Windoms 95', 'Minisoft Bitmap Viewer<br>Windoms 95'), false, 'info');
+  w.dataset.z = a.slice(2);
+  viewDraw(id);
+}
+function view(id) {
+  const f = get(id);
+  if (!f) return;
+  const had = document.getElementById('w-bv-' + id), w = G.win('bv-' + id, esc(f.name), `<div class="ptm">${VWM.map(([k, z, e]) => `<button type="button" data-vm="${k}">${LZ(z, e)}</button>`).join('')}</div><div class="bvp"><img alt=""></div>`, 'bvw');
+  if (!had) {
+    w.dataset.noi18n = '';
+    w.dataset.o = 'df:' + id;
+    w.dataset.z = '1';
+    const n = viewEls().length - 1;
+    w.style.left = 90 + n % 6 * 24 + 'px';
+    w.style.top = 20 + n % 6 * 24 + 'px';
+    w.querySelector('.bvp img').onload = () => viewDraw(id);
+    w.addEventListener('click', e => {
+      const m = e.target.closest('[data-vm]'), a = e.target.closest('[data-va]');
+      if (m) return menu(w, m, VWM.find(x => x[0] === m.dataset.vm)[3].map(i => i ? `<button type="button" data-va="${i[0]}"${i[0] === 'z:' + w.dataset.z ? ' class="ck"' : ''}>${LZ(i[1], i[2])}</button>` : '<hr>').join(''));
+      if (a) { closeMenu(w); viewAct(w, id, a.dataset.va); }
+    });
+  }
+  viewDraw(id);
+  return w;
+}
+addEventListener('pointerdown', e => { if (!e.target.closest('.mon,.ptd')) viewEls().forEach(closeMenu); }, true);
+
+return { KEY, PNG, mount, list, get, byName, clean, unique, add, update, toss, room, full, ask, quiz, pick, YN, binWin, menu, closeMenu, view };
 })();

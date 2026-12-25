@@ -168,7 +168,7 @@ function keys(e) {
 }
 
 function title() { P.w.querySelector('.wt b').textContent = `${P.file ? P.file.name.replace(/\.bmp$/i, '') : NAME} - ${APP}`; stamp(); }
-function stamp() { const p = P; setTimeout(() => { p.w.dataset.o = p.file ? 'df:' + p.file.id : 'paint'; }); }
+function stamp() { const p = P; setTimeout(() => { p.w.dataset.o = p.file ? 'pf:' + p.file.id : 'paint'; }); }
 function status(s) { P.wb.querySelector('.pts').firstChild.textContent = s; }
 function colors() {
   const [f, b] = P.wb.querySelectorAll('.ptk i');

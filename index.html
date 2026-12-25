@@ -1027,13 +1027,19 @@ body.crtfull #bfull[aria-pressed="true"] {
 #scr .iea>i{font-style:normal;padding:0 4px 0 8px;border-left:1px solid #808080;box-shadow:-1px 0 #fff inset}
 #scr .iep{flex:1;min-height:0;margin-top:2px;overflow:auto scroll;background:#fff;color:#000;border:2px solid;border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px #404040;padding:1px}
 #scr .iep>*{zoom:var(--iez,1)}
-@supports selector(::-webkit-scrollbar){#scr .dt .iep{scrollbar-color:auto}}
-#scr .iep::-webkit-scrollbar-button{display:none}
-#scr .iep::-webkit-scrollbar-button:start:decrement,#scr .iep::-webkit-scrollbar-button:end:increment{display:block;width:16px;height:16px;background:#c0c0c0 center/16px 16px no-repeat}
-#scr .iep::-webkit-scrollbar-button:horizontal:start:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 4v8L6 8z'/%3E%3C/svg%3E")}
-#scr .iep::-webkit-scrollbar-button:horizontal:end:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 4v8l4-4z'/%3E%3C/svg%3E")}
-#scr .iep::-webkit-scrollbar-button:vertical:start:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 10h8L8 6z'/%3E%3C/svg%3E")}
-#scr .iep::-webkit-scrollbar-button:vertical:end:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6h8l-4 4z'/%3E%3C/svg%3E")}
+@supports selector(::-webkit-scrollbar){#scr .dt .iep,#scr .dt .bvp{scrollbar-color:auto}}
+#scr :is(.iep,.bvp)::-webkit-scrollbar-button{display:none}
+#scr :is(.iep,.bvp)::-webkit-scrollbar-button:start:decrement,#scr :is(.iep,.bvp)::-webkit-scrollbar-button:end:increment{display:block;width:16px;height:16px;background:#c0c0c0 center/16px 16px no-repeat}
+#scr :is(.iep,.bvp)::-webkit-scrollbar-button:horizontal:start:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 4v8L6 8z'/%3E%3C/svg%3E")}
+#scr :is(.iep,.bvp)::-webkit-scrollbar-button:horizontal:end:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 4v8l4-4z'/%3E%3C/svg%3E")}
+#scr :is(.iep,.bvp)::-webkit-scrollbar-button:vertical:start:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 10h8L8 6z'/%3E%3C/svg%3E")}
+#scr :is(.iep,.bvp)::-webkit-scrollbar-button:vertical:end:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6h8l-4 4z'/%3E%3C/svg%3E")}
+#scr #dt>.bvw{max-width:none;width:min(calc(320px + 260px*var(--fs)),100%);height:min(calc(260px + 200px*var(--fs)),calc(100% - var(--taskbar-h,28px) - 4px))}
+#scr .bvw .wb{position:relative;display:flex;flex-direction:column;padding:2px;overflow:hidden}
+#scr .bvp{flex:1;min-height:0;display:flex;overflow:scroll;background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px #404040}
+#scr .bvp img{flex:none;margin:auto;display:block;image-rendering:pixelated;user-select:none;-webkit-user-drag:none}
+#scr .bvp::-webkit-scrollbar-corner{background:#c0c0c0 repeating-linear-gradient(135deg,transparent 0 9px,#fff 9px 10px,#808080 10px 12px,transparent 12px 13px);clip-path:none}
+#scr .bvp.fit img{flex:1;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain}
 #scr .ies{position:relative;flex:none;display:flex;gap:2px;margin-top:2px}
 #scr .ies span{padding:1px 6px;border:1px solid;border-color:#808080 #fff #fff #808080;min-height:1.35em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #scr .ies span:first-child{flex:1}
@@ -1041,7 +1047,7 @@ body.crtfull #bfull[aria-pressed="true"] {
 #scr .ies span:last-child{flex:none;width:auto;display:flex;align-items:center;gap:4px;padding-right:18px}
 #scr .ies span:last-child svg{width:1.1em;height:1.1em}
 #scr .ies::after{content:"";position:absolute;right:1px;bottom:1px;width:13px;height:13px;background:repeating-linear-gradient(135deg,#fff 0 1px,#808080 1px 3px,#c0c0c0 3px 4px);clip-path:polygon(100% 0,100% 100%,0 100%)}
-#scr .iew .ptd .ck::before{content:"●";position:absolute;margin-left:-15px;font-size:.7em;line-height:1.9}
+#scr .bvw .ptd .ck::before,#scr .iew .ptd .ck::before{content:"●";position:absolute;margin-left:-15px;font-size:.7em;line-height:1.9}
 #scr .ieo{padding:26px 30px;line-height:1.7;max-width:460px}
 #scr .ieo h3{margin:0 0 8px;font-size:1.35em}
 #scr .ieo button{appearance:none;border:0;background:none;padding:0;font:inherit;color:#00c;text-decoration:underline;cursor:pointer}
@@ -3632,7 +3638,7 @@ function fitWin(w){const dt=$('#dt');if(!w||!dt||!w.isConnected||w.classList.con
  if(Math.abs(nx-x)<.5&&Math.abs(ny-y)<.5)return;w.style.transform='none';w.style.right='auto';w.style.left=nx+'px';w.style.top=ny+'px'}
 const wro=new ResizeObserver(es=>es.forEach(e=>fitWin(e.target)));new ResizeObserver(()=>document.querySelectorAll('#dt > .w.max').forEach(fitMax)).observe(document.getElementById('dt')||document.body);
 const TBI={comp:'comp',hood:'net',ie:'ie',bin:'bin',dial:'dun',dialing:'dun',dprop:'dun',netst:'dun',prn:'prt',docs:'fold',nsm:'nsm'};
-function tbIco(w){const id=w.id.slice(2);if(id==='paint')return smi('paint',1);if(id==='mdos')return smi(9,1);if(/^nsc\d/.test(id))return ico('nsm');const d=/^f([A-Z]):$/.exec(id),k=d?d[1]:/^f[A-Z]:/.test(id)?'fold':TBI[id]||'txt';return ico(WI[k]?k:'fold')}
+function tbIco(w){const id=w.id.slice(2);if(id==='paint')return smi('paint',1);if(id==='mdos')return smi(9,1);if(/^nsc\d/.test(id))return ico('nsm');if(/^bv-/.test(id))return ico('dbmp');const d=/^f([A-Z]):$/.exec(id),k=d?d[1]:/^f[A-Z]:/.test(id)?'fold':TBI[id]||'txt';return ico(WI[k]?k:'fold')}
 function tbu(){const b=$('#tbw');if(!b)return;const ws=[...document.querySelectorAll('#dt > .w:not(.dlg)')];let top=null,z=-1;ws.forEach(w=>{const k=+w.style.zIndex||0;if(!w.classList.contains('min')&&k>z){z=k;top=w}});if(top&&top.classList.contains('fl'))top.classList.remove('fl');
  const tt=w=>w.querySelector('.wt b')?.textContent||'',sig=ws.map(w=>w.id+(w.classList.contains('min')?'_':'')+(w===top?'*':'')+(w.classList.contains('fl')?'!':'')+tt(w)).join('|');if(b.dataset.sig===sig)return;b.dataset.sig=sig;
  b.innerHTML=ws.map(w=>`<button class="bv${w===top?' on':''}${w.classList.contains('min')?' mn':''}${w.classList.contains('fl')?' fl':''}" data-tw="${w.id}" aria-pressed="${w===top}" title="${esc(tt(w))}">${w.querySelector('.wt>.i,.wt>i')?.outerHTML||tbIco(w)}<span>${esc(tt(w))}</span></button>`).join('')}
@@ -3671,7 +3677,7 @@ function open(o){const nf=()=>{};// 沒有功能的項目：按了沒反應
  if(SSUB[o])return smSub(o,true);
  $('#sm')?.remove();
  if(o==='ie')return ieOpen();if(o==='dun')o='dial';if(o==='dial'||o==='hood'||o==='netst')return netOpen(o);
- if(o==='bin')return DESK95.binWin();if(o==='paint')return PAINT95.open();if(o.startsWith('df:'))return PAINT95.openFile(o.slice(3));if(o==='nsm')return NSM.open();
+ if(o==='bin')return DESK95.binWin();if(o==='paint')return PAINT95.open();if(o.startsWith('df:'))return DESK95.view(o.slice(3));if(o.startsWith('pf:'))return PAINT95.openFile(o.slice(3));if(o==='nsm')return NSM.open();
  if(o==='comp')return win('comp','我的電腦',fg([['A','3.5 磁碟 (A:)','A'],['C','本機磁碟 (C:)','C'],...(S.has.cdrom?[['D','光碟機 (D:)','D']]:[])]));
  if(o==='prn')return win('prn','印表機',fg([['addp','新增印表機','addp'],...(S.has.printer&&conn('prc')==='p-lpt'?[['prt','EPSOM LX-800','nf']]:[])]));
  if(o==='addp')return msg('新增印表機','找不到可以新增的印表機。這台電腦只能接一台印表機。',false,'error');
