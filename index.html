@@ -1462,6 +1462,7 @@ body.titling .hscr,body.intro:not(.dealing) .hscr{visibility:hidden}
 /* 開箱提示：像素箭頭 */
 #intro-drag:not(#_):not(#__){display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--ui-sign);color:var(--ui-light);border:1px solid var(--ui-amber);border-radius:0;box-shadow:none;
   font:max(14px,calc(14px*var(--fs,1)))/1.3 var(--ui-font);top:clamp(8px,calc(var(--y,44vh) + 12px),calc(100dvh - 64px));transform:translateX(-50%);transition:opacity .12s linear,visibility 0s linear .12s}
+#bback[hidden]{display:none!important}
 #intro-drag.on:not(#_):not(#__){transform:translateX(-50%);transition:opacity .1s linear,visibility 0s}
 #intro-drag:not(#_)::before{display:none}
 #intro-drag .intro-drag-ico{display:none}
@@ -1790,7 +1791,7 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr{transition:opacity .1
     <div id="veil"></div>
     <canvas id="cv" aria-label="書桌上的舊電腦（3D）"></canvas>
     <div id="hand" role="group" aria-label="手牌"></div><button class="game-button hscr" id="hl" type="button" hidden><i aria-hidden="true"></i></button><button class="game-button hscr" id="hr" type="button" hidden><i aria-hidden="true"></i></button><div id="dhint" aria-hidden="true"></div>
-    <div id="bar"><div id="crumb"></div><button class="b game-button" id="bz0" type="button">重設視角</button>
+    <div id="bar"><div id="crumb"></div><button class="b game-button" id="bback" type="button" hidden>返回</button><button class="b game-button" id="bz0" type="button">重設視角</button>
       <div id="setw"><button class="b game-button" id="bset" type="button" aria-expanded="false" aria-controls="setm"><span>選單</span><i class="tri" aria-hidden="true"></i></button>
         <div id="setm" hidden>
           <div class="sgrp" id="sg-asm" role="group" aria-labelledby="sh-asm"><p class="smhead" id="sh-asm">組裝</p>
@@ -1976,7 +1977,7 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr{transition:opacity .1
 const LANG=(()=>{try{const v=localStorage.getItem('1999-lang');if(v)return v}catch(_){}return 'zh'})();
 const LZ=(z,e)=>LANG==='en'?e:z;let DBG=false;
 const EN={
-'顯示線材':'Show Cables','日曆':'Calendar','查看日曆':'View calendar','重設視角':'Reset View','讀取中...':'Loading...','組裝手冊':'Manual','音量':'Volume','全螢幕':'Full Screen','離開全螢幕':'Exit Full Screen','清除存檔':'Clear Save','選單':'Menu','組裝':'Assembly','有關本作':'About','原始碼':'Source Code','作者群':'Authors','字體大小':'Font Size',
+'顯示線材':'Show Cables','日曆':'Calendar','查看日曆':'View calendar','重設視角':'Reset View','返回':'Back','讀取中...':'Loading...','組裝手冊':'Manual','音量':'Volume','全螢幕':'Full Screen','離開全螢幕':'Exit Full Screen','清除存檔':'Clear Save','選單':'Menu','組裝':'Assembly','有關本作':'About','原始碼':'Source Code','作者群':'Authors','字體大小':'Font Size',
 '電腦組裝 DIY 完全手冊':'The Complete DIY PC Building Manual',
 'IDE 跳線設定':'IDE Jumper Settings','硬碟／光碟機背面':'Back of the hard drive / CD-ROM drive','電源':'Power','是軟碟機。':'is the floppy drive.','接頭':'Port','接什麼':'Connects to','鍵盤':'Keyboard','滑鼠':'Mouse','螢幕訊號線':'Monitor signal cable','電源供應器上的三孔插座':'Three-pin socket on the power supply','主機電源線':'PC Power Cord','可能原因':'Possible cause',
 '短嗶 1 聲':'1 short beep','正常開機':'Normal startup','持續發出長嗶聲':'Continuous long beeps','記憶體未插好或故障':'Memory not seated, or faulty','1 長 2 短':'1 long, 2 short',
@@ -3244,7 +3245,7 @@ function fgCompute(){if(S.introFoc||S.leaving)return;const k=curN(),F=new Set();
  sv.forEach(([o,p])=>o.position.copy(p));scene.updateMatrixWorld(true);
  S.fg=F;S.cbid=(S.cbid||0)+1}
 function resetView(){const k=curN();if(k==='root'&&S.rootV){S.orb={...S.rootV.orb};S.zk=S.rootV.zk;S.pan.copy(S.rootV.pan);return}if(k==='root')S.orb={yaw:0,pitch:Math.atan2(.62,1)};else{const v=NODES[k].v;S.orb={yaw:Math.atan2(v[0],v[2]),pitch:Math.atan2(v[1],Math.hypot(v[0],v[2]))}}S.zk=k==='root'?1:(NODES[k].z||1);S.pan.set(0,0,0)}
-function updCrumb(){const d=S.fs.length>1;$('#crumb').innerHTML=''}
+function updCrumb(){$('#crumb').innerHTML='';$('#bback').hidden=S.fs.length<2}
 const startTr=()=>{S.tr={t0:performance.now(),d:650,p:cam.position.clone(),l:camLook.clone()}};
 function pushF(k){exitFixView();startTr();if(S.fs.length===1&&!S.leaving)S.rootV={orb:{...S.orb},zk:S.zk,pan:S.pan.clone()};S.fs.push(k);S.sel=null;resetView();fgCompute();updCrumb();renderTray();render();nz(.12,1800,.7,.25)}
 function popF(){if(S.dAnim)return false;exitFixView();if(S.fs.length<2)return;startTr();S.fs.pop();if(S.fs.length===1)S.leaving=true;resetView();fgCompute();updCrumb();render();nz(.12,1200,.7,.2);}
@@ -3812,7 +3813,7 @@ function mdmLook(){const k=S.mdm==='56k';IT.modem[0]=k?'USRoboticz 56K 數據機
 function setMdm(k){if(k===S.mdm)return;netEnd();['dial','dprop'].forEach(i=>document.getElementById('w-'+i)?.remove());S.mdm=k;S.hov=null;if(S.sel==='c:lan'||S.sel==='c:mds')S.sel=null;CAB.forEach(c=>{if(c.id==='lan'||c.id==='mds')c.port=null;c.key=''});mdmLook();renderTray();render();save()}
 $('#bmdm').onclick=()=>{setMdm(S.mdm==='56k'?'adsl':'56k');nz(.05,1800,.6,.15)};
 const zIn=()=>{const r=cv.getBoundingClientRect();zoomAt(.7,r.left+r.width/2,r.top+(r.height-handH())/2)},zOut=()=>{const r=cv.getBoundingClientRect();zoomAt(1/.7,r.left+r.width/2,r.top+(r.height-handH())/2)};
-$('#bz0').onclick=()=>{if(curN()==='root')S.rootV=null;resetView();tick()};
+$('#bback').onclick=()=>popF();$('#bz0').onclick=()=>{if(curN()==='root')S.rootV=null;resetView();tick()};
 function zoneAt(x,y,want){setNdc(x,y);const L=Object.values(Z).filter(z=>z.visible);const hs=rc.intersectObjects(L,false);if(!hs.length)return null;const m=want&&hs.find(h=>h.object.userData.slot===want);return(m||hs[0]).object.userData.slot}
 function portAt(x,y){let best=null,bd=70;PORTS.forEach(p=>{if(!p.en()||!activeX(PO[p.id])||!portVis(p))return;const[a,b]=scrPos(wp(p.o,p.p)),d=Math.hypot(a-x,b-y);if(d<bd){bd=d;best=p}});return best}
 const portOK=(c,p)=>MTW[c.id]?twOK(c,p)&&!(c.inside&&S.on):p.type===c.type&&!(c.id==='scord'&&/^p-strip/.test(p.id))&&!CAB.some(x=>x!==c&&x.port===p.id)&&!(c.inside&&S.on);
