@@ -213,71 +213,35 @@ body.intro #bar{opacity:0;pointer-events:none}#bar{transition:opacity .6s}
 #intro {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: 95;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-  background: linear-gradient(180deg, rgba(12, 9, 6, .58) 0%, rgba(12, 9, 6, .2) 34%, transparent 56%);
+  justify-content: center;
+  gap: 14px;
+  background: #1a1510;
   color: #efe6c6;
-  font-family: 'DotGothic16', 'PingFang TC', 'Noto Sans TC', system-ui, sans-serif;
-  cursor: pointer;
-  touch-action: manipulation;
+  font: 16px/1.4 'DotGothic16', 'PingFang TC', 'Noto Sans TC', system-ui, sans-serif;
+  letter-spacing: .08em;
+  cursor: progress;
   -webkit-user-select: none;
   user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  opacity: 1;
-  transition: opacity .65s ease-out;
 }
 
-#intro.out {
-  opacity: 0;
-  pointer-events: none;
+#intro i {
+  box-sizing: content-box;
+  width: 162px;
+  height: 10px;
+  padding: 2px;
+  border: 2px solid #e6bb63;
+  background: repeating-linear-gradient(90deg, #e6bb63 0 14px, transparent 14px 18px) 2px 2px / 0 10px no-repeat content-box;
+  animation: introLoad 1.8s steps(9, end) infinite;
 }
 
-
-
-/* 右上角語言切換鈕 */
-#intro-lang {
-  position: absolute;
-  top: max(14px, env(safe-area-inset-top));
-  right: max(14px, env(safe-area-inset-right));
-  z-index: 2;
-  appearance: none;
-  -webkit-appearance: none;
-  min-width: 72px;
-  min-height: 36px;
-  padding: 5px 13px;
-  background: rgba(26, 20, 14, .76);
-  color: #efe6c6;
-  border: 2px solid rgba(217, 207, 168, .58);
-  border-radius: 2px;
-  box-shadow: 2px 2px 0 rgba(0, 0, 0, .7);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  font-family: inherit;
-  font-size: 13px;
-  line-height: 1.25;
-  letter-spacing: .04em;
-  cursor: pointer;
-  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .1s ease;
+@keyframes introLoad {
+  to { background-size: 162px 10px; }
 }
 
-#intro-lang:hover {
-  background: rgba(54, 40, 26, .9);
-  border-color: #efe6c6;
-  color: #fff9e3;
-}
-
-#intro-lang:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 rgba(0, 0, 0, .7);
-}
-
-#intro-lang:focus-visible {
-  outline: 3px solid #ffd24a;
-  outline-offset: 2px;
-}
 
 
 /* 轉正後只點沒拖時的膠帶拖曳提示（獨立於 #intro 存在） */
@@ -346,24 +310,9 @@ body.intro #bar{opacity:0;pointer-events:none}#bar{transition:opacity .6s}
   100% { transform: translateX(7px); opacity: .2; }
 }
 
-/* 矮螢幕橫式（例如手機橫握 844x390） */
-@media (max-height: 480px) and (orientation: landscape) {
-
-  #intro-lang {
-    min-height: 32px;
-    padding: 4px 10px;
-    font-size: 12px;
-  }
-}
 
 /* 手機直式（含 390x844） */
 @media (orientation: portrait), (max-width: 600px) {
-
-  #intro-lang {
-    min-height: 40px;
-    padding: 6px 14px;
-    font-size: 14px;
-  }
 
   #intro-drag {
     font-size: 13px;
@@ -379,10 +328,6 @@ body.intro #bar{opacity:0;pointer-events:none}#bar{transition:opacity .6s}
 
 /* 尊重系統減少動態偏好 */
 @media (prefers-reduced-motion: reduce) {
-  #intro {
-    transition: opacity .15s linear;
-  }
-
   #intro-drag {
     transform: translateX(-50%);
     transition: opacity .12s linear, visibility 0s linear .12s;
@@ -1513,8 +1458,6 @@ body.titling .hscr,body.intro:not(.dealing) .hscr{visibility:hidden}
 #mono.top:not(#_):not(#__){top:calc(max(8px,env(safe-area-inset-top)) + 56px);bottom:auto}
 
 /* ---- 標題畫面 ---- */
-#intro:not(#_){background:linear-gradient(180deg,rgb(32 28 24 / .78) 0%,rgb(32 28 24 / .6) 24%,rgb(32 28 24 / 0) 46%);color:var(--ui-light);font-family:var(--ui-font);transition:opacity .12s linear}
-#intro-lang:not(#_):not(#__){position:absolute;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));min-inline-size:80px;z-index:2}
 
 /* 開箱提示：像素箭頭 */
 #intro-drag:not(#_):not(#__){display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--ui-sign);color:var(--ui-light);border:1px solid var(--ui-amber);border-radius:0;box-shadow:none;
@@ -1533,7 +1476,7 @@ body.titling .hscr,body.intro:not(.dealing) .hscr{visibility:hidden}
 
 /* ---- 減少動態 ---- */
 @media (prefers-reduced-motion:reduce){
-  .game-button:not(#_):not(#__),.card:not(#_):not(#__),#intro:not(#_),#mono:not(#_):not(#__),#intro-drag:not(#_):not(#__){transition:none}
+  .game-button:not(#_):not(#__),.card:not(#_):not(#__),#mono:not(#_):not(#__),#intro-drag:not(#_):not(#__){transition:none}
   #hand .card.lift:not(#_):not(#__){transform:none!important}
   #setm:not(#_),#intro-drag.on:not(#_)::after{animation:none}
 }
@@ -1832,11 +1775,9 @@ body.titling .hscr,body.intro:not(.dealing) .hscr{visibility:hidden}
 #cal-prog{position:absolute;right:-9px;bottom:0;width:3px;height:0;background:#175F71;pointer-events:none}#cal-prog.dn{top:0;bottom:auto}#cal-prog.half{background:#B4512D}
 #cal-tip{position:fixed;z-index:59;pointer-events:none;background:#352B22;color:#FFF3D4;border:1px solid #E6BB63;padding:6px 10px;font-family:var(--ui-font);font-size:max(14px,calc(14px*var(--fs,1)));line-height:1.3;white-space:nowrap;opacity:0;transition:opacity .12s linear;transform:translateX(-50%)}
 #cal-tip.on{opacity:1;transition:opacity .1s linear}
-#intro-cal:not(#_):not(#__){position:fixed;z-index:3;min-inline-size:80px}
-#intro-cal[hidden]{display:none!important}
 
-body.calm #bar,body.calm #hand,body.calm #hl,body.calm #hr,body.calm #dhint,body.calm #mono,body.calm #intro-drag,body.calm #intro,body.calm #ghost,body.calm #intro-cal{opacity:0!important;pointer-events:none!important;transition:opacity .12s linear!important}
-body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{transition:opacity .15s linear!important}
+body.calm #bar,body.calm #hand,body.calm #hl,body.calm #hr,body.calm #dhint,body.calm #mono,body.calm #intro-drag,body.calm #ghost{opacity:0!important;pointer-events:none!important;transition:opacity .12s linear!important}
+body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr{transition:opacity .15s linear!important}
 @media (prefers-reduced-motion:reduce){#cal-ui,#cal-ui.on,#cal-tip{transition-duration:.08s}}
 /* 手機橫向：翻頁鈕移到右側直排（前一天在上、後一天在下），讓日曆用滿螢幕高度 */
 @media (orientation:landscape) and (max-height:480px){#cal-nav,#pen-nav,#pro-nav,#bin-nav,#mou-nav{left:auto;right:calc(env(safe-area-inset-right) + 8px);top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column}#cal-nav .game-button:not(#_):not(#__){min-inline-size:132px}}
@@ -2006,9 +1947,7 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{tran
   <div class="mnav"><button class="b game-button" id="mp" type="button">上一頁</button><span id="mi" role="status" data-noi18n>1 / 9</span><button class="b game-button" id="mn" type="button">下一頁</button><button class="b game-button" id="mc" type="button">闔上</button></div>
 </div></div>
 
-<div id="intro">
-  <button id="intro-lang" class="game-button" type="button" data-noi18n></button>
-</div>
+<div id="intro" role="status"><span>讀取中...</span><i aria-hidden="true"></i></div>
 <div id="intro-drag" aria-live="polite">
   <svg class="intro-drag-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 18" aria-hidden="true">
     <circle cx="6" cy="9" r="3.4" fill="#e0b868" fill-opacity=".28" stroke="#e0b868" stroke-width="1.6"/>
@@ -2037,7 +1976,7 @@ body.calr #bar,body.calr #hand,body.calr #hl,body.calr #hr,body.calr #intro{tran
 const LANG=(()=>{try{const v=localStorage.getItem('1999-lang');if(v)return v}catch(_){}return 'zh'})();
 const LZ=(z,e)=>LANG==='en'?e:z;let DBG=false;
 const EN={
-'顯示線材':'Show Cables','日曆':'Calendar','查看日曆':'View calendar','重設視角':'Reset View','組裝手冊':'Manual','音量':'Volume','全螢幕':'Full Screen','離開全螢幕':'Exit Full Screen','清除存檔':'Clear Save','選單':'Menu','組裝':'Assembly','有關本作':'About','原始碼':'Source Code','作者群':'Authors','字體大小':'Font Size',
+'顯示線材':'Show Cables','日曆':'Calendar','查看日曆':'View calendar','重設視角':'Reset View','讀取中...':'Loading...','組裝手冊':'Manual','音量':'Volume','全螢幕':'Full Screen','離開全螢幕':'Exit Full Screen','清除存檔':'Clear Save','選單':'Menu','組裝':'Assembly','有關本作':'About','原始碼':'Source Code','作者群':'Authors','字體大小':'Font Size',
 '電腦組裝 DIY 完全手冊':'The Complete DIY PC Building Manual',
 'IDE 跳線設定':'IDE Jumper Settings','硬碟／光碟機背面':'Back of the hard drive / CD-ROM drive','電源':'Power','是軟碟機。':'is the floppy drive.','接頭':'Port','接什麼':'Connects to','鍵盤':'Keyboard','滑鼠':'Mouse','螢幕訊號線':'Monitor signal cable','電源供應器上的三孔插座':'Three-pin socket on the power supply','主機電源線':'PC Power Cord','可能原因':'Possible cause',
 '短嗶 1 聲':'1 short beep','正常開機':'Normal startup','持續發出長嗶聲':'Continuous long beeps','記憶體未插好或故障':'Memory not seated, or faulty','1 長 2 短':'1 long, 2 short',
@@ -3310,7 +3249,7 @@ const startTr=()=>{S.tr={t0:performance.now(),d:650,p:cam.position.clone(),l:cam
 function pushF(k){exitFixView();startTr();if(S.fs.length===1&&!S.leaving)S.rootV={orb:{...S.orb},zk:S.zk,pan:S.pan.clone()};S.fs.push(k);S.sel=null;resetView();fgCompute();updCrumb();renderTray();render();nz(.12,1800,.7,.25)}
 function popF(){if(S.dAnim)return false;exitFixView();if(S.fs.length<2)return;startTr();S.fs.pop();if(S.fs.length===1)S.leaving=true;resetView();fgCompute();updCrumb();render();nz(.12,1200,.7,.2);}
 function rot(d){S.orb.yaw+=d*.5}
-function camGoal(){if(curN()==='cal')return calCam();if(curN()==='pen'&&ZF.cam)return ZF.cam();if(S.title===1)return S.titleS?[V(.9,3.35,0),V(-5.2,5.0,16.2)]:[V(-6.1,2.0,.9),V(-11.2,3.4,10.2)];if(S.intro)return[V(-6.5,1.0,1.3),V(-6.5,4.6,8.9)];if(S.dcam){dOrb();return S.dcam()}
+function camGoal(){if(curN()==='cal')return calCam();if(curN()==='pen'&&ZF.cam)return ZF.cam();if(S.intro)return[V(-6.5,1.0,1.3),V(-6.5,4.6,8.9)];if(S.dcam){dOrb();return S.dcam()}
  const k=curN(),T=Math.tan(cam.fov*PI/360),Hh=cv.clientHeight,hh=handH(),Tv=T*(Hh-hh)/Hh,asp=Math.max(.5,cv.clientWidth/(Hh-hh));let c,d;
  if(k==='root'){c=V(1.3,1.6,.2);d=Math.max(8/(2*Tv),12.4/(2*Tv*asp))}else{const b=nodeBox(k);c=b.getCenter(V(0,0,0));d=b.getSize(V(0,0,0)).length()/2/(Tv*Math.min(1,asp))+.2}
  c.add(S.pan);const{yaw,pitch}=S.orb;return[c,c.clone().add(V(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(d*S.zk))]}
@@ -4265,10 +4204,8 @@ async function dealOne(id,from){const f=mkCard(id);f.classList.add('fly');docume
  const B=f.animate([{transform:`translate(${cx}px,${cy}px) scale(1.8)`},{transform:`translate(${r.left}px,${r.top}px) scale(${r.width/cw})`}],{duration:S.fast?260:480,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});await B.finished;
  f.remove();S.landing.delete(id);layoutHand();if(tgt){const q=tgt.getBoundingClientRect();burst(q.left+q.width/2,q.top+12,10,GOLD,.6)}nz(.05,2400,1,.2)}
 /* ---------- 開場：側拍紙箱（有存檔就側拍組到一半的電腦），點一下鏡頭轉正 ---------- */
-const SV0=loadSave(),INTRO=$('#intro');S.title=1;S.titleS=!!SV0;document.body.classList.add('titling');
-// 標題畫面不放任何按鈕：點畫面任意處、Enter 或空白鍵開始
+const SV0=loadSave(),INTRO=$('#intro');S.title=1;document.body.classList.add('titling');
 $('#intro-drag').append(LZ('按住膠帶，往右拖曳','Hold the tape and drag right'));
-$('#intro-lang').textContent=LANG==='en'?'繁體中文':'English';$('#intro-lang').onclick=e=>{e.stopPropagation();setLang(LANG==='en'?'zh':'en')};
 // 重新組裝：重新載入後直接回到未撕開的紙箱
 const asmFail=(id,h)=>{if(window.AssemblyHints)AssemblyHints.fail(id,h)},asmFault=k=>{if(window.AssemblyHints)AssemblyHints.fault(k)};
 // 停止自動存檔並刪除組裝存檔（否則重新載入後會還原組到一半的電腦）；「顯示線材」偏好透過旗標帶到下一次載入
@@ -4277,10 +4214,9 @@ function restartAssembly(){noSave=true;try{const o=loadSave();localStorage.remov
 let assemblyCompleted=false;
 function asmDoneChk(){if(assemblyCompleted||!S.on||S.mode!=='desk'||!S.ms||!screenOK()||S.hung)return;assemblyCompleted=true;if(window.AssemblyHints)AssemblyHints.done()}
 setInterval(asmDoneChk,500);
-function titleGo(){if(S.title!==1)return;S.title=2;au();if(ac&&ac.state==='suspended')ac.resume();if(mg&&SV0&&SV0.muted)mg.gain.value=0;
- INTRO.classList.add('out');const d=matchMedia('(prefers-reduced-motion:reduce)').matches?1:1500;S.tr={t0:performance.now(),d,p:cam.position.clone(),l:camLook.clone()};
- setTimeout(()=>{S.tr=null;INTRO.remove();S.title=0;document.body.classList.remove('titling');if(SV0){document.body.classList.remove('intro');restore(SV0)}else intro()},d+80)}
-INTRO.onclick=e=>{if(e&&e.target&&!e.target.closest('button,a,[role=button]')&&calTitleTry(e))return;titleGo()};{const ar=()=>{if(ac&&ac.state==='suspended')ac.resume()};addEventListener('pointerdown',ar,true);addEventListener('keydown',ar,true);let q=0;try{q=sessionStorage.getItem('1999-reassemble');sessionStorage.removeItem('1999-reassemble')}catch(_){}if(q){let o=null;try{o=JSON.parse(q)}catch(_){}if(o&&o.mdm==='56k')setMdm('56k');if(o&&o.hideCab&&!S.hideCab)$('#bcab').click();setTimeout(titleGo,60)}}addEventListener('keydown',e=>{if(S.title===1&&(e.key==='Enter'||e.key===' ')&&(e.target===document.body||e.target===INTRO)){e.preventDefault();titleGo()}});
+function titleGo(){if(S.title!==1)return;S.title=0;au();if(mg&&SV0&&SV0.muted)mg.gain.value=0;INTRO.remove();document.body.classList.remove('titling');if(SV0){document.body.classList.remove('intro');restore(SV0)}else intro();render()}
+{const ar=()=>{if(ac&&ac.state==='suspended')ac.resume()};addEventListener('pointerdown',ar,true);addEventListener('keydown',ar,true);let q=0;try{q=sessionStorage.getItem('1999-reassemble');sessionStorage.removeItem('1999-reassemble')}catch(_){}if(q){let o=null;try{o=JSON.parse(q)}catch(_){}if(o&&o.mdm==='56k')setMdm('56k');if(o&&o.hideCab&&!S.hideCab)$('#bcab').click()}}
+addEventListener('load',()=>Promise.resolve(document.fonts&&document.fonts.ready).then(()=>requestAnimationFrame(()=>requestAnimationFrame(titleGo))));
 // 轉正後只點沒拖：提示要沿著膠帶拖
 {let d0=null,ht=0;const dg=$('#intro-drag'),hide=()=>dg.classList.remove('on');
  cv.addEventListener('pointerdown',e=>{d0=S.intro===1&&!S.title&&!S.torn?{x:e.clientX,y:e.clientY,tp:S.tp||0}:null;hide()});
@@ -4395,7 +4331,7 @@ const calShort=()=>matchMedia('(orientation:landscape) and (max-height:480px)').
 function zfCam(o,c,w,h){const W=cv.clientWidth,H=cv.clientHeight,I=calIns(),r=h/w,ph=Math.max(60,calShort()?Math.min(H-I.t-I.b-16,(W-I.l-I.r-340)*r):Math.min(H-I.t-I.b-136,(W-I.l-I.r-32)*r));o.updateMatrixWorld(true);const t=o.localToWorld(V(...c)),d=h*o.getWorldScale(V(0,0,0)).y*H/(2*ph*Math.tan(cam.fov*PI/360));return[t,t.clone().add(V(0,0,d))]}
 function calCam(){return zfCam(calG,[0,0,.097],2,2.5)}
 function calCan(){if(CAL.on||CAL.out||ZF.on||ZF.out||S.leaving||S.fs.length!==1)return false;if($('#man').classList.contains('open'))return false;
- if(S.title===1)return!!INTRO&&INTRO.isConnected;if(S.title)return false;
+ if(S.title)return false;
  return!S.intro&&!S.zoom&&!S.pdrag&&!(S.cd&&S.cd.drag)&&!S.box}
 // 投影：日曆角落（局部座標）→ 螢幕
 function calRect(w,h,z){const P=[[-w/2,-h/2],[w/2,-h/2],[-w/2,h/2],[w/2,h/2]].map(([x,y])=>scrPos(calG.localToWorld(V(x,y,z))));const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);return{l:Math.min(...xs),r:Math.max(...xs),t:Math.min(...ys),b:Math.max(...ys)}}
@@ -4406,16 +4342,12 @@ function calHit(x,y,pad){calG.updateMatrixWorld(true);calBB.setFromObject(calG).
 // Hover 提示
 const calTip=document.createElement('div');calTip.id='cal-tip';calTip.setAttribute('aria-hidden','true');document.body.appendChild(calTip);
 let calTipT=0,calHov=false,calHQ=null;
-function calTipHide(){clearTimeout(calTipT);calTip.classList.remove('on');if(calHov){calHov=false;cv.style.cursor==='pointer'&&(cv.style.cursor='');INTRO&&INTRO.style.cursor==='pointer'&&(INTRO.style.cursor='')}}
+function calTipHide(){clearTimeout(calTipT);calTip.classList.remove('on');if(calHov){calHov=false;cv.style.cursor==='pointer'&&(cv.style.cursor='')}}
 function calHover(e,el){if(e.pointerType!=='mouse'||e.buttons||!calCan()){calTipHide();return}if(calHQ){calHQ=[e.clientX,e.clientY,el];return}calHQ=[e.clientX,e.clientY,el];requestAnimationFrame(()=>{const[x,y,E]=calHQ;calHQ=null;
   if(!calCan()||(S.rot&&S.rot.on)||S.sel){calTipHide();return}const h=calHit(x,y,false);if(h===calHov)return;if(!h){calTipHide();return}
   calHov=true;E.style.cursor='pointer';clearTimeout(calTipT);calTipT=setTimeout(()=>{if(!calHov)return;calTip.textContent=LZ('查看日曆','View calendar');const R=calRect(2.02,2.52,.06),tw=calTip.offsetWidth,th=calTip.offsetHeight;
    let ty=R.b+12;if(ty+th>innerHeight-4)ty=R.t-12-th;const tx=Math.max(tw/2+4,Math.min(innerWidth-tw/2-4,(R.l+R.r)/2));calTip.style.left=tx+'px';calTip.style.top=ty+'px';calTip.classList.add('on')},180)})}
 cv.addEventListener('pointermove',e=>{if(curN()==='root'&&!S.title)calHover(e,cv)});cv.addEventListener('pointerleave',calTipHide);cv.addEventListener('pointerdown',calTipHide);
-if(INTRO){INTRO.addEventListener('pointermove',e=>{if(S.title===1&&!e.target.closest('button,a,[role=button]'))calHover(e,INTRO);else calTipHide()});INTRO.addEventListener('pointerleave',calTipHide)}
-// 標題：按下與放開位移 ≤8px 且命中日曆 → 進入
-let calTD=null;if(INTRO)INTRO.addEventListener('pointerdown',e=>{calTD={x:e.clientX,y:e.clientY};calTipHide()},true);
-function calTitleTry(e){if(S.title!==1||!calCan())return false;const d=calTD;if(d&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>8)return false;if(!calHit(e.clientX,e.clientY,calPT==='touch'))return false;calEnter('title');return true}
 // 介面
 document.body.insertAdjacentHTML('beforeend',`<div id="cal-ui" role="dialog" aria-modal="true" hidden><button id="cal-back" class="game-button" type="button"><svg viewBox="0 0 14 12" aria-hidden="true"><path d="M13 6H2M6.5 1.5 2 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg><span class="lb"></span></button><div id="cal-pad"></div><div id="cal-nav"><button id="cal-prev" class="game-button" type="button"><svg viewBox="0 0 14 10" aria-hidden="true"><path d="M0 0H14L7 10Z" fill="currentColor"/></svg><span class="lb"></span></button><button id="cal-today" class="game-button" type="button"></button><button id="cal-next" class="game-button" type="button"><span class="lb"></span><svg viewBox="0 0 14 10" aria-hidden="true"><path d="M0 10H14L7 0Z" fill="currentColor"/></svg></button></div><div id="cal-live" class="visually-hidden" aria-live="polite"></div></div>`);
 const CU=$('#cal-ui'),CPAD=$('#cal-pad'),CPV=$('#cal-prev'),CNX=$('#cal-next'),CTD=$('#cal-today');let calM=null,calRAF=0;
@@ -4426,11 +4358,11 @@ function calTexts(){CU.setAttribute('aria-label',LZ('日曆','Calendar'));CU.cla
 function calLayout(){CU.classList.remove('cmp','cmp2');[CPV,CNX].forEach(b=>b.style.inlineSize='');{const w=Math.ceil(Math.max(CPV.getBoundingClientRect().width,CNX.getBoundingClientRect().width));if(w)[CPV,CNX].forEach(b=>b.style.inlineSize=w+'px')}const I=calIns(),aw=innerWidth-I.l-I.r-16,nav=$('#cal-nav');if(nav.scrollWidth>aw){CU.classList.add('cmp');[CPV,CNX].forEach(b=>b.style.inlineSize='')}if(nav.scrollWidth>aw)CU.classList.add('cmp2')}
 function calPadUpd(){if(!CU.hidden){const R=calRect(2,2.5,.097),st=CPAD.style;st.left=R.l+'px';st.top=R.t+'px';st.width=Math.max(0,R.r-R.l)+'px';st.height=Math.max(0,R.b-R.t)+'px';calRAF=requestAnimationFrame(calPadUpd)}else calRAF=0}
 addEventListener('resize',()=>{if(CAL.on)calLayout()});
-function calEnter(src){if(!calCan())return;calTipHide();if(S.title===1){au();if(ac&&ac.state==='suspended')ac.resume();if(mg&&SV0&&SV0.muted)mg.gain.value=0}const rm=calRM();CAL.on=true;CAL.src=src;CAL.view=CAL.today();CAL.ready=false;CAL.pend=0;CAL.paint(CAL.view);
+function calEnter(src){if(!calCan())return;calTipHide();const rm=calRM();CAL.on=true;CAL.src=src;CAL.view=CAL.today();CAL.ready=false;CAL.pend=0;CAL.paint(CAL.view);
  document.body.classList.remove('calr');document.body.classList.add('calm');
  startTr();if(rm)S.tr.d=1;S.rootV={orb:{...S.orb},zk:S.zk,pan:S.pan.clone()};S.fs.push('cal');S.sel=null;S.rot=null;resetView();fgCompute();hiPR(true);nz(.12,1800,.7,.25);
  calTexts();CU.classList.remove('on');CU.hidden=false;calLayout();CAL.upd();$('#cal-live').textContent='';if(!calRAF)calPadUpd();
- calM=uiModal(CU,{ret:()=>CAL.src==='titlebtn'&&!$('#intro-cal').hidden?$('#intro-cal'):CAL.src==='title'||CAL.src==='titlebtn'?$('#intro-lang'):$('#bset'),first:$('#cal-back'),onEsc:calExit});
+ calM=uiModal(CU,{ret:()=>$('#bset'),first:$('#cal-back'),onEsc:calExit});
  setTimeout(()=>{if(CAL.on)CU.classList.add('on')},rm?0:500);setTimeout(()=>{if(CAL.on)CAL.ready=true},rm?0:650)}
 function calExit(){if(!CAL.on)return;const rm=calRM();calStopRep();if(calD)calDragEnd(false,true);calTok++;CAL.on=false;CAL.ready=false;CAL.out=true;CAL.pend=0;CU.classList.remove('on');if(calM){const m=calM;calM=null;m.close()}
  setTimeout(()=>{if(!CAL.on)CU.hidden=true},rm?0:100);
@@ -4535,11 +4467,6 @@ addEventListener('keydown',e=>{if(!CAL.on)return;const k=e.key;
  if(k==='Home'){e.preventDefault();e.stopImmediatePropagation();calToday();return}
  if(k==='Tab'||k==='Escape')return;if((k==='Enter'||k===' ')&&e.target.closest&&e.target.closest('#cal-ui button'))return;
  if(k==='+'||k==='='||k==='-'||k==='Enter'||k===' ')e.preventDefault();e.stopImmediatePropagation()},true);
-// 標題的備用入口：日曆可見面積不足 60% 或小於 44×44 時出現
-if(INTRO){const ib=document.createElement('button');ib.id='intro-cal';ib.className='game-button';ib.type='button';ib.hidden=true;ib.textContent=LZ('日曆','Calendar');ib.addEventListener('click',e=>{e.stopPropagation();calEnter('titlebtn')});INTRO.appendChild(ib);
- const chk=()=>{if(S.title!==1||!INTRO.isConnected){ib.hidden=true;document.body.classList.remove('icv');return}if(S.tr||CAL.on||CAL.out)return;const R=calRect(2,2.5,.097),w=R.r-R.l,h=R.b-R.t,iw=Math.max(0,Math.min(R.r,innerWidth)-Math.max(R.l,0)),ih=Math.max(0,Math.min(R.b,innerHeight)-Math.max(R.t,0)),f=w>0&&h>0?iw*ih/(w*h):0;
-  const need=f<.6||w<44||h<44;if(need){const L=$('#intro-lang').getBoundingClientRect();ib.style.top=(L.bottom+4)+'px';ib.style.right=(innerWidth-L.right)+'px'}ib.hidden=!need;document.body.classList.toggle('icv',need)};
- const iv=setInterval(()=>{if(!INTRO.isConnected){clearInterval(iv);return}chk()},400)}
 // 第二根手指：取消原手勢與手勢期間的排隊，且不讓這次接觸觸發按鈕（滑鼠、鍵盤連按不受影響）
 const twoF=new Set();
 CU.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||!calD||e.pointerId===calD.id)return;e.preventDefault();e.stopImmediatePropagation();twoF.add(e.pointerId);calStopRep();CAL.pend=0;calDragEnd(false)},true);
